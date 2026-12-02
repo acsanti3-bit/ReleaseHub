@@ -929,7 +929,7 @@ function Isa() {
               utilizado em cada versão
               do IntelliCash e gerencie
               individualmente as versões
-              dos aplicativos uISA.
+              dos aplicativos ISA.
             </p>
 
           </div>
@@ -1168,7 +1168,7 @@ function Isa() {
                   </span>
 
                   <h2>
-                    Aplicativos uISA
+                    Aplicativos ISA
                   </h2>
 
                   <p>
@@ -1201,7 +1201,7 @@ function Isa() {
 
                 <div className="isa-empty">
 
-                  Nenhum aplicativo uISA
+                  Nenhum aplicativo ISA
                   foi encontrado.
 
                 </div>
@@ -1251,7 +1251,7 @@ function Isa() {
                             <div className="isa-app-title">
 
                               <span>
-                                Aplicativo uISA
+                                Aplicativo ISA
                               </span>
 
                               <h3>
