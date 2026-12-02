@@ -196,7 +196,7 @@ function Isa() {
 
 
   /*
-    A versão do ISA Servidor
+    A versão do IntelliStock Servidor
     continua sendo controlada
     pela Compatibilidade.
 
@@ -317,7 +317,9 @@ function Isa() {
             usuario?.role ===
               "admin" ||
             usuario?.role ===
-              "qualidade"
+              "qualidade" ||
+            usuario?.role ===
+              "gestor"
           );
 
 
@@ -358,7 +360,7 @@ function Isa() {
         } catch (erro) {
 
           console.error(
-            "Erro ao carregar página ISA:",
+            "Erro ao carregar página IntelliStock:",
             erro
           );
 
@@ -373,7 +375,7 @@ function Isa() {
                 texto:
                   erro instanceof Error
                     ? erro.message
-                    : "Não foi possível carregar a página ISA.",
+                    : "Não foi possível carregar a página IntelliStock.",
               }
             );
 
@@ -530,7 +532,7 @@ function Isa() {
         } catch (erro) {
 
           console.error(
-            "Erro ao carregar dados ISA:",
+            "Erro ao carregar dados IntelliStock:",
             erro
           );
 
@@ -554,7 +556,7 @@ function Isa() {
                 texto:
                   erro instanceof Error
                     ? erro.message
-                    : "Não foi possível carregar as versões ISA.",
+                    : "Não foi possível carregar as versões do IntelliStock.",
               }
             );
 
@@ -712,42 +714,54 @@ function Isa() {
       );
 
 
-      const resposta =
-        await atualizarVersaoIsa(
-          environmentId,
-          aplicativo.id,
-          novaVersao
+      await atualizarVersaoIsa(
+        environmentId,
+        aplicativo.id,
+        novaVersao
+      );
+
+
+      /*
+        Lê novamente do backend após salvar. Assim a tela só
+        assume como definitiva a versão que realmente voltou
+        persistida do banco.
+      */
+      const dadosConfirmados =
+        await buscarIsaPorAmbiente(
+          environmentId
+        );
+
+
+      const aplicativosConfirmados =
+        ordenarAplicativosIsa(
+          dadosConfirmados.applications ??
+            []
         );
 
 
       setAplicativos(
-        atual =>
-          atual.map(
-            item =>
-              item.id ===
-              aplicativo.id
-                ? {
-                    ...item,
+        aplicativosConfirmados
+      );
 
-                    version:
-                      resposta
-                        .application
-                        .version,
-                  }
-                : item
-          )
+
+      const edicaoConfirmada:
+        Record<number, string> =
+        {};
+
+
+      aplicativosConfirmados.forEach(
+        item => {
+
+          edicaoConfirmada[item.id] =
+            item.version ??
+            "";
+
+        }
       );
 
 
       setVersoesEdicao(
-        atual => ({
-          ...atual,
-
-          [aplicativo.id]:
-            resposta
-              .application
-              .version,
-        })
+        edicaoConfirmada
       );
 
 
@@ -764,7 +778,7 @@ function Isa() {
     } catch (erro) {
 
       console.error(
-        "Erro ao atualizar versão ISA:",
+        "Erro ao atualizar versão IntelliStock:",
         erro
       );
 
@@ -877,7 +891,7 @@ function Isa() {
           texto:
             erro instanceof Error
               ? erro.message
-              : "Não foi possível atualizar os dados ISA.",
+              : "Não foi possível atualizar os dados do IntelliStock.",
         }
       );
 
@@ -903,19 +917,19 @@ function Isa() {
           <div>
 
             <span className="isa-eyebrow">
-              Ecossistema ISA
+              IntelliStock
             </span>
 
             <h1>
-              Controle de versões ISA
+              Controle de versões IntelliStock
             </h1>
 
             <p>
-              Consulte o ISA Servidor
+              Consulte o IntelliStock Servidor
               utilizado em cada versão
               do IntelliCash e gerencie
               individualmente as versões
-              dos aplicativos Android.
+              dos aplicativos uISA.
             </p>
 
           </div>
@@ -1058,7 +1072,7 @@ function Isa() {
 
           <section className="isa-loading">
 
-            Carregando versões ISA...
+            Carregando versões IntelliStock...
 
           </section>
 
@@ -1077,7 +1091,7 @@ function Isa() {
                   </span>
 
                   <h2>
-                    ISA Servidor
+                    IntelliStock Servidor
                   </h2>
 
                 </div>
@@ -1154,7 +1168,7 @@ function Isa() {
                   </span>
 
                   <h2>
-                    Aplicativos Android
+                    Aplicativos uISA
                   </h2>
 
                   <p>
@@ -1187,7 +1201,7 @@ function Isa() {
 
                 <div className="isa-empty">
 
-                  Nenhum aplicativo ISA
+                  Nenhum aplicativo uISA
                   foi encontrado.
 
                 </div>
@@ -1237,7 +1251,7 @@ function Isa() {
                             <div className="isa-app-title">
 
                               <span>
-                                Aplicativo Android
+                                Aplicativo uISA
                               </span>
 
                               <h3>

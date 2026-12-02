@@ -1,5 +1,63 @@
+async function garantirEstruturaIntelliStock(context) {
+  /*
+    Estas tabelas pertencem ao módulo IntelliStock/uISA.
+    A criação é idempotente: em bancos que já possuem os dados,
+    nada é apagado ou recriado.
+  */
+  await context.env.DB
+    .prepare(
+      `
+        CREATE TABLE IF NOT EXISTS isa_applications (
+          id INTEGER PRIMARY KEY AUTOINCREMENT,
+          name TEXT NOT NULL,
+          display_order INTEGER NOT NULL DEFAULT 0,
+          active INTEGER NOT NULL DEFAULT 1,
+          created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+          updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+        )
+      `
+    )
+    .run();
+
+  await context.env.DB
+    .prepare(
+      `
+        CREATE TABLE IF NOT EXISTS isa_environment_versions (
+          id INTEGER PRIMARY KEY AUTOINCREMENT,
+          environment_id INTEGER NOT NULL,
+          application_id INTEGER NOT NULL,
+          version TEXT NOT NULL DEFAULT '',
+          created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+          updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+          UNIQUE(environment_id, application_id)
+        )
+      `
+    )
+    .run();
+
+  await context.env.DB
+    .prepare(
+      `
+        CREATE INDEX IF NOT EXISTS idx_isa_environment_versions_environment
+        ON isa_environment_versions(environment_id)
+      `
+    )
+    .run();
+
+  await context.env.DB
+    .prepare(
+      `
+        CREATE INDEX IF NOT EXISTS idx_isa_environment_versions_application
+        ON isa_environment_versions(application_id)
+      `
+    )
+    .run();
+}
+
+
 export async function onRequestGet(context) {
   try {
+    await garantirEstruturaIntelliStock(context);
     const url =
       new URL(context.request.url);
 
@@ -55,13 +113,26 @@ export async function onRequestGet(context) {
               a.name,
               a.display_order,
               a.active,
-              COALESCE(v.version, '') AS version,
-              v.updated_at
+              COALESCE(
+                (
+                  SELECT v.version
+                  FROM isa_environment_versions v
+                  WHERE v.application_id = a.id
+                    AND v.environment_id = ?
+                  ORDER BY v.updated_at DESC
+                  LIMIT 1
+                ),
+                ''
+              ) AS version,
+              (
+                SELECT v.updated_at
+                FROM isa_environment_versions v
+                WHERE v.application_id = a.id
+                  AND v.environment_id = ?
+                ORDER BY v.updated_at DESC
+                LIMIT 1
+              ) AS updated_at
             FROM isa_applications a
-
-            LEFT JOIN isa_environment_versions v
-              ON v.application_id = a.id
-             AND v.environment_id = ?
 
             WHERE a.active = 1
 
@@ -70,7 +141,10 @@ export async function onRequestGet(context) {
               a.name ASC
           `
         )
-        .bind(environmentId)
+        .bind(
+          environmentId,
+          environmentId
+        )
         .all();
 
     return Response.json({
@@ -80,14 +154,14 @@ export async function onRequestGet(context) {
     });
   } catch (error) {
     console.error(
-      "Erro ao carregar versões ISA:",
+      "Erro ao carregar versões IntelliStock:",
       error
     );
 
     return Response.json(
       {
         erro:
-          "Não foi possível carregar as versões dos aplicativos ISA.",
+          "Não foi possível carregar as versões dos aplicativos uISA.",
       },
       {
         status: 500,
@@ -99,6 +173,7 @@ export async function onRequestGet(context) {
 
 export async function onRequestPut(context) {
   try {
+    await garantirEstruturaIntelliStock(context);
     const usuario =
       context.data.usuario;
 
@@ -147,7 +222,7 @@ export async function onRequestPut(context) {
       return Response.json(
         {
           erro:
-            "O aplicativo ISA é obrigatório.",
+            "O aplicativo uISA é obrigatório.",
         },
         {
           status: 400,
@@ -210,7 +285,7 @@ export async function onRequestPut(context) {
       return Response.json(
         {
           erro:
-            "Aplicativo ISA não encontrado.",
+            "Aplicativo uISA não encontrado.",
         },
         {
           status: 404,
@@ -224,7 +299,7 @@ export async function onRequestPut(context) {
       return Response.json(
         {
           erro:
-            "Este aplicativo ISA está inativo.",
+            "Este aplicativo uISA está inativo.",
         },
         {
           status: 400,
@@ -258,11 +333,9 @@ export async function onRequestPut(context) {
         .prepare(
           `
             UPDATE isa_environment_versions
-
             SET
               version = ?,
               updated_at = CURRENT_TIMESTAMP
-
             WHERE environment_id = ?
               AND application_id = ?
           `
@@ -303,6 +376,37 @@ export async function onRequestPut(context) {
         .run();
     }
 
+    /*
+      Confirma a gravação diretamente no banco antes de responder
+      sucesso para a interface.
+    */
+    const salvo =
+      await context.env.DB
+        .prepare(
+          `
+            SELECT version
+            FROM isa_environment_versions
+            WHERE environment_id = ?
+              AND application_id = ?
+            ORDER BY updated_at DESC
+            LIMIT 1
+          `
+        )
+        .bind(
+          environmentId,
+          applicationId
+        )
+        .first();
+
+    if (
+      String(salvo?.version ?? "").trim() !==
+      version
+    ) {
+      throw new Error(
+        "A versão não foi confirmada no banco de dados."
+      );
+    }
+
     return Response.json({
       sucesso: true,
 
@@ -321,14 +425,14 @@ export async function onRequestPut(context) {
     });
   } catch (error) {
     console.error(
-      "Erro ao salvar versão ISA:",
+      "Erro ao salvar versão IntelliStock:",
       error
     );
 
     return Response.json(
       {
         erro:
-          "Não foi possível salvar a versão do aplicativo ISA.",
+          "Não foi possível salvar a versão do aplicativo uISA.",
       },
       {
         status: 500,

@@ -463,6 +463,11 @@ function Sidebar({
             Compatibilidade
           </NavLink>
 
+
+          <NavLink to="/intellistock">
+            IntelliStock
+          </NavLink>
+
         </div>
 
 

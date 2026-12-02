@@ -5,6 +5,7 @@ import {
 
 import {
   BrowserRouter,
+  Navigate,
   Route,
   Routes,
 } from "react-router-dom";
@@ -185,7 +186,7 @@ function AppRoutes() {
 
 
           <Route
-            path="/isa"
+            path="/intellistock"
             element={
 
               <ProtectedRoute>
@@ -194,6 +195,17 @@ function AppRoutes() {
 
               </ProtectedRoute>
 
+            }
+          />
+
+
+          <Route
+            path="/isa"
+            element={
+              <Navigate
+                to="/intellistock"
+                replace
+              />
             }
           />
 
