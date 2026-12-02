@@ -1,6 +1,6 @@
 async function garantirEstruturaIntelliStock(context) {
   /*
-    Estas tabelas pertencem ao módulo IntelliStock/uISA.
+    Estas tabelas pertencem ao módulo IntelliStock/ISA.
     A criação é idempotente: em bancos que já possuem os dados,
     nada é apagado ou recriado.
   */
@@ -161,7 +161,7 @@ export async function onRequestGet(context) {
     return Response.json(
       {
         erro:
-          "Não foi possível carregar as versões dos aplicativos uISA.",
+          "Não foi possível carregar as versões dos aplicativos ISA.",
       },
       {
         status: 500,
@@ -222,7 +222,7 @@ export async function onRequestPut(context) {
       return Response.json(
         {
           erro:
-            "O aplicativo uISA é obrigatório.",
+            "O aplicativo ISA é obrigatório.",
         },
         {
           status: 400,
@@ -285,7 +285,7 @@ export async function onRequestPut(context) {
       return Response.json(
         {
           erro:
-            "Aplicativo uISA não encontrado.",
+            "Aplicativo ISA não encontrado.",
         },
         {
           status: 404,
@@ -299,7 +299,7 @@ export async function onRequestPut(context) {
       return Response.json(
         {
           erro:
-            "Este aplicativo uISA está inativo.",
+            "Este aplicativo ISA está inativo.",
         },
         {
           status: 400,
@@ -432,7 +432,7 @@ export async function onRequestPut(context) {
     return Response.json(
       {
         erro:
-          "Não foi possível salvar a versão do aplicativo uISA.",
+          "Não foi possível salvar a versão do aplicativo ISA.",
       },
       {
         status: 500,
