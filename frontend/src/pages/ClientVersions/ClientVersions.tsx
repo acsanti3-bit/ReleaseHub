@@ -190,159 +190,6 @@ const LARGURAS_MINIMAS:
 };
 
 
-function obterMinimosAjustados(
-  colunas: ColunaTabela[],
-  larguraDisponivel: number
-): Record<ColunaTabela, number> {
-
-  const resultado = {
-    ...LARGURAS_MINIMAS,
-  };
-
-
-  const somaMinimos =
-    colunas.reduce(
-      (total, coluna) =>
-        total +
-        LARGURAS_MINIMAS[coluna],
-      0
-    );
-
-
-  if (
-    larguraDisponivel <= 0 ||
-    somaMinimos <= larguraDisponivel
-  ) {
-    return resultado;
-  }
-
-
-  const fator =
-    larguraDisponivel /
-    somaMinimos;
-
-
-  colunas.forEach(
-    coluna => {
-      resultado[coluna] =
-        Math.max(
-          42,
-          LARGURAS_MINIMAS[coluna] * fator
-        );
-    }
-  );
-
-
-  return resultado;
-}
-
-
-function ajustarLargurasAoEspaco(
-  larguras: LargurasColunas,
-  colunas: ColunaTabela[],
-  larguraDisponivel: number
-): LargurasColunas {
-
-  if (
-    larguraDisponivel <= 0 ||
-    colunas.length === 0
-  ) {
-    return larguras;
-  }
-
-
-  const minimos =
-    obterMinimosAjustados(
-      colunas,
-      larguraDisponivel
-    );
-
-
-  const somaMinimos =
-    colunas.reduce(
-      (total, coluna) =>
-        total +
-        minimos[coluna],
-      0
-    );
-
-
-  const sobra =
-    Math.max(
-      0,
-      larguraDisponivel -
-        somaMinimos
-    );
-
-
-  const pesos =
-    colunas.map(
-      coluna =>
-        Math.max(
-          1,
-          larguras[coluna] -
-            minimos[coluna]
-        )
-    );
-
-
-  const somaPesos =
-    pesos.reduce(
-      (total, peso) =>
-        total + peso,
-      0
-    );
-
-
-  const ajustadas = {
-    ...larguras,
-  };
-
-
-  let acumulado =
-    0;
-
-
-  colunas.forEach(
-    (coluna, indice) => {
-
-      if (
-        indice ===
-        colunas.length - 1
-      ) {
-        ajustadas[coluna] =
-          Math.max(
-            1,
-            larguraDisponivel -
-              acumulado
-          );
-
-        return;
-      }
-
-
-      const largura =
-        minimos[coluna] +
-        sobra *
-          (
-            pesos[indice] /
-            somaPesos
-          );
-
-
-      ajustadas[coluna] =
-        largura;
-
-      acumulado +=
-        largura;
-    }
-  );
-
-
-  return ajustadas;
-}
-
-
 const COLUNAS:
   Array<{
     campo:
@@ -1533,6 +1380,15 @@ function ClientVersions() {
 
 
   const [
+    regimeFiltro,
+    setRegimeFiltro,
+  ] =
+    useState(
+      ""
+    );
+
+
+  const [
     campoOrdenacao,
     setCampoOrdenacao,
   ] =
@@ -1813,81 +1669,20 @@ function ClientVersions() {
     );
 
 
-  useEffect(
-    () => {
-
-      const wrapperAtual =
-        tableWrapperRef.current;
-
-
-      if (
-        wrapperAtual ===
-          null
-      ) {
-        return;
-      }
-
-
-      const wrapperSeguro:
-        HTMLDivElement =
-        wrapperAtual;
-
-
-      const camposVisiveis =
-        colunasVisiveis.map(
-          coluna =>
-            coluna.campo
-        );
-
-
-      function ajustar() {
-
-        const larguraDisponivel =
-          wrapperSeguro.clientWidth;
-
-
-        if (
-          larguraDisponivel <= 0
-        ) {
-          return;
-        }
-
-
-        setLargurasColunas(
-          atuais =>
-            ajustarLargurasAoEspaco(
-              atuais,
-              camposVisiveis,
-              larguraDisponivel
-            )
-        );
-
-      }
-
-
-      ajustar();
-
-
-      const observer =
-        new ResizeObserver(
-          ajustar
-        );
-
-
-      observer.observe(
-        wrapperSeguro
-      );
-
-
-      return () => {
-        observer.disconnect();
-      };
-
-    },
-    [
-      colunasVisiveis,
-    ]
-  );
+  const larguraTotalTabela =
+    useMemo(
+      () =>
+        colunasVisiveis.reduce(
+          (total, coluna) =>
+            total +
+            largurasColunas[coluna.campo],
+          0
+        ),
+      [
+        colunasVisiveis,
+        largurasColunas,
+      ]
+    );
 
 
 
@@ -2010,6 +1805,39 @@ function ClientVersions() {
     );
 
 
+  const regimesDisponiveis =
+    useMemo(
+      () =>
+        Array.from(
+          new Set(
+            Object.values(
+              regimes
+            )
+              .map(
+                item =>
+                  item.label.trim()
+              )
+              .filter(
+                Boolean
+              )
+          )
+        ).sort(
+          (
+            a,
+            b
+          ) =>
+            a.localeCompare(
+              b,
+              "pt-BR"
+            )
+        ),
+
+      [
+        regimes,
+      ]
+    );
+
+
   const totalClientes =
     useMemo(
       () => {
@@ -2124,12 +1952,30 @@ function ClientVersions() {
                   versao;
 
 
+              const regimeCliente =
+                regimes[
+                  documentoCliente
+                ];
+
+
+              const correspondeRegime =
+                !regimeFiltro ||
+                (
+                  regimeFiltro ===
+                    "__nao_consultado__"
+                    ? !regimeCliente
+                    : regimeCliente?.label ===
+                      regimeFiltro
+                );
+
+
               return (
                 correspondeBusca &&
                 correspondeUf &&
                 correspondeParceiro &&
                 correspondeProduto &&
-                correspondeVersao
+                correspondeVersao &&
+                correspondeRegime
               );
 
             }
@@ -2321,6 +2167,7 @@ function ClientVersions() {
         parceiro,
         produto,
         versao,
+        regimeFiltro,
         releasesConcluidas,
         regimes,
         campoOrdenacao,
@@ -2536,45 +2383,14 @@ function ClientVersions() {
     evento.stopPropagation();
 
 
-    const wrapper =
-      tableWrapperRef.current;
-
-
-    if (
-      !wrapper
-    ) {
-      return;
-    }
-
-
-    const camposVisiveis =
-      colunasVisiveis.map(
-        item =>
-          item.campo
-      );
-
-
-    const larguraDisponivel =
-      wrapper.clientWidth;
-
-
-    const largurasIniciais =
-      ajustarLargurasAoEspaco(
-        largurasColunas,
-        camposVisiveis,
-        larguraDisponivel
-      );
-
-
-    const minimos =
-      obterMinimosAjustados(
-        camposVisiveis,
-        larguraDisponivel
-      );
-
-
     const xInicial =
       evento.clientX;
+
+
+    const larguraInicial =
+      largurasColunas[
+        coluna
+      ];
 
 
     document.body.classList.add(
@@ -2587,172 +2403,28 @@ function ClientVersions() {
         MouseEvent
     ) {
 
-      const diferencaDesejada =
+      const diferenca =
         eventoMouse.clientX -
         xInicial;
 
 
-      const larguraSelecionadaInicial =
-        largurasIniciais[coluna];
-
-
-      const outrasColunas =
-        camposVisiveis.filter(
-          item =>
-            item !== coluna
-        );
-
-
-      if (
-        outrasColunas.length === 0
-      ) {
-        return;
-      }
-
-
-      let diferencaReal =
-        diferencaDesejada;
-
-
-      if (
-        diferencaDesejada > 0
-      ) {
-
-        const capacidadeReducao =
-          outrasColunas.reduce(
-            (total, item) =>
-              total +
-              Math.max(
-                0,
-                largurasIniciais[item] -
-                  minimos[item]
-              ),
-            0
-          );
-
-
-        diferencaReal =
-          Math.min(
-            diferencaDesejada,
-            capacidadeReducao
-          );
-
-      } else {
-
-        diferencaReal =
-          Math.max(
-            diferencaDesejada,
-            minimos[coluna] -
-              larguraSelecionadaInicial
-          );
-
-      }
-
-
-      const novas = {
-        ...largurasIniciais,
-      };
-
-
-      novas[coluna] =
-        larguraSelecionadaInicial +
-        diferencaReal;
-
-
-      if (
-        diferencaReal > 0
-      ) {
-
-        const capacidades =
-          outrasColunas.map(
-            item => ({
-              coluna: item,
-              capacidade:
-                Math.max(
-                  0,
-                  largurasIniciais[item] -
-                    minimos[item]
-                ),
-            })
-          );
-
-
-        const capacidadeTotal =
-          capacidades.reduce(
-            (total, item) =>
-              total +
-              item.capacidade,
-            0
-          );
-
-
-        let reduzido =
-          0;
-
-
-        capacidades.forEach(
-          (item, indice) => {
-
-            const ultimo =
-              indice ===
-              capacidades.length - 1;
-
-
-            const reducao =
-              ultimo
-                ? diferencaReal -
-                  reduzido
-                : capacidadeTotal > 0
-                  ? diferencaReal *
-                    (
-                      item.capacidade /
-                      capacidadeTotal
-                    )
-                  : 0;
-
-
-            novas[item.coluna] =
-              largurasIniciais[item.coluna] -
-              reducao;
-
-            reduzido +=
-              reducao;
-
-          }
-        );
-
-      } else if (
-        diferencaReal < 0
-      ) {
-
-        const indiceAtual =
-          camposVisiveis.indexOf(
+      const novaLargura =
+        Math.max(
+          LARGURAS_MINIMAS[
             coluna
-          );
-
-
-        const colunaCompensacao =
-          camposVisiveis[
-            indiceAtual + 1
-          ] ??
-          camposVisiveis[
-            indiceAtual - 1
-          ];
-
-
-        if (
-          colunaCompensacao
-        ) {
-          novas[colunaCompensacao] =
-            largurasIniciais[colunaCompensacao] -
-            diferencaReal;
-        }
-
-      }
+          ],
+          larguraInicial +
+            diferenca
+        );
 
 
       setLargurasColunas(
-        novas
+        atual => ({
+          ...atual,
+
+          [coluna]:
+            novaLargura,
+        })
       );
 
     }
@@ -3021,6 +2693,10 @@ function ClientVersions() {
       );
 
       setVersao(
+        ""
+      );
+
+      setRegimeFiltro(
         ""
       );
 
@@ -3514,6 +3190,50 @@ function ClientVersions() {
 
           </select>
 
+
+          <select
+            value={
+              regimeFiltro
+            }
+            onChange={
+              evento =>
+                setRegimeFiltro(
+                  evento
+                    .target
+                    .value
+                )
+            }
+          >
+
+            <option value="">
+              Todos os regimes
+            </option>
+
+
+            {regimesDisponiveis.map(
+              item => (
+
+                <option
+                  key={
+                    item
+                  }
+                  value={
+                    item
+                  }
+                >
+                  {item}
+                </option>
+
+              )
+            )}
+
+
+            <option value="__nao_consultado__">
+              Não consultado
+            </option>
+
+          </select>
+
         </section>
 
 
@@ -3568,6 +3288,13 @@ function ClientVersions() {
 
               <table
                 className="client-versions-table"
+                style={{
+                  width:
+                    `${larguraTotalTabela}px`,
+
+                  minWidth:
+                    `${larguraTotalTabela}px`,
+                }}
               >
 
                 <colgroup>

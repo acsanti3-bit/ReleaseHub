@@ -241,11 +241,12 @@
   display: grid;
 
   grid-template-columns:
-    minmax(300px, 1.5fr)
-    135px
-    minmax(170px, 220px)
-    minmax(180px, 220px)
-    minmax(150px, 190px);
+    minmax(240px, 1.35fr)
+    minmax(90px, .55fr)
+    minmax(140px, .9fr)
+    minmax(145px, .95fr)
+    minmax(125px, .8fr)
+    minmax(145px, .9fr);
 
   gap: 9px;
 
@@ -366,7 +367,7 @@
   width: 100%;
   min-width: 0;
 
-  overflow-x: hidden;
+  overflow-x: auto;
   overflow-y: hidden;
 }
 
@@ -1120,7 +1121,7 @@ body.dark-mode .client-versions-tax-regime {
    ========================= */
 
 .client-versions-table-wrapper {
-  overflow-x: hidden;
+  overflow-x: auto;
   overflow-y: hidden;
 }
 
