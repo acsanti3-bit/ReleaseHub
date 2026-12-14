@@ -369,17 +369,17 @@
 
   overflow-x: auto;
   overflow-y: hidden;
+
+  background: #fff;
 }
 
 
 .client-versions-table {
-  width: 100%;
-
-  min-width: 100%;
-
   border-collapse: collapse;
 
   table-layout: fixed;
+
+  max-width: none;
 }
 
 
@@ -1117,7 +1117,7 @@ body.dark-mode .client-versions-tax-regime {
 }
 
 /* =========================
-   COLUNAS ADAPTÁVEIS
+   COLUNAS / ROLAGEM
    ========================= */
 
 .client-versions-table-wrapper {
@@ -1126,9 +1126,14 @@ body.dark-mode .client-versions-tax-regime {
 }
 
 .client-versions-table {
-  width: 100%;
-  min-width: 0;
-  max-width: 100%;
+  max-width: none;
+}
+
+html.dark
+.client-versions-table-wrapper,
+body.dark-mode
+.client-versions-table-wrapper {
+  background: #162131;
 }
 
 .client-versions-source {
