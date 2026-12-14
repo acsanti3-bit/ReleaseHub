@@ -1042,3 +1042,73 @@ html.dark
   }
 
 }
+/* =========================
+   REGIME TRIBUTÁRIO
+   ========================= */
+
+.client-versions-tax-button {
+  min-height: 30px;
+  padding: 0 10px;
+
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+
+  background: #ffffff;
+  color: #005aa9;
+
+  font-size: 11px;
+  font-weight: 700;
+
+  cursor: pointer;
+}
+
+.client-versions-tax-button:hover:not(:disabled) {
+  border-color: #93c5fd;
+  background: #eff6ff;
+}
+
+.client-versions-tax-button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+.client-versions-tax-regime {
+  display: inline-flex;
+  align-items: center;
+
+  min-height: 28px;
+  padding: 0 9px;
+
+  border-radius: 999px;
+
+  background: #f1f5f9;
+  color: #334155;
+
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.client-versions-tax-regime-simples_nacional,
+.client-versions-tax-regime-mei {
+  background: #ecfdf3;
+  color: #027a48;
+}
+
+.client-versions-tax-regime-lucro_real,
+.client-versions-tax-regime-lucro_presumido,
+.client-versions-tax-regime-lucro_arbitrado {
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+body.dark-mode .client-versions-tax-button {
+  border-color: #475569;
+  background: #0f172a;
+  color: #93c5fd;
+}
+
+body.dark-mode .client-versions-tax-regime {
+  background: #1e293b;
+  color: #e2e8f0;
+}

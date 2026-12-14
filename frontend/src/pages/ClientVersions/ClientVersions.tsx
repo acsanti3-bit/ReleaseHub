@@ -29,6 +29,7 @@ import {
 } from "../../services/AuthService";
 
 import {
+  consultarRegimeTributario,
   importarVersoesClientes,
   listarVersoesClientes,
 } from "../../services/ClientVersionService";
@@ -38,6 +39,7 @@ import {
 } from "../../services/ReleaseEnvironmentService";
 
 import type {
+  ClientTaxRegime,
   ClientVersion,
   ClientVersionImport,
   ClientVersionImportRow,
@@ -66,6 +68,7 @@ type Feedback = {
 type CampoOrdenacao =
   | "cliente"
   | "documento"
+  | "regime"
   | "uf"
   | "parceiro"
   | "produto"
@@ -125,6 +128,9 @@ const LARGURAS_INICIAIS:
   documento:
     180,
 
+  regime:
+    180,
+
   uf:
     75,
 
@@ -153,6 +159,9 @@ const LARGURAS_MINIMAS:
 
   documento:
     125,
+
+  regime:
+    140,
 
   uf:
     55,
@@ -197,6 +206,14 @@ const COLUNAS:
 
       titulo:
         "CPF/CNPJ",
+    },
+
+    {
+      campo:
+        "regime",
+
+      titulo:
+        "Regime tributário",
     },
 
     {
@@ -1231,6 +1248,24 @@ function ClientVersions() {
 
 
   const [
+    regimes,
+    setRegimes,
+  ] =
+    useState<
+      Record<string, ClientTaxRegime>
+    >({});
+
+
+  const [
+    consultandoRegime,
+    setConsultandoRegime,
+  ] =
+    useState<
+      Record<string, boolean>
+    >({});
+
+
+  const [
     carregando,
     setCarregando,
   ] =
@@ -1347,7 +1382,9 @@ function ClientVersions() {
     );
 
 
-  async function carregar() {
+  async function carregar(
+    atualizarIntelliWeb = false
+  ) {
 
     try {
 
@@ -1362,7 +1399,9 @@ function ClientVersions() {
       ] =
         await Promise.all(
           [
-            listarVersoesClientes(),
+            listarVersoesClientes(
+              atualizarIntelliWeb
+            ),
             listarAmbientes(),
           ]
         );
@@ -1376,6 +1415,26 @@ function ClientVersions() {
       setUltimaImportacao(
         resultadoClientes.lastImport
       );
+
+
+      setRegimes(
+        resultadoClientes.taxRegimes ?? {}
+      );
+
+
+      if (
+        atualizarIntelliWeb &&
+        resultadoClientes.syncedRows !== null &&
+        resultadoClientes.syncedRows !== undefined
+      ) {
+        setFeedback({
+          tipo:
+            "sucesso",
+
+          texto:
+            `${resultadoClientes.syncedRows} registros atualizados diretamente do IntelliWeb.`,
+        });
+      }
 
 
       setReleasesConcluidas(
@@ -1768,6 +1827,18 @@ function ClientVersions() {
                   break;
 
 
+                case "regime":
+
+                  comparacao =
+                    (regimes[a.document]?.label ?? "")
+                      .localeCompare(
+                        regimes[b.document]?.label ?? "",
+                        "pt-BR"
+                      );
+
+                  break;
+
+
                 case "uf":
 
                   comparacao =
@@ -1862,6 +1933,7 @@ function ClientVersions() {
         produto,
         versao,
         releasesConcluidas,
+        regimes,
         campoOrdenacao,
         direcaoOrdenacao,
       ]
@@ -1948,6 +2020,79 @@ function ClientVersions() {
       "asc"
       ? "↑"
       : "↓";
+
+  }
+
+
+  async function consultarRegime(
+    cliente: ClientVersion
+  ) {
+
+    const documento =
+      cliente.document.replace(
+        /\D/g,
+        ""
+      );
+
+
+    if (
+      documento.length !== 14
+    ) {
+      setFeedback({
+        tipo:
+          "erro",
+
+        texto:
+          "Esse registro não possui um CNPJ válido para consulta.",
+      });
+
+      return;
+    }
+
+
+    try {
+      setConsultandoRegime(
+        atual => ({
+          ...atual,
+          [documento]: true,
+        })
+      );
+
+
+      const resultado =
+        await consultarRegimeTributario(
+          documento
+        );
+
+
+      setRegimes(
+        atual => ({
+          ...atual,
+          [documento]: resultado,
+        })
+      );
+
+    } catch (
+      erro
+    ) {
+      setFeedback({
+        tipo:
+          "erro",
+
+        texto:
+          erro instanceof Error
+            ? erro.message
+            : "Não foi possível consultar o regime tributário.",
+      });
+
+    } finally {
+      setConsultandoRegime(
+        atual => ({
+          ...atual,
+          [documento]: false,
+        })
+      );
+    }
 
   }
 
@@ -2353,7 +2498,7 @@ function ClientVersions() {
 
 
             <p>
-              Consulte versões, produtos e quantidade de licenças ativas a partir do relatório importado.
+              Consulte diretamente no IntelliWeb as versões instaladas nos clientes e acompanhe o regime tributário por CNPJ.
             </p>
 
           </div>
@@ -2366,7 +2511,9 @@ function ClientVersions() {
               className="client-versions-refresh"
               onClick={
                 () =>
-                  void carregar()
+                  void carregar(
+                    true
+                  )
               }
               disabled={
                 carregando ||
@@ -2380,7 +2527,7 @@ function ClientVersions() {
                 }
               />
 
-              Atualizar
+              Atualizar IntelliWeb
 
             </button>
 
@@ -2571,7 +2718,7 @@ function ClientVersions() {
 
               {ultimaImportacao.totalRows}
               {" "}
-              registros importados
+              registros na última consulta
 
             </span>
 
@@ -2806,7 +2953,7 @@ function ClientVersions() {
 
               {clientes.length ===
                 0
-                ? "Nenhum Excel foi importado ainda."
+                ? "Nenhuma consulta de clientes foi realizada ainda."
                 : "Nenhum cliente encontrado com esses filtros."}
 
             </div>
@@ -2946,6 +3093,62 @@ function ClientVersions() {
                             {formatarDocumento(
                               cliente.document
                             )}
+
+                          </td>
+
+
+                          <td>
+
+                            {(() => {
+                              const documento =
+                                cliente.document.replace(
+                                  /\D/g,
+                                  ""
+                                );
+
+                              const regime =
+                                regimes[documento];
+
+                              if (
+                                regime
+                              ) {
+                                return (
+                                  <span
+                                    className={`client-versions-tax-regime client-versions-tax-regime-${regime.regime}`}
+                                    title={
+                                      regime.referenceYear
+                                        ? `${regime.source} · ano-base ${regime.referenceYear}`
+                                        : regime.source
+                                    }
+                                  >
+                                    {regime.label}
+                                    {regime.referenceYear
+                                      ? ` (${regime.referenceYear})`
+                                      : ""}
+                                  </span>
+                                );
+                              }
+
+                              return (
+                                <button
+                                  type="button"
+                                  className="client-versions-tax-button"
+                                  disabled={
+                                    documento.length !== 14 ||
+                                    consultandoRegime[documento] === true
+                                  }
+                                  onClick={() =>
+                                    void consultarRegime(
+                                      cliente
+                                    )
+                                  }
+                                >
+                                  {consultandoRegime[documento]
+                                    ? "Consultando..."
+                                    : "Consultar"}
+                                </button>
+                              );
+                            })()}
 
                           </td>
 

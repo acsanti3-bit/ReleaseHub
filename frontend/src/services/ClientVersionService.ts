@@ -1,4 +1,5 @@
 import type {
+  ClientTaxRegime,
   ClientVersionImportRow,
   ClientVersionsResponse,
 } from "../types/clientVersions";
@@ -32,12 +33,29 @@ async function lerResposta(
 }
 
 
-export async function listarVersoesClientes():
-Promise<ClientVersionsResponse> {
+export async function listarVersoesClientes(
+  atualizarIntelliWeb = false
+): Promise<ClientVersionsResponse> {
+
+  const url =
+    new URL(
+      `${API_BASE_URL}/api/client-versions`
+    );
+
+
+  if (
+    atualizarIntelliWeb
+  ) {
+    url.searchParams.set(
+      "refresh",
+      "1"
+    );
+  }
+
 
   const response =
     await fetch(
-      `${API_BASE_URL}/api/client-versions`,
+      url.toString(),
       {
         method:
           "GET",
@@ -117,4 +135,67 @@ export async function importarVersoesClientes(
 
 
   return data as ClientVersionsResponse;
+}
+
+
+export async function consultarRegimeTributario(
+  cnpj: string,
+  atualizar = false
+): Promise<ClientTaxRegime> {
+
+  const url =
+    new URL(
+      `${API_BASE_URL}/api/company-tax-regime`
+    );
+
+
+  url.searchParams.set(
+    "cnpj",
+    cnpj
+  );
+
+
+  if (
+    atualizar
+  ) {
+    url.searchParams.set(
+      "refresh",
+      "1"
+    );
+  }
+
+
+  const response =
+    await fetch(
+      url.toString(),
+      {
+        method:
+          "GET",
+
+        credentials:
+          "include",
+
+        cache:
+          "no-store",
+      }
+    );
+
+
+  const data =
+    await lerResposta(
+      response
+    );
+
+
+  if (
+    !response.ok
+  ) {
+    throw new Error(
+      data.erro ||
+      "Não foi possível consultar o regime tributário."
+    );
+  }
+
+
+  return data as ClientTaxRegime;
 }

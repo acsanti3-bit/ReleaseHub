@@ -18,9 +18,20 @@ export interface ClientVersionImport {
   importedAt: string;
 }
 
+export interface ClientTaxRegime {
+  document: string;
+  regime: string;
+  label: string;
+  source: string;
+  referenceYear: number | null;
+  consultedAt: string;
+}
+
 export interface ClientVersionsResponse {
   clients: ClientVersion[];
   lastImport: ClientVersionImport | null;
+  taxRegimes?: Record<string, ClientTaxRegime>;
+  syncedRows?: number | null;
 }
 
 export interface ClientVersionImportRow {
