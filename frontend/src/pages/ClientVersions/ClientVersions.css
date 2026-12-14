@@ -364,8 +364,10 @@
 
 .client-versions-table-wrapper {
   width: 100%;
+  min-width: 0;
 
-  overflow-x: auto;
+  overflow-x: hidden;
+  overflow-y: hidden;
 }
 
 
@@ -1111,4 +1113,140 @@ body.dark-mode .client-versions-tax-button {
 body.dark-mode .client-versions-tax-regime {
   background: #1e293b;
   color: #e2e8f0;
+}
+
+/* =========================
+   COLUNAS ADAPTÁVEIS
+   ========================= */
+
+.client-versions-table-wrapper {
+  overflow-x: hidden;
+  overflow-y: hidden;
+}
+
+.client-versions-table {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.client-versions-source {
+  display: inline-flex;
+  align-items: center;
+
+  max-width: 100%;
+  min-height: 26px;
+
+  padding: 4px 8px;
+
+  overflow: hidden;
+
+  border-radius: 6px;
+
+  background: #f2f4f7;
+  color: #475467;
+
+  font-size: 11px;
+  font-weight: 700;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.client-versions-source-empty {
+  color: #98a2b3;
+}
+
+.client-versions-column-menu {
+  position: fixed;
+  z-index: 9999;
+
+  width: 190px;
+
+  padding: 8px;
+
+  border: 1px solid #d0d5dd;
+  border-radius: 10px;
+
+  background: #ffffff;
+
+  box-shadow:
+    0 10px 30px
+    rgba(16, 24, 40, .16);
+
+  color: #344054;
+}
+
+.client-versions-column-menu-title {
+  padding: 4px 6px 7px;
+
+  color: #667085;
+
+  font-size: 10px;
+  font-weight: 800;
+
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+
+.client-versions-column-menu-option {
+  min-height: 34px;
+
+  padding: 6px;
+
+  border-radius: 7px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  cursor: pointer;
+}
+
+.client-versions-column-menu-option:hover {
+  background: #f2f4f7;
+}
+
+.client-versions-column-menu-option input {
+  margin: 0;
+
+  accent-color: #005aa9;
+}
+
+.client-versions-column-menu small {
+  display: block;
+
+  padding: 5px 6px 2px;
+
+  color: #98a2b3;
+
+  font-size: 10px;
+  line-height: 1.35;
+}
+
+html.dark .client-versions-source,
+body.dark-mode .client-versions-source {
+  background: #243244;
+  color: #dbe4ee;
+}
+
+html.dark .client-versions-column-menu,
+body.dark-mode .client-versions-column-menu {
+  border-color: #334155;
+  background: #162131;
+  color: #e2e8f0;
+}
+
+html.dark .client-versions-column-menu-title,
+body.dark-mode .client-versions-column-menu-title {
+  color: #94a3b8;
+}
+
+html.dark .client-versions-column-menu-option:hover,
+body.dark-mode .client-versions-column-menu-option:hover {
+  background: #1e293b;
 }

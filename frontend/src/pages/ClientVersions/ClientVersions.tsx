@@ -69,6 +69,7 @@ type CampoOrdenacao =
   | "cliente"
   | "documento"
   | "regime"
+  | "fonte"
   | "uf"
   | "parceiro"
   | "produto"
@@ -131,6 +132,9 @@ const LARGURAS_INICIAIS:
   regime:
     180,
 
+  fonte:
+    170,
+
   uf:
     75,
 
@@ -163,6 +167,9 @@ const LARGURAS_MINIMAS:
   regime:
     140,
 
+  fonte:
+    120,
+
   uf:
     55,
 
@@ -181,6 +188,159 @@ const LARGURAS_MINIMAS:
   licencas:
     100,
 };
+
+
+function obterMinimosAjustados(
+  colunas: ColunaTabela[],
+  larguraDisponivel: number
+): Record<ColunaTabela, number> {
+
+  const resultado = {
+    ...LARGURAS_MINIMAS,
+  };
+
+
+  const somaMinimos =
+    colunas.reduce(
+      (total, coluna) =>
+        total +
+        LARGURAS_MINIMAS[coluna],
+      0
+    );
+
+
+  if (
+    larguraDisponivel <= 0 ||
+    somaMinimos <= larguraDisponivel
+  ) {
+    return resultado;
+  }
+
+
+  const fator =
+    larguraDisponivel /
+    somaMinimos;
+
+
+  colunas.forEach(
+    coluna => {
+      resultado[coluna] =
+        Math.max(
+          42,
+          LARGURAS_MINIMAS[coluna] * fator
+        );
+    }
+  );
+
+
+  return resultado;
+}
+
+
+function ajustarLargurasAoEspaco(
+  larguras: LargurasColunas,
+  colunas: ColunaTabela[],
+  larguraDisponivel: number
+): LargurasColunas {
+
+  if (
+    larguraDisponivel <= 0 ||
+    colunas.length === 0
+  ) {
+    return larguras;
+  }
+
+
+  const minimos =
+    obterMinimosAjustados(
+      colunas,
+      larguraDisponivel
+    );
+
+
+  const somaMinimos =
+    colunas.reduce(
+      (total, coluna) =>
+        total +
+        minimos[coluna],
+      0
+    );
+
+
+  const sobra =
+    Math.max(
+      0,
+      larguraDisponivel -
+        somaMinimos
+    );
+
+
+  const pesos =
+    colunas.map(
+      coluna =>
+        Math.max(
+          1,
+          larguras[coluna] -
+            minimos[coluna]
+        )
+    );
+
+
+  const somaPesos =
+    pesos.reduce(
+      (total, peso) =>
+        total + peso,
+      0
+    );
+
+
+  const ajustadas = {
+    ...larguras,
+  };
+
+
+  let acumulado =
+    0;
+
+
+  colunas.forEach(
+    (coluna, indice) => {
+
+      if (
+        indice ===
+        colunas.length - 1
+      ) {
+        ajustadas[coluna] =
+          Math.max(
+            1,
+            larguraDisponivel -
+              acumulado
+          );
+
+        return;
+      }
+
+
+      const largura =
+        minimos[coluna] +
+        sobra *
+          (
+            pesos[indice] /
+            somaPesos
+          );
+
+
+      ajustadas[coluna] =
+        largura;
+
+      acumulado +=
+        largura;
+    }
+  );
+
+
+  return ajustadas;
+}
 
 
 const COLUNAS:
@@ -214,6 +374,14 @@ const COLUNAS:
 
       titulo:
         "Regime tributário",
+    },
+
+    {
+      campo:
+        "fonte",
+
+      titulo:
+        "Fonte",
     },
 
     {
@@ -1213,6 +1381,12 @@ function ClientVersions() {
     );
 
 
+  const tableWrapperRef =
+    useRef<HTMLDivElement>(
+      null
+    );
+
+
   const [
     clientes,
     setClientes,
@@ -1263,6 +1437,27 @@ function ClientVersions() {
     useState<
       Record<string, boolean>
     >({});
+
+
+  const [
+    fonteVisivel,
+    setFonteVisivel,
+  ] =
+    useState(
+      false
+    );
+
+
+  const [
+    menuColunas,
+    setMenuColunas,
+  ] =
+    useState<{
+      x: number;
+      y: number;
+    } | null>(
+      null
+    );
 
 
   const [
@@ -1532,6 +1727,168 @@ function ClientVersions() {
     },
     []
   );
+
+
+  useEffect(
+    () => {
+
+      function fecharMenuColunas() {
+
+        setMenuColunas(
+          null
+        );
+
+      }
+
+
+      function tratarTecla(
+        evento:
+          KeyboardEvent
+      ) {
+
+        if (
+          evento.key ===
+          "Escape"
+        ) {
+
+          fecharMenuColunas();
+
+        }
+
+      }
+
+
+      window.addEventListener(
+        "click",
+        fecharMenuColunas
+      );
+
+      window.addEventListener(
+        "resize",
+        fecharMenuColunas
+      );
+
+      window.addEventListener(
+        "keydown",
+        tratarTecla
+      );
+
+
+      return () => {
+
+        window.removeEventListener(
+          "click",
+          fecharMenuColunas
+        );
+
+        window.removeEventListener(
+          "resize",
+          fecharMenuColunas
+        );
+
+        window.removeEventListener(
+          "keydown",
+          tratarTecla
+        );
+
+      };
+
+    },
+    []
+  );
+
+
+  const colunasVisiveis =
+    useMemo(
+      () =>
+        COLUNAS.filter(
+          coluna =>
+            coluna.campo !==
+              "fonte" ||
+            fonteVisivel
+        ),
+      [
+        fonteVisivel,
+      ]
+    );
+
+
+  useEffect(
+    () => {
+
+      const wrapperAtual =
+        tableWrapperRef.current;
+
+
+      if (
+        wrapperAtual ===
+          null
+      ) {
+        return;
+      }
+
+
+      const wrapperSeguro:
+        HTMLDivElement =
+        wrapperAtual;
+
+
+      const camposVisiveis =
+        colunasVisiveis.map(
+          coluna =>
+            coluna.campo
+        );
+
+
+      function ajustar() {
+
+        const larguraDisponivel =
+          wrapperSeguro.clientWidth;
+
+
+        if (
+          larguraDisponivel <= 0
+        ) {
+          return;
+        }
+
+
+        setLargurasColunas(
+          atuais =>
+            ajustarLargurasAoEspaco(
+              atuais,
+              camposVisiveis,
+              larguraDisponivel
+            )
+        );
+
+      }
+
+
+      ajustar();
+
+
+      const observer =
+        new ResizeObserver(
+          ajustar
+        );
+
+
+      observer.observe(
+        wrapperSeguro
+      );
+
+
+      return () => {
+        observer.disconnect();
+      };
+
+    },
+    [
+      colunasVisiveis,
+    ]
+  );
+
 
 
   const ufs =
@@ -1830,9 +2187,41 @@ function ClientVersions() {
                 case "regime":
 
                   comparacao =
-                    (regimes[a.document]?.label ?? "")
+                    (regimes[
+                      a.document.replace(
+                        /\D/g,
+                        ""
+                      )
+                    ]?.label ?? "")
                       .localeCompare(
-                        regimes[b.document]?.label ?? "",
+                        regimes[
+                          b.document.replace(
+                            /\D/g,
+                            ""
+                          )
+                        ]?.label ?? "",
+                        "pt-BR"
+                      );
+
+                  break;
+
+
+                case "fonte":
+
+                  comparacao =
+                    (regimes[
+                      a.document.replace(
+                        /\D/g,
+                        ""
+                      )
+                    ]?.source ?? "")
+                      .localeCompare(
+                        regimes[
+                          b.document.replace(
+                            /\D/g,
+                            ""
+                          )
+                        ]?.source ?? "",
                         "pt-BR"
                       );
 
@@ -2097,6 +2486,44 @@ function ClientVersions() {
   }
 
 
+  function abrirMenuColunas(
+    evento:
+      ReactMouseEvent<HTMLElement>
+  ) {
+
+    evento.preventDefault();
+
+    evento.stopPropagation();
+
+
+    const larguraMenu =
+      190;
+
+    const alturaMenu =
+      92;
+
+
+    setMenuColunas({
+      x:
+        Math.min(
+          evento.clientX,
+          window.innerWidth -
+            larguraMenu -
+            8
+        ),
+
+      y:
+        Math.min(
+          evento.clientY,
+          window.innerHeight -
+            alturaMenu -
+            8
+        ),
+    });
+
+  }
+
+
   function iniciarRedimensionamento(
     evento:
       ReactMouseEvent<HTMLDivElement>,
@@ -2106,18 +2533,48 @@ function ClientVersions() {
   ) {
 
     evento.preventDefault();
-
     evento.stopPropagation();
+
+
+    const wrapper =
+      tableWrapperRef.current;
+
+
+    if (
+      !wrapper
+    ) {
+      return;
+    }
+
+
+    const camposVisiveis =
+      colunasVisiveis.map(
+        item =>
+          item.campo
+      );
+
+
+    const larguraDisponivel =
+      wrapper.clientWidth;
+
+
+    const largurasIniciais =
+      ajustarLargurasAoEspaco(
+        largurasColunas,
+        camposVisiveis,
+        larguraDisponivel
+      );
+
+
+    const minimos =
+      obterMinimosAjustados(
+        camposVisiveis,
+        larguraDisponivel
+      );
 
 
     const xInicial =
       evento.clientX;
-
-
-    const larguraInicial =
-      largurasColunas[
-        coluna
-      ];
 
 
     document.body.classList.add(
@@ -2130,28 +2587,172 @@ function ClientVersions() {
         MouseEvent
     ) {
 
-      const diferenca =
+      const diferencaDesejada =
         eventoMouse.clientX -
         xInicial;
 
 
-      const novaLargura =
-        Math.max(
-          LARGURAS_MINIMAS[
-            coluna
-          ],
-          larguraInicial +
-            diferenca
+      const larguraSelecionadaInicial =
+        largurasIniciais[coluna];
+
+
+      const outrasColunas =
+        camposVisiveis.filter(
+          item =>
+            item !== coluna
         );
 
 
-      setLargurasColunas(
-        atual => ({
-          ...atual,
+      if (
+        outrasColunas.length === 0
+      ) {
+        return;
+      }
 
-          [coluna]:
-            novaLargura,
-        })
+
+      let diferencaReal =
+        diferencaDesejada;
+
+
+      if (
+        diferencaDesejada > 0
+      ) {
+
+        const capacidadeReducao =
+          outrasColunas.reduce(
+            (total, item) =>
+              total +
+              Math.max(
+                0,
+                largurasIniciais[item] -
+                  minimos[item]
+              ),
+            0
+          );
+
+
+        diferencaReal =
+          Math.min(
+            diferencaDesejada,
+            capacidadeReducao
+          );
+
+      } else {
+
+        diferencaReal =
+          Math.max(
+            diferencaDesejada,
+            minimos[coluna] -
+              larguraSelecionadaInicial
+          );
+
+      }
+
+
+      const novas = {
+        ...largurasIniciais,
+      };
+
+
+      novas[coluna] =
+        larguraSelecionadaInicial +
+        diferencaReal;
+
+
+      if (
+        diferencaReal > 0
+      ) {
+
+        const capacidades =
+          outrasColunas.map(
+            item => ({
+              coluna: item,
+              capacidade:
+                Math.max(
+                  0,
+                  largurasIniciais[item] -
+                    minimos[item]
+                ),
+            })
+          );
+
+
+        const capacidadeTotal =
+          capacidades.reduce(
+            (total, item) =>
+              total +
+              item.capacidade,
+            0
+          );
+
+
+        let reduzido =
+          0;
+
+
+        capacidades.forEach(
+          (item, indice) => {
+
+            const ultimo =
+              indice ===
+              capacidades.length - 1;
+
+
+            const reducao =
+              ultimo
+                ? diferencaReal -
+                  reduzido
+                : capacidadeTotal > 0
+                  ? diferencaReal *
+                    (
+                      item.capacidade /
+                      capacidadeTotal
+                    )
+                  : 0;
+
+
+            novas[item.coluna] =
+              largurasIniciais[item.coluna] -
+              reducao;
+
+            reduzido +=
+              reducao;
+
+          }
+        );
+
+      } else if (
+        diferencaReal < 0
+      ) {
+
+        const indiceAtual =
+          camposVisiveis.indexOf(
+            coluna
+          );
+
+
+        const colunaCompensacao =
+          camposVisiveis[
+            indiceAtual + 1
+          ] ??
+          camposVisiveis[
+            indiceAtual - 1
+          ];
+
+
+        if (
+          colunaCompensacao
+        ) {
+          novas[colunaCompensacao] =
+            largurasIniciais[colunaCompensacao] -
+            diferencaReal;
+        }
+
+      }
+
+
+      setLargurasColunas(
+        novas
       );
 
     }
@@ -2960,26 +3561,29 @@ function ClientVersions() {
 
           ) : (
 
-            <div className="client-versions-table-wrapper">
+            <div
+              ref={tableWrapperRef}
+              className="client-versions-table-wrapper"
+            >
 
-              <table className="client-versions-table">
+              <table
+                className="client-versions-table"
+              >
 
                 <colgroup>
 
-                  {(
-                    Object.keys(
-                      largurasColunas
-                    ) as ColunaTabela[]
-                  ).map(
-                    coluna => (
+                  {colunasVisiveis.map(
+                    ({
+                      campo,
+                    }) => (
 
                       <col
                         key={
-                          coluna
+                          campo
                         }
                         style={{
                           width:
-                            `${largurasColunas[coluna]}px`,
+                            `${largurasColunas[campo]}px`,
                         }}
                       />
 
@@ -2989,11 +3593,16 @@ function ClientVersions() {
                 </colgroup>
 
 
-                <thead>
+                <thead
+                  onContextMenu={
+                    abrirMenuColunas
+                  }
+                  title="Clique com o botão direito para escolher colunas"
+                >
 
                   <tr>
 
-                    {COLUNAS.map(
+                    {colunasVisiveis.map(
                       ({
                         campo,
                         titulo,
@@ -3153,6 +3762,45 @@ function ClientVersions() {
                           </td>
 
 
+                          {fonteVisivel && (
+
+                            <td>
+
+                              {(() => {
+                                const documento =
+                                  cliente.document.replace(
+                                    /\D/g,
+                                    ""
+                                  );
+
+                                const regime =
+                                  regimes[
+                                    documento
+                                  ];
+
+                                return regime?.source ? (
+                                  <span
+                                    className="client-versions-source"
+                                    title={
+                                      regime.referenceYear
+                                        ? `${regime.source} · ano-base ${regime.referenceYear}`
+                                        : regime.source
+                                    }
+                                  >
+                                    {regime.source}
+                                  </span>
+                                ) : (
+                                  <span className="client-versions-source-empty">
+                                    -
+                                  </span>
+                                );
+                              })()}
+
+                            </td>
+
+                          )}
+
+
                           <td>
 
                             {cliente.state ||
@@ -3246,6 +3894,65 @@ function ClientVersions() {
           )}
 
         </section>
+
+
+        {menuColunas && (
+
+          <div
+            className="client-versions-column-menu"
+            style={{
+              left:
+                `${menuColunas.x}px`,
+
+              top:
+                `${menuColunas.y}px`,
+            }}
+            role="menu"
+            onClick={
+              evento =>
+                evento.stopPropagation()
+            }
+            onContextMenu={
+              evento =>
+                evento.preventDefault()
+            }
+          >
+
+            <div className="client-versions-column-menu-title">
+              Colunas
+            </div>
+
+
+            <label className="client-versions-column-menu-option">
+
+              <input
+                type="checkbox"
+                checked={
+                  fonteVisivel
+                }
+                onChange={
+                  evento =>
+                    setFonteVisivel(
+                      evento.currentTarget.checked
+                    )
+                }
+              />
+
+
+              <span>
+                Fonte
+              </span>
+
+            </label>
+
+
+            <small>
+              A Fonte fica oculta por padrão.
+            </small>
+
+          </div>
+
+        )}
 
       </div>
 
