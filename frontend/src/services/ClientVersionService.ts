@@ -203,7 +203,7 @@ export async function consultarRegimeTributario(
 
 
 export async function sincronizarRegimesTributarios(
-  limit = 25
+  limit = 8
 ): Promise<ClientTaxRegimeSyncResponse> {
 
   const response =

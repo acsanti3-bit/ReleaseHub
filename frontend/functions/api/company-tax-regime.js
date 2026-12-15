@@ -73,25 +73,6 @@ async function buscarCache(context, cnpj) {
   return item ? mapearCache(item) : null;
 }
 
-async function buscarTodosCaches(context) {
-  const resultado = await context.env.DB
-    .prepare(`
-      SELECT document, regime, label, source, reference_year, consulted_at
-      FROM company_tax_regimes
-    `)
-    .all();
-
-  const regimes = {};
-
-  for (const item of resultado.results ?? []) {
-    const cnpj = limparCnpj(item.document);
-    if (!cnpj) continue;
-    regimes[cnpj] = mapearCache(item);
-  }
-
-  return regimes;
-}
-
 async function salvarCache(context, resultado) {
   await context.env.DB
     .prepare(`
@@ -117,149 +98,174 @@ async function salvarCache(context, resultado) {
   return buscarCache(context, resultado.document);
 }
 
-function normalizarFormaTributacao(valor) {
+function textoNormalizado(valor) {
   return String(valor ?? "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
     .trim()
-    .toUpperCase()
-    .replace(/\s+/g, "_");
+    .toLowerCase()
+    .replace(/[_-]+/g, " ")
+    .replace(/\s+/g, " ");
 }
 
-function rotuloFormaTributacao(forma) {
-  switch (forma) {
-    case "LUCRO_REAL":
-      return "Lucro Real";
-    case "LUCRO_PRESUMIDO":
-      return "Lucro Presumido";
-    case "LUCRO_ARBITRADO":
-      return "Lucro Arbitrado";
-    case "IMUNE":
-      return "Imune";
-    case "ISENTO":
-      return "Isento";
-    default:
-      return "Regime normal";
+function primeiroValor(data, nomes) {
+  for (const nome of nomes) {
+    if (data && data[nome] !== undefined && data[nome] !== null) {
+      return data[nome];
+    }
   }
+
+  return undefined;
 }
 
-async function consultarCnpjApi(context, cnpj) {
-  const key = String(context.env.CNPJAPI_KEY ?? "").trim();
-  if (!key) return null;
+function interpretarRespostaBinobo(data, cnpj) {
+  const raiz =
+    data?.dados && typeof data.dados === "object"
+      ? data.dados
+      : data?.data && typeof data.data === "object"
+        ? data.data
+        : data;
 
-  const response = await fetch(`https://api.cnpjapi.com.br/${cnpj}`, {
-    method: "GET",
-    headers: {
-      Accept: "application/json",
-      Authorization: `Bearer ${key}`,
-    },
-  });
+  const mei = primeiroValor(raiz, [
+    "mei",
+    "isMei",
+    "is_mei",
+    "optanteMei",
+    "optante_mei",
+    "opcaoPeloMei",
+    "opcao_pelo_mei",
+  ]);
 
-  if (response.status === 429) {
-    return null;
-  }
+  const simples = primeiroValor(raiz, [
+    "simples",
+    "simplesNacional",
+    "simples_nacional",
+    "isSimples",
+    "is_simples",
+    "optanteSimples",
+    "optante_simples",
+    "opcaoPeloSimples",
+    "opcao_pelo_simples",
+  ]);
 
-  if (!response.ok) {
-    return null;
-  }
-
-  const data = await response.json();
-  const crts = Array.isArray(data?.CrtCompativeis) ? data.CrtCompativeis : [];
-
-  if (crts.includes(4)) {
+  if (mei === true || textoNormalizado(mei) === "sim") {
     return {
       document: cnpj,
       regime: "mei",
       label: "MEI",
-      source: "CNPJAPI",
+      source: "Binobo",
       referenceYear: null,
     };
   }
 
-  if (crts.includes(1) || crts.includes(2)) {
+  if (simples === true || textoNormalizado(simples) === "sim") {
     return {
       document: cnpj,
       regime: "simples_nacional",
       label: "Simples Nacional",
-      source: "CNPJAPI",
+      source: "Binobo",
       referenceYear: null,
     };
   }
 
-  const formas = Array.isArray(data?.RegimeTributario?.FormaTributacao)
-    ? data.RegimeTributario.FormaTributacao
-    : [];
+  const regimeBruto = primeiroValor(raiz, [
+    "regime",
+    "regimeTributario",
+    "regime_tributario",
+    "tipoRegime",
+    "tipo_regime",
+    "classificacao",
+    "tipo",
+    "label",
+    "nome",
+    "descricao",
+  ]);
 
-  const forma = normalizarFormaTributacao(formas[0]);
-  const ano = Number(data?.RegimeTributario?.AnoReferencia);
+  const regime = textoNormalizado(regimeBruto);
 
-  if (!forma) return null;
+  if (regime.includes("mei")) {
+    return {
+      document: cnpj,
+      regime: "mei",
+      label: "MEI",
+      source: "Binobo",
+      referenceYear: null,
+    };
+  }
 
-  return {
-    document: cnpj,
-    regime: forma.toLowerCase(),
-    label: rotuloFormaTributacao(forma),
-    source: "ECF/CNPJAPI",
-    referenceYear: Number.isFinite(ano) ? ano : null,
-  };
+  if (regime.includes("simples")) {
+    return {
+      document: cnpj,
+      regime: "simples_nacional",
+      label: "Simples Nacional",
+      source: "Binobo",
+      referenceYear: null,
+    };
+  }
+
+  if (
+    regime.includes("regular") ||
+    regime.includes("presumido") ||
+    regime.includes("real") ||
+    regime.includes("normal")
+  ) {
+    return {
+      document: cnpj,
+      regime: "regime_normal",
+      label: "Regime normal",
+      source: "Binobo",
+      referenceYear: null,
+    };
+  }
+
+  throw new Error(
+    "O Binobo respondeu, mas não foi possível identificar o regime tributário."
+  );
 }
 
-async function consultarMinhaReceita(cnpj) {
-  const response = await fetch(`https://minhareceita.org/${cnpj}`, {
-    method: "GET",
-    headers: {
-      Accept: "application/json",
-      "User-Agent": "IWS-ReleaseHub/1.0 (consulta-regime-tributario)",
-    },
-  });
+async function consultarBinobo(cnpj) {
+  const response = await fetch(
+    `https://www.binobo.com.br/tabelas/api/v1/regime/${cnpj}`,
+    {
+      method: "GET",
+      headers: {
+        Accept: "application/json",
+        "User-Agent": "IWS-ReleaseHub/1.0 (consulta-regime-tributario)",
+      },
+    }
+  );
+
+  if (response.status === 429) {
+    const retryAfter = Number(response.headers.get("Retry-After"));
+    const segundos =
+      Number.isFinite(retryAfter) && retryAfter > 0
+        ? Math.ceil(retryAfter)
+        : 65;
+
+    const erro = new Error(
+      `O Binobo atingiu o limite temporário de consultas. Tente novamente em ${segundos} segundos.`
+    );
+
+    erro.retryAfter = segundos;
+    throw erro;
+  }
 
   if (response.status === 404) {
     return {
       document: cnpj,
       regime: "nao_encontrado",
       label: "Não encontrado",
-      source: "Minha Receita",
+      source: "Binobo",
       referenceYear: null,
     };
   }
 
   if (!response.ok) {
-    throw new Error(`Minha Receita retornou o erro ${response.status}.`);
+    throw new Error(`O Binobo retornou o erro ${response.status}.`);
   }
 
   const data = await response.json();
-
-  if (data?.opcao_pelo_mei === true) {
-    return {
-      document: cnpj,
-      regime: "mei",
-      label: "MEI",
-      source: "Minha Receita",
-      referenceYear: null,
-    };
-  }
-
-  if (data?.opcao_pelo_simples === true) {
-    return {
-      document: cnpj,
-      regime: "simples_nacional",
-      label: "Simples Nacional",
-      source: "Minha Receita",
-      referenceYear: null,
-    };
-  }
-
-  return {
-    document: cnpj,
-    regime: "regime_normal",
-    label: "Regime normal",
-    source: "Minha Receita",
-    referenceYear: null,
-  };
-}
-
-async function consultarRegime(context, cnpj) {
-  const resultadoDetalhado = await consultarCnpjApi(context, cnpj);
-  if (resultadoDetalhado) return resultadoDetalhado;
-  return consultarMinhaReceita(cnpj);
+  return interpretarRespostaBinobo(data, cnpj);
 }
 
 async function buscarCnpjsPendentes(context, limite) {
@@ -334,35 +340,32 @@ async function sincronizarLote(context, limite) {
   const cnpjs = await buscarCnpjsPendentes(context, limite);
   const atualizados = {};
   const erros = [];
+  let retryAfter = null;
 
-  const concorrencia = 5;
+  for (const cnpj of cnpjs) {
+    try {
+      const resultado = await consultarBinobo(cnpj);
+      const salvo = await salvarCache(context, resultado);
+      atualizados[cnpj] = salvo;
+    } catch (erro) {
+      const segundos = Number(erro?.retryAfter);
 
-  for (let inicio = 0; inicio < cnpjs.length; inicio += concorrencia) {
-    const grupo = cnpjs.slice(inicio, inicio + concorrencia);
-
-    const resultados = await Promise.allSettled(
-      grupo.map(async cnpj => {
-        const resultado = await consultarRegime(context, cnpj);
-        const salvo = await salvarCache(context, resultado);
-        return salvo;
-      })
-    );
-
-    resultados.forEach((resultado, indice) => {
-      const cnpj = grupo[indice];
-
-      if (resultado.status === "fulfilled") {
-        atualizados[cnpj] = resultado.value;
-      } else {
-        erros.push({
-          document: cnpj,
-          erro:
-            resultado.reason instanceof Error
-              ? resultado.reason.message
-              : "Falha ao consultar CNPJ.",
-        });
+      if (Number.isFinite(segundos) && segundos > 0) {
+        retryAfter = Math.ceil(segundos);
       }
-    });
+
+      erros.push({
+        document: cnpj,
+        erro:
+          erro instanceof Error
+            ? erro.message
+            : "Falha ao consultar CNPJ.",
+      });
+
+      if (retryAfter !== null) {
+        break;
+      }
+    }
   }
 
   const remaining = await contarPendentes(context);
@@ -374,6 +377,7 @@ async function sincronizarLote(context, limite) {
     taxRegimes: atualizados,
     errors: erros,
     complete: remaining === 0,
+    retryAfter,
   };
 }
 
@@ -401,11 +405,13 @@ export async function onRequestGet(context) {
       return respostaJson(context, cache);
     }
 
-    const resultado = await consultarRegime(context, cnpj);
+    const resultado = await consultarBinobo(cnpj);
     const salvo = await salvarCache(context, resultado);
     return respostaJson(context, salvo);
   } catch (erro) {
     console.error("Erro ao consultar regime tributário:", erro);
+
+    const retryAfter = Number(erro?.retryAfter);
 
     return respostaJson(
       context,
@@ -414,8 +420,12 @@ export async function onRequestGet(context) {
           erro instanceof Error
             ? erro.message
             : "Não foi possível consultar o regime tributário.",
+        retryAfter:
+          Number.isFinite(retryAfter) && retryAfter > 0
+            ? Math.ceil(retryAfter)
+            : null,
       },
-      500
+      Number.isFinite(retryAfter) && retryAfter > 0 ? 429 : 500
     );
   }
 }
@@ -425,17 +435,19 @@ export async function onRequestPost(context) {
     await garantirTabela(context);
 
     const body = await context.request.json().catch(() => ({}));
-    const limiteSolicitado = Number(body?.limit ?? 25);
+    const limiteSolicitado = Number(body?.limit ?? 8);
+
+    // O endpoint /regime do Binobo tem limite específico de 10/min por IP.
+    // Usamos no máximo 8 por rodada para manter margem de segurança.
     const limite = Math.min(
-      40,
+      8,
       Math.max(
         1,
-        Number.isFinite(limiteSolicitado) ? Math.trunc(limiteSolicitado) : 25
+        Number.isFinite(limiteSolicitado) ? Math.trunc(limiteSolicitado) : 8
       )
     );
 
     const resultado = await sincronizarLote(context, limite);
-
     return respostaJson(context, resultado);
   } catch (erro) {
     console.error("Erro ao sincronizar regimes tributários:", erro);

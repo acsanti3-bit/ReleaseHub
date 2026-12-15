@@ -2330,12 +2330,12 @@ function ClientVersions() {
 
       for (
         let ciclo = 0;
-        ciclo < 30;
+        ciclo < 100;
         ciclo += 1
       ) {
         const resultado =
           await sincronizarRegimesTributarios(
-            25
+            8
           );
 
 
@@ -2373,8 +2373,16 @@ function ClientVersions() {
         }
 
 
+        const esperaSegundos =
+          resultado.retryAfter &&
+          resultado.retryAfter > 0
+            ? resultado.retryAfter + 5
+            : 65;
+
+
         if (
-          resultado.processed === 0
+          resultado.processed === 0 &&
+          !resultado.retryAfter
         ) {
           const primeiroErro =
             resultado.errors?.[0]
@@ -2387,11 +2395,20 @@ function ClientVersions() {
         }
 
 
+        setFeedback({
+          tipo:
+            "sucesso",
+
+          texto:
+            `${totalProcessados} CNPJs atualizados. ${restantes} pendentes. Próxima rodada em ${esperaSegundos} segundos.`,
+        });
+
+
         await new Promise<void>(
           resolve =>
             window.setTimeout(
               resolve,
-              250
+              esperaSegundos * 1000
             )
         );
       }
@@ -2406,7 +2423,7 @@ function ClientVersions() {
 
           texto:
             totalProcessados > 0
-              ? `${totalProcessados} CNPJs tiveram o regime tributário atualizado.`
+              ? `${totalProcessados} CNPJs tiveram o regime tributário atualizado pelo Binobo.`
               : "Todos os regimes tributários já estavam atualizados.",
         });
 
@@ -2514,6 +2531,16 @@ function ClientVersions() {
           .toLowerCase()
           .includes(
             "rate limit"
+          ) ||
+        mensagem
+          .toLowerCase()
+          .includes(
+            "binobo atingiu o limite"
+          ) ||
+        mensagem
+          .toLowerCase()
+          .includes(
+            "tente novamente em"
           );
 
 

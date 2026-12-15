@@ -39,6 +39,7 @@ export interface ClientTaxRegimeSyncResponse {
   taxRegimes: Record<string, ClientTaxRegime>;
   errors: ClientTaxRegimeSyncError[];
   complete: boolean;
+  retryAfter?: number | null;
 }
 
 export interface ClientVersionsResponse {
