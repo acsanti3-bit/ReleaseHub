@@ -31,6 +31,7 @@ import {
 import {
   consultarRegimeTributario,
   importarVersoesClientes,
+  sincronizarRegimesTributarios,
   listarVersoesClientes,
 } from "../../services/ClientVersionService";
 
@@ -1287,6 +1288,42 @@ function ClientVersions() {
 
 
   const [
+    regimeApiLimitada,
+    setRegimeApiLimitada,
+  ] =
+    useState(
+      false
+    );
+
+
+  const [
+    sincronizandoRegimes,
+    setSincronizandoRegimes,
+  ] =
+    useState(
+      false
+    );
+
+
+  const [
+    progressoRegimes,
+    setProgressoRegimes,
+  ] =
+    useState<{
+      processados: number;
+      restantes: number;
+    } | null>(
+      null
+    );
+
+
+  const regimeCooldownRef =
+    useRef<number | null>(
+      null
+    );
+
+
+  const [
     fonteVisivel,
     setFonteVisivel,
   ] =
@@ -2260,6 +2297,151 @@ function ClientVersions() {
   }
 
 
+  async function atualizarTodosRegimes() {
+
+    try {
+      setSincronizandoRegimes(
+        true
+      );
+
+      setFeedback(
+        null
+      );
+
+      setRegimeApiLimitada(
+        false
+      );
+
+      setProgressoRegimes({
+        processados: 0,
+        restantes: 0,
+      });
+
+
+      let totalProcessados =
+        0;
+
+      let restantes =
+        0;
+
+      let concluiu =
+        false;
+
+
+      for (
+        let ciclo = 0;
+        ciclo < 30;
+        ciclo += 1
+      ) {
+        const resultado =
+          await sincronizarRegimesTributarios(
+            25
+          );
+
+
+        totalProcessados +=
+          resultado.processed;
+
+        restantes =
+          resultado.remaining;
+
+
+        setRegimes(
+          atual => ({
+            ...atual,
+            ...resultado.taxRegimes,
+          })
+        );
+
+
+        setProgressoRegimes({
+          processados:
+            totalProcessados,
+
+          restantes,
+        });
+
+
+        if (
+          resultado.complete ||
+          restantes === 0
+        ) {
+          concluiu =
+            true;
+
+          break;
+        }
+
+
+        if (
+          resultado.processed === 0
+        ) {
+          const primeiroErro =
+            resultado.errors?.[0]
+              ?.erro;
+
+          throw new Error(
+            primeiroErro ||
+            `Não foi possível continuar a atualização. Ainda restam ${restantes} CNPJs.`
+          );
+        }
+
+
+        await new Promise<void>(
+          resolve =>
+            window.setTimeout(
+              resolve,
+              250
+            )
+        );
+      }
+
+
+      if (
+        concluiu
+      ) {
+        setFeedback({
+          tipo:
+            "sucesso",
+
+          texto:
+            totalProcessados > 0
+              ? `${totalProcessados} CNPJs tiveram o regime tributário atualizado.`
+              : "Todos os regimes tributários já estavam atualizados.",
+        });
+
+      } else {
+        setFeedback({
+          tipo:
+            "erro",
+
+          texto:
+            `A atualização foi pausada com ${restantes} CNPJs ainda pendentes.`,
+        });
+      }
+
+    } catch (
+      erro
+    ) {
+      setFeedback({
+        tipo:
+          "erro",
+
+        texto:
+          erro instanceof Error
+            ? erro.message
+            : "Não foi possível atualizar os regimes tributários.",
+      });
+
+    } finally {
+      setSincronizandoRegimes(
+        false
+      );
+    }
+
+  }
+
+
   async function consultarRegime(
     cliente: ClientVersion
   ) {
@@ -2311,15 +2493,74 @@ function ClientVersions() {
     } catch (
       erro
     ) {
-      setFeedback({
-        tipo:
-          "erro",
+      const mensagem =
+        erro instanceof Error
+          ? erro.message
+          : "Não foi possível consultar o regime tributário.";
 
-        texto:
-          erro instanceof Error
-            ? erro.message
-            : "Não foi possível consultar o regime tributário.",
-      });
+
+      const limiteAtingido =
+        mensagem
+          .toLowerCase()
+          .includes(
+            "limitou temporariamente"
+          ) ||
+        mensagem
+          .toLowerCase()
+          .includes(
+            "muitas consultas"
+          ) ||
+        mensagem
+          .toLowerCase()
+          .includes(
+            "rate limit"
+          );
+
+
+      if (
+        limiteAtingido
+      ) {
+        setRegimeApiLimitada(
+          true
+        );
+
+        setFeedback(
+          null
+        );
+
+
+        if (
+          regimeCooldownRef.current !==
+          null
+        ) {
+          window.clearTimeout(
+            regimeCooldownRef.current
+          );
+        }
+
+
+        regimeCooldownRef.current =
+          window.setTimeout(
+            () => {
+              setRegimeApiLimitada(
+                false
+              );
+
+              regimeCooldownRef.current =
+                null;
+            },
+            5 * 60 * 1000
+          );
+
+      } else {
+        setFeedback({
+          tipo:
+            "erro",
+
+          texto:
+            mensagem,
+        });
+      }
 
     } finally {
       setConsultandoRegime(
@@ -2794,7 +3035,8 @@ function ClientVersions() {
               }
               disabled={
                 carregando ||
-                importando
+                importando ||
+                sincronizandoRegimes
               }
             >
 
@@ -2812,6 +3054,37 @@ function ClientVersions() {
             {podeImportar && (
 
               <>
+
+                <button
+                  type="button"
+                  className="client-versions-refresh"
+                  onClick={
+                    () =>
+                      void atualizarTodosRegimes()
+                  }
+                  disabled={
+                    carregando ||
+                    importando ||
+                    sincronizandoRegimes
+                  }
+                  title="Atualiza em lote os regimes tributários que ainda não estão no cache"
+                >
+
+                  <MdRefresh
+                    size={
+                      19
+                    }
+                  />
+
+
+                  {sincronizandoRegimes
+                    ? progressoRegimes
+                      ? `Regimes: ${progressoRegimes.processados} atualizados`
+                      : "Atualizando regimes..."
+                    : "Atualizar regimes"}
+
+                </button>
+
 
                 <input
                   ref={
@@ -2856,7 +3129,8 @@ function ClientVersions() {
                         ?.click()
                   }
                   disabled={
-                    importando
+                    importando ||
+                    sincronizandoRegimes
                   }
                 >
 
@@ -3471,6 +3745,7 @@ function ClientVersions() {
                                   className="client-versions-tax-button"
                                   disabled={
                                     documento.length !== 14 ||
+                                    regimeApiLimitada ||
                                     consultandoRegime[documento] === true
                                   }
                                   onClick={() =>
@@ -3479,9 +3754,11 @@ function ClientVersions() {
                                     )
                                   }
                                 >
-                                  {consultandoRegime[documento]
-                                    ? "Consultando..."
-                                    : "Consultar"}
+                                  {regimeApiLimitada
+                                    ? "Tentar depois"
+                                    : consultandoRegime[documento]
+                                      ? "Consultando..."
+                                      : "Consultar"}
                                 </button>
                               );
                             })()}

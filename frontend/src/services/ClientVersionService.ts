@@ -1,5 +1,6 @@
 import type {
   ClientTaxRegime,
+  ClientTaxRegimeSyncResponse,
   ClientVersionImportRow,
   ClientVersionsResponse,
 } from "../types/clientVersions";
@@ -198,4 +199,51 @@ export async function consultarRegimeTributario(
 
 
   return data as ClientTaxRegime;
+}
+
+
+export async function sincronizarRegimesTributarios(
+  limit = 25
+): Promise<ClientTaxRegimeSyncResponse> {
+
+  const response =
+    await fetch(
+      `${API_BASE_URL}/api/company-tax-regime`,
+      {
+        method:
+          "POST",
+
+        credentials:
+          "include",
+
+        headers: {
+          "Content-Type":
+            "application/json",
+        },
+
+        body:
+          JSON.stringify({
+            limit,
+          }),
+      }
+    );
+
+
+  const data =
+    await lerResposta(
+      response
+    );
+
+
+  if (
+    !response.ok
+  ) {
+    throw new Error(
+      data.erro ||
+      "Não foi possível atualizar os regimes tributários."
+    );
+  }
+
+
+  return data as ClientTaxRegimeSyncResponse;
 }

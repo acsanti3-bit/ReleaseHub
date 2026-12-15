@@ -27,6 +27,20 @@ export interface ClientTaxRegime {
   consultedAt: string;
 }
 
+export interface ClientTaxRegimeSyncError {
+  document: string;
+  erro: string;
+}
+
+export interface ClientTaxRegimeSyncResponse {
+  processed: number;
+  attempted: number;
+  remaining: number;
+  taxRegimes: Record<string, ClientTaxRegime>;
+  errors: ClientTaxRegimeSyncError[];
+  complete: boolean;
+}
+
 export interface ClientVersionsResponse {
   clients: ClientVersion[];
   lastImport: ClientVersionImport | null;

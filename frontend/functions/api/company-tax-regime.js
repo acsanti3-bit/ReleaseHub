@@ -4,7 +4,7 @@ function corsHeaders(context) {
       context.env.FRONTEND_ORIGIN || "https://releasehub.iws.com.br",
     "Access-Control-Allow-Credentials": "true",
     "Access-Control-Allow-Headers": "Content-Type",
-    "Access-Control-Allow-Methods": "GET, OPTIONS",
+    "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
     "Content-Type": "application/json; charset=UTF-8",
   };
 }
@@ -73,6 +73,25 @@ async function buscarCache(context, cnpj) {
   return item ? mapearCache(item) : null;
 }
 
+async function buscarTodosCaches(context) {
+  const resultado = await context.env.DB
+    .prepare(`
+      SELECT document, regime, label, source, reference_year, consulted_at
+      FROM company_tax_regimes
+    `)
+    .all();
+
+  const regimes = {};
+
+  for (const item of resultado.results ?? []) {
+    const cnpj = limparCnpj(item.document);
+    if (!cnpj) continue;
+    regimes[cnpj] = mapearCache(item);
+  }
+
+  return regimes;
+}
+
 async function salvarCache(context, resultado) {
   await context.env.DB
     .prepare(`
@@ -135,13 +154,11 @@ async function consultarCnpjApi(context, cnpj) {
   });
 
   if (response.status === 429) {
-    throw new Error(
-      "A cota gratuita da CNPJAPI foi atingida por enquanto. O dado já consultado continua salvo no ReleaseHub."
-    );
+    return null;
   }
 
   if (!response.ok) {
-    throw new Error(`A CNPJAPI retornou o erro ${response.status}.`);
+    return null;
   }
 
   const data = await response.json();
@@ -174,27 +191,38 @@ async function consultarCnpjApi(context, cnpj) {
   const forma = normalizarFormaTributacao(formas[0]);
   const ano = Number(data?.RegimeTributario?.AnoReferencia);
 
+  if (!forma) return null;
+
   return {
     document: cnpj,
-    regime: forma ? forma.toLowerCase() : "regime_normal",
+    regime: forma.toLowerCase(),
     label: rotuloFormaTributacao(forma),
-    source: forma ? "ECF/CNPJAPI" : "CNPJAPI",
+    source: "ECF/CNPJAPI",
     referenceYear: Number.isFinite(ano) ? ano : null,
   };
 }
 
-async function consultarBrasilApi(cnpj) {
-  const response = await fetch(`https://brasilapi.com.br/api/cnpj/v1/${cnpj}`, {
+async function consultarMinhaReceita(cnpj) {
+  const response = await fetch(`https://minhareceita.org/${cnpj}`, {
     method: "GET",
-    headers: { Accept: "application/json" },
+    headers: {
+      Accept: "application/json",
+      "User-Agent": "IWS-ReleaseHub/1.0 (consulta-regime-tributario)",
+    },
   });
 
-  if (response.status === 429) {
-    throw new Error("A API pública de CNPJ limitou temporariamente as consultas.");
+  if (response.status === 404) {
+    return {
+      document: cnpj,
+      regime: "nao_encontrado",
+      label: "Não encontrado",
+      source: "Minha Receita",
+      referenceYear: null,
+    };
   }
 
   if (!response.ok) {
-    throw new Error(`A API pública de CNPJ retornou o erro ${response.status}.`);
+    throw new Error(`Minha Receita retornou o erro ${response.status}.`);
   }
 
   const data = await response.json();
@@ -204,7 +232,7 @@ async function consultarBrasilApi(cnpj) {
       document: cnpj,
       regime: "mei",
       label: "MEI",
-      source: "BrasilAPI",
+      source: "Minha Receita",
       referenceYear: null,
     };
   }
@@ -214,7 +242,7 @@ async function consultarBrasilApi(cnpj) {
       document: cnpj,
       regime: "simples_nacional",
       label: "Simples Nacional",
-      source: "BrasilAPI",
+      source: "Minha Receita",
       referenceYear: null,
     };
   }
@@ -223,8 +251,129 @@ async function consultarBrasilApi(cnpj) {
     document: cnpj,
     regime: "regime_normal",
     label: "Regime normal",
-    source: "BrasilAPI",
+    source: "Minha Receita",
     referenceYear: null,
+  };
+}
+
+async function consultarRegime(context, cnpj) {
+  const resultadoDetalhado = await consultarCnpjApi(context, cnpj);
+  if (resultadoDetalhado) return resultadoDetalhado;
+  return consultarMinhaReceita(cnpj);
+}
+
+async function buscarCnpjsPendentes(context, limite) {
+  const ultimaImportacao = await context.env.DB
+    .prepare(`
+      SELECT id
+      FROM client_version_imports
+      ORDER BY id DESC
+      LIMIT 1
+    `)
+    .first();
+
+  if (!ultimaImportacao?.id) {
+    return [];
+  }
+
+  const resultado = await context.env.DB
+    .prepare(`
+      SELECT DISTINCT cv.document
+      FROM client_versions cv
+      LEFT JOIN company_tax_regimes ctr
+        ON ctr.document = cv.document
+      WHERE cv.import_id = ?
+        AND LENGTH(cv.document) = 14
+        AND (
+          ctr.document IS NULL
+          OR datetime(ctr.consulted_at) < datetime('now', '-30 days')
+        )
+      ORDER BY cv.document
+      LIMIT ?
+    `)
+    .bind(Number(ultimaImportacao.id), limite)
+    .all();
+
+  return (resultado.results ?? [])
+    .map(item => limparCnpj(item.document))
+    .filter(cnpj => cnpj.length === 14);
+}
+
+async function contarPendentes(context) {
+  const ultimaImportacao = await context.env.DB
+    .prepare(`
+      SELECT id
+      FROM client_version_imports
+      ORDER BY id DESC
+      LIMIT 1
+    `)
+    .first();
+
+  if (!ultimaImportacao?.id) return 0;
+
+  const resultado = await context.env.DB
+    .prepare(`
+      SELECT COUNT(DISTINCT cv.document) AS total
+      FROM client_versions cv
+      LEFT JOIN company_tax_regimes ctr
+        ON ctr.document = cv.document
+      WHERE cv.import_id = ?
+        AND LENGTH(cv.document) = 14
+        AND (
+          ctr.document IS NULL
+          OR datetime(ctr.consulted_at) < datetime('now', '-30 days')
+        )
+    `)
+    .bind(Number(ultimaImportacao.id))
+    .first();
+
+  return Number(resultado?.total ?? 0);
+}
+
+async function sincronizarLote(context, limite) {
+  const cnpjs = await buscarCnpjsPendentes(context, limite);
+  const atualizados = {};
+  const erros = [];
+
+  const concorrencia = 5;
+
+  for (let inicio = 0; inicio < cnpjs.length; inicio += concorrencia) {
+    const grupo = cnpjs.slice(inicio, inicio + concorrencia);
+
+    const resultados = await Promise.allSettled(
+      grupo.map(async cnpj => {
+        const resultado = await consultarRegime(context, cnpj);
+        const salvo = await salvarCache(context, resultado);
+        return salvo;
+      })
+    );
+
+    resultados.forEach((resultado, indice) => {
+      const cnpj = grupo[indice];
+
+      if (resultado.status === "fulfilled") {
+        atualizados[cnpj] = resultado.value;
+      } else {
+        erros.push({
+          document: cnpj,
+          erro:
+            resultado.reason instanceof Error
+              ? resultado.reason.message
+              : "Falha ao consultar CNPJ.",
+        });
+      }
+    });
+  }
+
+  const remaining = await contarPendentes(context);
+
+  return {
+    processed: Object.keys(atualizados).length,
+    attempted: cnpjs.length,
+    remaining,
+    taxRegimes: atualizados,
+    errors: erros,
+    complete: remaining === 0,
   };
 }
 
@@ -252,10 +401,7 @@ export async function onRequestGet(context) {
       return respostaJson(context, cache);
     }
 
-    const resultado =
-      (await consultarCnpjApi(context, cnpj)) ||
-      (await consultarBrasilApi(cnpj));
-
+    const resultado = await consultarRegime(context, cnpj);
     const salvo = await salvarCache(context, resultado);
     return respostaJson(context, salvo);
   } catch (erro) {
@@ -268,6 +414,39 @@ export async function onRequestGet(context) {
           erro instanceof Error
             ? erro.message
             : "Não foi possível consultar o regime tributário.",
+      },
+      500
+    );
+  }
+}
+
+export async function onRequestPost(context) {
+  try {
+    await garantirTabela(context);
+
+    const body = await context.request.json().catch(() => ({}));
+    const limiteSolicitado = Number(body?.limit ?? 25);
+    const limite = Math.min(
+      40,
+      Math.max(
+        1,
+        Number.isFinite(limiteSolicitado) ? Math.trunc(limiteSolicitado) : 25
+      )
+    );
+
+    const resultado = await sincronizarLote(context, limite);
+
+    return respostaJson(context, resultado);
+  } catch (erro) {
+    console.error("Erro ao sincronizar regimes tributários:", erro);
+
+    return respostaJson(
+      context,
+      {
+        erro:
+          erro instanceof Error
+            ? erro.message
+            : "Não foi possível sincronizar os regimes tributários.",
       },
       500
     );
