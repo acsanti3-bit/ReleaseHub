@@ -30,13 +30,13 @@
     position: absolute;
     inset: 0 auto 0 0;
     width: 5px;
-    background: #005AA9;
+    background: #01273E;
 }
 
 .dashboard-eyebrow {
     display: inline-flex;
     margin-bottom: 8px;
-    color: #F58220;
+    color: #31ACC1;
     font-size: 11px;
     font-weight: 800;
     letter-spacing: .55px;
@@ -45,7 +45,7 @@
 
 .dashboard-hero-copy h1 {
     margin: 0;
-    color: #005AA9;
+    color: #01273E;
     font-size: 34px;
     line-height: 1.08;
     font-weight: 800;
@@ -64,7 +64,7 @@
     flex-direction: column;
     gap: 14px;
     padding: 20px;
-    border-top: 4px solid #F58220;
+    border-top: 4px solid #31ACC1;
 }
 
 .dashboard-release-card-header {
@@ -91,7 +91,7 @@
 
 .dashboard-release-card-header strong {
     overflow: hidden;
-    color: #005AA9;
+    color: #01273E;
     font-size: 17px;
     line-height: 1.2;
     text-overflow: ellipsis;
@@ -120,7 +120,7 @@
     border: 1px solid #D6E0E8;
     border-radius: 9px;
     background: #FFF;
-    color: #005AA9;
+    color: #01273E;
     font-size: 12px;
     font-weight: 700;
     outline: none;
@@ -130,7 +130,7 @@
 
 .dashboard-release-actions select:hover,
 .dashboard-release-actions select:focus {
-    border-color: #005AA9;
+    border-color: #01273E;
     box-shadow: 0 0 0 3px rgba(0, 90, 169, .07);
 }
 
@@ -144,7 +144,7 @@
     padding: 0 16px;
     border: none;
     border-radius: 9px;
-    background: #F58220;
+    background: #31ACC1;
     color: #FFF;
     font-size: 12px;
     font-weight: 800;
@@ -195,7 +195,7 @@
 
 .dashboard-empty h2 {
     margin: 0;
-    color: #005AA9;
+    color: #01273E;
     font-size: 22px;
 }
 

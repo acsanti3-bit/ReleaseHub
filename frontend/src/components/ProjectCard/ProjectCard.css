@@ -2,7 +2,7 @@
     background: #FFF;
     border-radius: 15px;
     border: 1px solid #E4E9EE;
-    border-left: 5px solid #005AA9;
+    border-left: 5px solid #01273E;
     padding: 17px 18px;
     box-shadow: 0 5px 16px rgba(0, 0, 0, .07);
     display: flex;
@@ -32,7 +32,7 @@
 .release-project-title h2 {
     margin: 0;
     min-width: 0;
-    color: #005AA9;
+    color: #01273E;
     font-size: 22px;
     line-height: 1.15;
     font-weight: 700;
@@ -61,7 +61,7 @@
 
 .release-task-total {
     background: #EEF5FF;
-    color: #005AA9;
+    color: #01273E;
     padding: 4px 9px;
     border-radius: 20px;
     font-size: 11px;
@@ -74,7 +74,7 @@
     border: 1px solid #D5E2EE;
     border-radius: 9px;
     background: #FFF;
-    color: #005AA9;
+    color: #01273E;
     cursor: pointer;
     display: flex;
     align-items: center;
@@ -84,8 +84,8 @@
 }
 
 .release-edit-button:hover {
-    background: #005AA9;
-    border-color: #005AA9;
+    background: #01273E;
+    border-color: #01273E;
     color: #FFF;
 }
 

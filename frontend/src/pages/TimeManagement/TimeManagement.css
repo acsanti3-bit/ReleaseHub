@@ -16,7 +16,7 @@
 .time-management-kicker {
   display: block;
   margin-bottom: 5px;
-  color: #f58220;
+  color: #31ACC1;
   font-size: 11px;
   font-weight: 800;
   text-transform: uppercase;
@@ -25,7 +25,7 @@
 
 .time-management-header h1 {
   margin: 0;
-  color: #005aa9;
+  color: #01273E;
   font-size: 36px;
   font-weight: 750;
 }
@@ -52,7 +52,7 @@
 
 .time-management-query-card {
   border-left:
-    4px solid #005aa9;
+    4px solid #01273E;
 }
 
 .time-management-refine-card {
@@ -88,7 +88,7 @@
   height: 30px;
   border-radius: 9px;
   background: #eef6fc;
-  color: #005aa9;
+  color: #01273E;
   font-size: 13px;
   font-weight: 800;
 }
@@ -162,7 +162,7 @@
 
 .time-management-field input:focus,
 .time-management-field select:focus {
-  border-color: #005aa9;
+  border-color: #01273E;
   box-shadow:
     0 0 0 3px
     rgba(0, 90, 169, 0.08);
@@ -176,7 +176,7 @@
   padding: 0 20px;
   border: 0;
   border-radius: 9px;
-  background: #005aa9;
+  background: #01273E;
   color: #ffffff;
   font-size: 12px;
   font-weight: 700;
@@ -202,9 +202,9 @@
 
 .time-management-export-button {
   padding: 8px 14px;
-  border: 1px solid #005aa9;
+  border: 1px solid #01273E;
   border-radius: 8px;
-  background: #005aa9;
+  background: #01273E;
   color: #ffffff;
   font-size: 11px;
   font-weight: 700;
@@ -300,7 +300,7 @@
 .time-management-department-manage:hover:not(:disabled) {
   border-color: #b8c3ce;
   background: #f8fafc;
-  color: #005aa9;
+  color: #01273E;
 }
 
 .time-management-shortcuts button:disabled {
@@ -336,7 +336,7 @@
 }
 
 .time-management-project-filter select:focus {
-  border-color: #005aa9;
+  border-color: #01273E;
   box-shadow:
     0 0 0 3px
     rgba(0, 90, 169, 0.08);
@@ -351,7 +351,7 @@
 }
 
 .time-management-department-manage {
-  color: #005aa9;
+  color: #01273E;
 }
 
 .time-management-department-manage.danger {
@@ -404,7 +404,7 @@
   left: 0;
   width: 3px;
   height: 100%;
-  background: #005aa9;
+  background: #01273E;
   opacity: 0.75;
 }
 
@@ -434,7 +434,7 @@
 }
 
 .time-management-summary-card.warning::before {
-  background: #f58220;
+  background: #31ACC1;
   opacity: 1;
 }
 
@@ -578,7 +578,7 @@
   height: 100%;
   min-width: 3px;
   border-radius: inherit;
-  background: #005aa9;
+  background: #01273E;
   transition:
     width 0.25s ease;
 }
@@ -653,7 +653,7 @@
 
 .time-management-project-chevron {
   width: 14px;
-  color: #005aa9;
+  color: #01273E;
   font-size: 12px;
   text-align: center;
 }
@@ -699,7 +699,7 @@
 
 .time-management-project-user-row strong {
   flex: 0 0 auto;
-  color: #005aa9;
+  color: #01273E;
   font-size: 12px;
 }
 
@@ -781,7 +781,7 @@ html.dark
   border: 1px solid #d8e0e8;
   border-radius: 8px;
   background: #ffffff;
-  color: #005aa9;
+  color: #01273E;
   font-size: 14px;
   line-height: 1;
   cursor: pointer;
@@ -797,7 +797,7 @@ html.dark
 }
 
 .time-management-table-collapse-button:focus-visible {
-  border-color: #005aa9;
+  border-color: #01273E;
   box-shadow:
     0 0 0 3px
     rgba(0, 90, 169, 0.10);
@@ -895,7 +895,7 @@ html.dark
 }
 
 .time-management-sort.active {
-  color: #005aa9;
+  color: #01273E;
 }
 
 .time-management-sort span {
@@ -925,7 +925,7 @@ html.dark
 }
 
 .time-management-hours {
-  color: #005aa9;
+  color: #01273E;
   font-weight: 800;
   white-space: nowrap;
 }
@@ -947,7 +947,7 @@ html.dark
 /* LINK DA TAREFA */
 
 .time-management-task-link {
-  color: #005aa9;
+  color: #01273E;
   font-weight: 700;
   text-decoration: none;
 }
@@ -1059,7 +1059,7 @@ html.dark .time-management-header {
 }
 
 html.dark .time-management-kicker {
-  color: #f58220;
+  color: #31ACC1;
 }
 
 html.dark .time-management-header h1,

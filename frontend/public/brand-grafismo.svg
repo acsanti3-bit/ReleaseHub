@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <defs>
+    <mask id="iws-cut">
+      <rect width="600" height="600" fill="white"/>
+      <path d="M430 34 Q380 300 430 566 L456 566 Q406 300 456 34Z" fill="black"/>
+      <path d="M510 104 Q470 300 510 496 L532 496 Q492 300 532 104Z" fill="black"/>
+    </mask>
+  </defs>
+  <circle cx="300" cy="300" r="280" fill="#31ACC1" mask="url(#iws-cut)"/>
+</svg>

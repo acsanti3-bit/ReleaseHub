@@ -6,7 +6,7 @@ import {
 
 import "./TvDashboard.css";
 
-import logo from "../../assets/images/logo.png";
+import logo from "../../assets/images/iws-logo-positive.png";
 
 import TvProjectCard from "../../components/TvProjectCard/TvProjectCard";
 

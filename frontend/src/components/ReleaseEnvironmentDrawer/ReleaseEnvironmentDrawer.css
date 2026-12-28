@@ -54,7 +54,7 @@
 .release-drawer-header h2 {
     margin: 0;
 
-    color: #005aa9;
+    color: #01273E;
 
     font-size: 22px;
 }
@@ -140,7 +140,7 @@
 
 
 .release-field input:focus {
-    border-color: #005aa9;
+    border-color: #01273E;
 
     box-shadow:
         0 0 0 3px
@@ -159,7 +159,7 @@
 
     border-left:
         4px solid
-        #005aa9;
+        #01273E;
 
     border-radius: 8px;
 }
@@ -168,7 +168,7 @@
 .release-reference strong {
     display: block;
 
-    color: #005aa9;
+    color: #01273E;
 
     font-size: 12px;
 }
@@ -241,7 +241,7 @@
 
 
 .release-tv-controls-text strong {
-    color: #005aa9;
+    color: #01273E;
 
     font-size: 12px;
 }
@@ -275,7 +275,7 @@
     border-radius: 7px;
 
     background: #ffffff;
-    color: #005aa9;
+    color: #01273E;
 
     font-size: 10px;
     font-weight: 700;
@@ -290,7 +290,7 @@
 
 
 .release-tv-actions button:hover {
-    border-color: #005aa9;
+    border-color: #01273E;
 
     background: #eef6fd;
 }
@@ -367,7 +367,7 @@
     border-radius: 5px;
 
     background: #e4f1fb;
-    color: #005aa9;
+    color: #01273E;
 
     font-size: 8px;
     font-weight: 700;
@@ -403,7 +403,7 @@
 
 .release-system-version:focus,
 .release-system-executable:focus {
-    border-color: #005aa9;
+    border-color: #01273E;
 
     box-shadow:
         0 0 0 3px
@@ -439,7 +439,7 @@
 
     flex-shrink: 0;
 
-    accent-color: #005aa9;
+    accent-color: #01273E;
 
     cursor: pointer;
 }
@@ -459,7 +459,7 @@
 
 .release-system-row-reference
 .release-system-name {
-    color: #005aa9;
+    color: #01273E;
 }
 
 
@@ -467,7 +467,7 @@
 .release-system-version {
     border-color: #9fc6e5;
 
-    color: #005aa9;
+    color: #01273E;
 
     font-weight: 600;
 }
@@ -484,7 +484,7 @@
     border: none;
     border-radius: 9px;
 
-    background: #005aa9;
+    background: #01273E;
     color: #ffffff;
 
     font-size: 13px;
@@ -612,7 +612,7 @@
     padding: 2px 6px;
     border-radius: 999px;
     background: #eaf2f8;
-    color: #005aa9;
+    color: #01273E;
     font-size: 9px;
     font-weight: 700;
     line-height: 1.4;
@@ -653,7 +653,7 @@
 .release-remessa-heading strong {
     display: block;
 
-    color: #005aa9;
+    color: #01273E;
 
     font-size: 12px;
 }
@@ -767,7 +767,7 @@
 
 .release-remessa-grid input:focus,
 .release-remessa-field input:focus {
-    border-color: #005aa9;
+    border-color: #01273E;
 
     box-shadow:
         0 0 0 3px
@@ -784,7 +784,7 @@
     border: none;
     border-radius: 7px;
 
-    background: #005aa9;
+    background: #01273E;
     color: #ffffff;
 
     font-size: 11px;
@@ -1003,7 +1003,7 @@
 
 
 .release-intellicash-remessa-required input:focus {
-    border-color: #f58220;
+    border-color: #31ACC1;
 
     box-shadow:
         0 0 0 3px
@@ -1337,7 +1337,7 @@ html.dark .release-intellicash-remessa-required input {
 }
 
 html.dark .release-intellicash-remessa-required input:focus {
-    border-color: #F58220;
+    border-color: #31ACC1;
 
     box-shadow:
         0 0 0 3px
@@ -1358,7 +1358,7 @@ html.dark .release-intellicash-remessa-required input:focus {
     border-radius: 6px;
     padding: 2px 5px;
     background: #fff;
-    color: #005aa9;
+    color: #01273E;
     font-size: 10px;
     font-weight: 700;
     cursor: pointer;

@@ -1,6 +1,6 @@
 .tv-project-card{
 
-    --project-color:#005AA9;
+    --project-color:#01273E;
 
     color-scheme:only light;
 
@@ -288,7 +288,7 @@
 }
 
 .tv-status-card-clickable:focus-visible{
-    outline:2px solid #005AA9;
+    outline:2px solid #01273E;
     outline-offset:1px;
 }
 
@@ -394,16 +394,16 @@
 }
 
 .tv-status-card-total .tv-status-indicator{
-    background:#005AA9;
+    background:#01273E;
 }
 
 .tv-status-card-total .tv-status-card-top{
-    color:#005AA9;
+    color:#01273E;
     font-weight:700;
 }
 
 .tv-status-card-total strong{
-    color:#005AA9;
+    color:#01273E;
     font-weight:800;
 }
 
@@ -970,7 +970,7 @@
 }
 
 .tv-redmine-login-close:focus-visible{
-    outline:2px solid #005AA9;
+    outline:2px solid #01273E;
     outline-offset:2px;
 }
 
@@ -980,7 +980,7 @@
     padding:6px 10px;
     border-radius:999px;
     background:#EEF5FF;
-    color:#005AA9;
+    color:#01273E;
     font-size:10px;
     line-height:1;
     font-weight:700;
@@ -1040,8 +1040,8 @@
 }
 
 .tv-redmine-login-primary{
-    border:1px solid #005AA9;
-    background:#005AA9;
+    border:1px solid #01273E;
+    background:#01273E;
     color:#FFF;
     box-shadow:0 5px 14px rgba(0,90,169,.18);
 }
@@ -1053,7 +1053,7 @@
 }
 
 .tv-redmine-login-actions button:focus-visible{
-    outline:2px solid #005AA9;
+    outline:2px solid #01273E;
     outline-offset:2px;
 }
 

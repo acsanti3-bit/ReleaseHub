@@ -8,7 +8,7 @@
     appearance: none;
     min-width: 0;
     border: 1px solid #E2E7EC;
-    border-top: 4px solid #005AA9;
+    border-top: 4px solid #01273E;
     border-radius: 14px;
     background: #FFF;
     padding: 15px 16px;
@@ -33,7 +33,7 @@
 }
 
 .stats-card-active {
-    border-color: #005AA9;
+    border-color: #01273E;
     background: #F7FBFF;
     box-shadow: 0 0 0 2px rgba(0, 90, 169, .08), 0 7px 18px rgba(0, 0, 0, .08);
 }

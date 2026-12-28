@@ -4,7 +4,7 @@
 
     position: relative;
 
-    background: #005AA9;
+    background: #01273E;
     color: white;
 
     display: flex;
@@ -323,7 +323,7 @@
 
 .sidebar nav a.active,
 .sidebar nav a.active:hover {
-    background: #F58220;
+    background: #31ACC1;
     color: white;
 }
 
@@ -490,7 +490,7 @@ html.dark
 .sidebar nav a.active,
 html.dark
 .sidebar nav a.active:hover {
-    background: #F58220;
+    background: #31ACC1;
     color: #FFFFFF;
 }
 

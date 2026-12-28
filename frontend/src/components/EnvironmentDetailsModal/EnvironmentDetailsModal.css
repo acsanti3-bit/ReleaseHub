@@ -115,12 +115,12 @@
 }
 
 .environment-details-tabs button:hover {
-    color: #005aa9;
+    color: #01273E;
 }
 
 .environment-details-tabs button.is-active {
-    border-bottom-color: #005aa9;
-    color: #005aa9;
+    border-bottom-color: #01273E;
+    color: #01273E;
 }
 
 .environment-details-tab-count {
@@ -132,7 +132,7 @@
     justify-content: center;
     border-radius: 999px;
     background: #eaf3fb;
-    color: #005aa9;
+    color: #01273E;
     font-size: 10px;
 }
 
@@ -281,7 +281,7 @@
     justify-content: center;
     border-radius: 7px;
     background: #eef5fb;
-    color: #005aa9;
+    color: #01273E;
     font-size: 12px;
 }
 
@@ -312,7 +312,7 @@
 }
 
 .environment-details-system strong {
-    color: #005aa9;
+    color: #01273E;
     font-size: 12px;
     overflow-wrap: anywhere;
     text-align: right;
@@ -358,7 +358,7 @@
     border: 1px solid #d9e6f0;
     border-radius: 50%;
     background: #f2f7fb;
-    color: #005aa9;
+    color: #01273E;
 }
 
 .environment-details-history-body {
@@ -447,7 +447,7 @@
     gap: 6px;
     border: 0;
     border-radius: 8px;
-    background: #005aa9;
+    background: #01273E;
     color: #ffffff;
     font-size: 11px;
     font-weight: 750;
@@ -468,7 +468,7 @@
 .environment-details-note {
     padding: 13px 14px;
     border: 1px solid #e0e6eb;
-    border-left: 3px solid #f58220;
+    border-left: 3px solid #31ACC1;
     border-radius: 9px;
     background: #ffffff;
 }
@@ -621,7 +621,7 @@
     border-radius: 999px;
 
     background: #eaf2f8;
-    color: #005aa9;
+    color: #01273E;
 
     font-size: 9px;
     font-weight: 700;
@@ -697,7 +697,7 @@
 
 
 .environment-details-remessa footer strong {
-    color: #005aa9;
+    color: #01273E;
 
     font-size: 12px;
 }
@@ -936,7 +936,7 @@ html.dark .environment-details-note-form-footer > span {
 html.dark .environment-details-note {
     background: #1B2737;
     border-color: #2C3B4E;
-    border-left-color: #F58220;
+    border-left-color: #31ACC1;
 }
 
 html.dark .environment-details-note p {

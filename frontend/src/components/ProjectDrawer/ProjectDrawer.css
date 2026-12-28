@@ -66,7 +66,7 @@
 
     margin:0;
 
-    color:#005AA9;
+    color:#01273E;
 
     font-size:28px;
 
@@ -96,7 +96,7 @@
 
 .drawer-header button:hover{
 
-    background:#F58220;
+    background:#31ACC1;
 
     color:#FFF;
 
@@ -152,7 +152,7 @@
 
 .drawer-body input:focus{
 
-    border-color:#005AA9;
+    border-color:#01273E;
 
     box-shadow:0 0 0 3px rgba(0,90,169,.12);
 
@@ -162,7 +162,7 @@
 
     margin:18px 0 4px;
 
-    color:#005AA9;
+    color:#01273E;
 
     font-size:22px;
 
@@ -226,7 +226,7 @@
 
     border-radius:10px;
 
-    background:#F58220;
+    background:#31ACC1;
 
     color:#FFF;
 
@@ -292,7 +292,7 @@
     margin-bottom:4px;
     background:#EEF6FD;
     border:1px solid #D9EAF8;
-    border-left:4px solid #005AA9;
+    border-left:4px solid #01273E;
     border-radius:10px;
 }
 
@@ -302,7 +302,7 @@
 
 .drawer-release-summary strong{
     display:block;
-    color:#005AA9;
+    color:#01273E;
     font-size:13px;
 }
 
@@ -320,7 +320,7 @@
     border-radius:999px;
     background:#FFFFFF;
     border:1px solid #CFE1F0;
-    color:#005AA9;
+    color:#01273E;
     font-size:10px;
     font-weight:700;
     white-space:nowrap;
@@ -414,7 +414,7 @@
 
 .drawer-field input:focus,
 .drawer-field select:focus{
-    border-color:#005AA9;
+    border-color:#01273E;
     box-shadow:0 0 0 3px rgba(0,90,169,.10);
 }
 
@@ -519,7 +519,7 @@ html.dark .drawer-header button {
 }
 
 html.dark .drawer-header button:hover {
-    background: #F58220;
+    background: #31ACC1;
     color: #FFF;
 }
 

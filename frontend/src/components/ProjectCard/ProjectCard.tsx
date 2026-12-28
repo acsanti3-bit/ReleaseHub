@@ -114,7 +114,7 @@ function ProjectCard({
   const movimentacao = formatMovementAge(project.ultimaMovimentacao);
 
   const situacoes: StatusItem[] = [
-    { label: "Qualidade", value: project.situacoes.qualidade, color: "#F58220" },
+    { label: "Qualidade", value: project.situacoes.qualidade, color: "#31ACC1" },
     { label: "Testes", value: project.situacoes.testes, color: "#1976D2" },
     { label: "Desenvolvido", value: project.situacoes.desenvolvido, color: "#43A047" },
     { label: "Aguard. Comp.", value: project.situacoes.aguardandoCompilacao, color: "#78909C" },

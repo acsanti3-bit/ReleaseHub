@@ -22,7 +22,7 @@
 
 .modal-box h2 {
   margin: 0;
-  color: #005AA9;
+  color: #01273E;
 }
 
 .modal-box input {
@@ -50,7 +50,7 @@
 }
 
 .modal-actions .save {
-  background: #F58220;
+  background: #31ACC1;
   color: white;
 }
 
@@ -96,6 +96,6 @@ html.dark .modal-actions .cancel:hover {
 }
 
 html.dark .modal-actions .save {
-  background: #F58220;
+  background: #31ACC1;
   color: #FFF;
 }

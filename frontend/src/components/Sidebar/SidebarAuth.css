@@ -98,7 +98,7 @@
 
     outline:
         2px solid
-        #F58220;
+        #31ACC1;
 
     outline-offset: 2px;
 
@@ -132,7 +132,7 @@
 
     flex-shrink: 0;
 
-    background: #F58220;
+    background: #31ACC1;
 
     color: #FFF;
 
@@ -239,9 +239,9 @@
 
 .sidebar-logout:hover:not(:disabled) {
 
-    background: #F58220;
+    background: #31ACC1;
 
-    border-color: #F58220;
+    border-color: #31ACC1;
 
 }
 
@@ -346,8 +346,8 @@ html.dark .sidebar-logout {
 
 html.dark .sidebar-logout:hover:not(:disabled) {
 
-    background: #F58220;
+    background: #31ACC1;
 
-    border-color: #F58220;
+    border-color: #31ACC1;
 
 }

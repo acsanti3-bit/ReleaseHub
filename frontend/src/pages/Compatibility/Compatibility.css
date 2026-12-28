@@ -20,7 +20,7 @@
 .compatibility-page-eyebrow {
   display: block;
   margin-bottom: 5px;
-  color: #f58220;
+  color: #31ACC1;
   font-size: 11px;
   font-weight: 800;
   text-transform: uppercase;
@@ -29,7 +29,7 @@
 
 .compatibility-page-header h1 {
   margin: 0;
-  color: #005aa9;
+  color: #01273E;
   font-size: 36px;
   font-weight: 750;
 }
@@ -72,30 +72,30 @@
 .compatibility-wiki-button {
   border: 1px solid #c8dced;
   background: #f7fbff;
-  color: #005aa9;
+  color: #01273E;
   text-decoration: none;
 }
 
 .compatibility-wiki-button:hover {
-  border-color: #005aa9;
+  border-color: #01273E;
   background: #eef6fd;
 }
 
 .compatibility-refresh-button {
-  border: 1px solid #f58220;
-  background: #f58220;
+  border: 1px solid #31ACC1;
+  background: #31ACC1;
   color: #fff;
 }
 
 .compatibility-refresh-button:hover:not(:disabled) {
-  border-color: #d96e11;
-  background: #d96e11;
+  border-color: #24899A;
+  background: #24899A;
 }
 
 .compatibility-edit-button,
 .compatibility-save-button {
-  border: 1px solid #005aa9;
-  background: #005aa9;
+  border: 1px solid #01273E;
+  background: #01273E;
   color: #fff;
 }
 
@@ -158,7 +158,7 @@
   border-radius: 10px;
   border: 1px solid #cbdff2;
   background: #f4f9fe;
-  color: #005aa9;
+  color: #01273E;
 }
 
 .compatibility-info > div {
@@ -200,7 +200,7 @@
   align-items: center;
   justify-content: center;
   background: #eef6fd;
-  color: #005aa9;
+  color: #01273E;
 }
 
 .compatibility-global-content {
@@ -223,7 +223,7 @@
 
 .compatibility-global-content > small {
   margin-top: 2px;
-  color: #005aa9;
+  color: #01273E;
   font-size: 10px;
   font-weight: 750;
 }
@@ -233,7 +233,7 @@
   border: 1px solid #c8dced;
   border-radius: 8px;
   background: #f7fbff;
-  color: #005aa9;
+  color: #01273E;
   padding: 0 12px;
   display: inline-flex;
   align-items: center;
@@ -272,7 +272,7 @@
   position: absolute;
   inset: 0 auto 0 0;
   width: 5px;
-  background: #005aa9;
+  background: #01273E;
 }
 
 .compatibility-release-context-main {
@@ -330,7 +330,7 @@
 }
 
 .compatibility-release-context-details strong {
-  color: #005aa9;
+  color: #01273E;
 
   font-size: 13px;
   font-weight: 800;
@@ -391,7 +391,7 @@
 }
 
 .compatibility-release-switcher select:focus {
-  border-color: #005aa9;
+  border-color: #01273E;
 
   box-shadow:
     0 0 0 3px
@@ -483,7 +483,7 @@
 
   background: #fff;
 
-  color: #005aa9;
+  color: #01273E;
 
   padding: 0 14px;
 
@@ -557,7 +557,7 @@
 }
 
 .compatibility-view-item span {
-  color: #005aa9;
+  color: #01273E;
 
   font-size: 14px;
   font-weight: 850;
@@ -625,7 +625,7 @@
 
   gap: 9px;
 
-  color: #005aa9;
+  color: #01273E;
 }
 
 
@@ -690,7 +690,7 @@
   gap: 8px;
 
   border-left:
-    3px solid #f58220;
+    3px solid #31ACC1;
 
   background: #fff8f1;
 
@@ -703,7 +703,7 @@
 
 
 .compatibility-readme-alert svg {
-  color: #f58220;
+  color: #31ACC1;
 
   flex: 0 0 auto;
 
@@ -790,7 +790,7 @@
 
 
 .compatibility-readme-app span {
-  color: #005aa9;
+  color: #01273E;
 
   font-size: 10px;
 
@@ -1049,7 +1049,7 @@
 
   background: #eef4fb;
 
-  color: #005aa9;
+  color: #01273E;
 
   padding: 3px 7px;
 
@@ -1077,7 +1077,7 @@
 .compatibility-visibility-toggle input,
 .compatibility-relations-grid input,
 .compatibility-add-source input {
-  accent-color: #005aa9;
+  accent-color: #01273E;
 }
 
 .compatibility-order-actions {
@@ -1188,7 +1188,7 @@
 
   background: transparent;
 
-  color: #005aa9;
+  color: #01273E;
 
   padding: 0;
 
@@ -1213,11 +1213,11 @@
   min-height: 39px;
 
   border:
-    1px solid #005aa9;
+    1px solid #01273E;
 
   border-radius: 7px;
 
-  background: #005aa9;
+  background: #01273E;
 
   color: #fff;
 
@@ -1305,7 +1305,7 @@
 
   gap: 9px;
 
-  color: #005aa9;
+  color: #01273E;
 }
 
 .compatibility-add-system-title > div {
@@ -1437,7 +1437,7 @@
 }
 
 .compatibility-readme-editor textarea:focus {
-  border-color: #005aa9;
+  border-color: #01273E;
 
   box-shadow:
     0 0 0 3px
@@ -1890,7 +1890,7 @@ html.dark .compatibility-modal-footer {
 
   background: #eef6fd;
 
-  color: #005aa9;
+  color: #01273E;
 }
 
 
@@ -1980,7 +1980,7 @@ html.dark .compatibility-modal-footer {
 .compatibility-readme-alert {
   border-radius: 7px;
 
-  border-left: 3px solid #f58220;
+  border-left: 3px solid #31ACC1;
 
   background: #fff8f1;
 }
@@ -2252,7 +2252,7 @@ html.dark
 
   background: #eaf3fb;
 
-  color: #005aa9;
+  color: #01273E;
 
   font-size: 8px;
   font-weight: 850;
@@ -2260,7 +2260,7 @@ html.dark
 
 
 .compatibility-readme-modal-versions strong {
-  color: #005aa9;
+  color: #01273E;
 
   font-size: 10px;
   font-weight: 800;

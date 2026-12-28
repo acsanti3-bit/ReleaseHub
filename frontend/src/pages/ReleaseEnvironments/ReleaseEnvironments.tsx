@@ -1431,7 +1431,7 @@ const versoesHistoricoRemessas =
                             style={{
                               color:
                                 ambiente.concluido
-                                  ? "#005AA9"
+                                  ? "#01273E"
                                   : "#2E7D32",
                             }}
                           >
@@ -1882,8 +1882,8 @@ const versoesHistoricoRemessas =
                 height: "5px",
                 background:
                   ambienteConfirmacao.concluido
-                    ? "#005AA9"
-                    : "#F58220",
+                    ? "#01273E"
+                    : "#31ACC1",
               }}
             />
 
@@ -1910,7 +1910,7 @@ const versoesHistoricoRemessas =
                       : "#FFF1E6",
                   color:
                     ambienteConfirmacao.concluido
-                      ? "#005AA9"
+                      ? "#01273E"
                       : "#C45D00",
                 }}
               >
@@ -2006,8 +2006,8 @@ const versoesHistoricoRemessas =
                     borderRadius: "9px",
                     background:
                       ambienteConfirmacao.concluido
-                        ? "#005AA9"
-                        : "#F58220",
+                        ? "#01273E"
+                        : "#31ACC1",
                     color: "#FFFFFF",
                     fontWeight: 800,
                     cursor: "pointer",

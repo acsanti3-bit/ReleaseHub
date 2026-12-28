@@ -16,7 +16,7 @@
 
 .attention-projects h2 {
     margin: 0;
-    color: #005AA9;
+    color: #01273E;
     font-size: 19px;
 }
 
@@ -63,7 +63,7 @@
 }
 
 .attention-row:not(:disabled):hover .attention-project-name > strong {
-    color: #005AA9;
+    color: #01273E;
 }
 
 .attention-row:disabled {

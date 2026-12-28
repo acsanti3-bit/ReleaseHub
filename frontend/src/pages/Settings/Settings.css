@@ -34,7 +34,7 @@
 
     margin-bottom:5px;
 
-    color:#F58220;
+    color:#31ACC1;
 
     font-size:11px;
 
@@ -51,7 +51,7 @@
 
     margin:0;
 
-    color:#005AA9;
+    color:#01273E;
 
     font-size:36px;
 
@@ -89,7 +89,7 @@
 
     border-radius:9px;
 
-    background:#F58220;
+    background:#31ACC1;
 
     color:#FFF;
 
@@ -159,7 +159,7 @@
 
     background:#EAF3FB;
 
-    color:#005AA9;
+    color:#01273E;
 
 }
 
@@ -177,7 +177,7 @@
 
     background:#FFF2E7;
 
-    color:#F58220;
+    color:#31ACC1;
 
 }
 
@@ -305,9 +305,9 @@
 
 .settings-search:focus-within{
 
-    border-color:#005AA9;
+    border-color:#01273E;
 
-    color:#005AA9;
+    color:#01273E;
 
 }
 
@@ -413,7 +413,7 @@
 
     border-radius:10px;
 
-    background:#005AA9;
+    background:#01273E;
 
     color:#FFF;
 
@@ -571,7 +571,7 @@
 
     background:#FFF;
 
-    color:#005AA9;
+    color:#01273E;
 
     cursor:pointer;
 
@@ -580,9 +580,9 @@
 
 .settings-actions button:hover{
 
-    background:#005AA9;
+    background:#01273E;
 
-    border-color:#005AA9;
+    border-color:#01273E;
 
     color:#FFF;
 
@@ -700,7 +700,7 @@
 
     margin:0;
 
-    color:#005AA9;
+    color:#01273E;
 
     font-size:20px;
 
@@ -805,7 +805,7 @@
 .settings-form > input:focus,
 .settings-form > select:focus{
 
-    border-color:#005AA9;
+    border-color:#01273E;
 
     box-shadow:0 0 0 3px rgba(0,90,169,.07);
 
@@ -847,9 +847,9 @@
 
 .settings-password-field:focus-within{
 
-    border-color:#005AA9;
+    border-color:#01273E;
 
-    color:#005AA9;
+    color:#01273E;
 
 }
 
@@ -950,7 +950,7 @@
 
     border:none;
 
-    background:#005AA9;
+    background:#01273E;
 
     color:#FFF;
 

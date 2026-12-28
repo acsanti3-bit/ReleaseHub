@@ -134,6 +134,15 @@ https://wiki.iws.com.br/doku.php?id=releasehub
 
 ---
 
+
+## Identidade visual IWS 2026
+
+A interface segue a identidade do Brandbook IWS 1.0 (2026), com azul escuro `#01273E`, turquesa `#31ACC1`, tipografia MuseoModerno e Sora e grafismo derivado do ponto da letra “i” do logotipo. O redesign mantém os módulos e fluxos existentes do ReleaseHub.
+
+Consulte [`BRAND-REFRESH.md`](./BRAND-REFRESH.md) para os detalhes de aplicação e execução.
+
+---
+
 ## Uso interno
 
 O **IWS ReleaseHub** é um projeto destinado ao uso interno da IWS Sistemas.

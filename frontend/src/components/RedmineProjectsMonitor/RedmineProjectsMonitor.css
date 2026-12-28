@@ -20,7 +20,7 @@
 .redmine-monitor-eyebrow{
     display:block;
     margin-bottom:6px;
-    color:#F58220;
+    color:#31ACC1;
     font-size:11px;
     font-weight:800;
     letter-spacing:.55px;
@@ -29,7 +29,7 @@
 
 .redmine-monitor-header h2{
     margin:0;
-    color:#005AA9;
+    color:#01273E;
     font-size:25px;
     line-height:1.15;
 }
@@ -53,7 +53,7 @@
     border:1px solid #BFD3E3;
     border-radius:9px;
     background:#FFF;
-    color:#005AA9;
+    color:#01273E;
     font-size:12px;
     font-weight:800;
     cursor:pointer;
@@ -62,7 +62,7 @@
 
 .redmine-monitor-refresh:hover:not(:disabled){
     background:#EEF6FC;
-    border-color:#005AA9;
+    border-color:#01273E;
 }
 
 .redmine-monitor-refresh:disabled{
@@ -102,7 +102,7 @@
 }
 
 .redmine-monitor-summary strong{
-    color:#005AA9;
+    color:#01273E;
     font-size:25px;
     line-height:1;
 }
@@ -150,7 +150,7 @@
 }
 
 .redmine-monitor-search:focus-within{
-    border-color:#005AA9;
+    border-color:#01273E;
     box-shadow:0 0 0 3px rgba(0,90,169,.07);
 }
 
@@ -179,7 +179,7 @@
 
 .redmine-monitor-filter:hover,
 .redmine-monitor-filter.is-active{
-    border-color:#F58220;
+    border-color:#31ACC1;
     background:#FFF5EC;
     color:#C6600D;
 }
@@ -209,7 +209,7 @@
     gap:12px;
     padding:15px 16px;
     border:1px solid #E1E8EE;
-    border-left:4px solid #005AA9;
+    border-left:4px solid #01273E;
     border-radius:12px;
     background:#FFF;
     box-shadow:0 2px 8px rgba(0,0,0,.04);
@@ -228,7 +228,7 @@
 }
 
 .redmine-monitor-project.is-outside-releasehub{
-    border-left-color:#F58220;
+    border-left-color:#31ACC1;
 }
 
 .redmine-monitor-project-header{
@@ -250,7 +250,7 @@
     display:flex;
     align-items:center;
     gap:6px;
-    color:#005AA9;
+    color:#01273E;
     font-size:16px;
     line-height:1.2;
     font-weight:800;
@@ -258,7 +258,7 @@
 }
 
 .redmine-monitor-project-header > div > a:hover{
-    color:#F58220;
+    color:#31ACC1;
     text-decoration:underline;
 }
 
@@ -309,7 +309,7 @@
 }
 
 a.redmine-monitor-total:hover{
-    background:#F58220;
+    background:#31ACC1;
     color:#FFF;
 }
 
@@ -356,7 +356,7 @@ a.redmine-monitor-total:hover{
 .redmine-monitor-statuses a:hover{
     border-color:#B8CEDF;
     background:#EEF6FC;
-    color:#005AA9;
+    color:#01273E;
 }
 
 .redmine-monitor-statuses a > span{
@@ -408,7 +408,7 @@ a.redmine-monitor-total:hover{
 }
 
 .redmine-monitor-empty strong{
-    color:#005AA9;
+    color:#01273E;
     font-size:14px;
 }
 
@@ -417,7 +417,7 @@ a.redmine-monitor-total:hover{
     height:28px;
     margin-bottom:3px;
     border:3px solid #DCE8F1;
-    border-top-color:#F58220;
+    border-top-color:#31ACC1;
     border-radius:50%;
     animation:redmine-monitor-spin .8s linear infinite;
 }
@@ -436,7 +436,7 @@ a.redmine-monitor-total:hover{
 }
 
 .redmine-monitor-footer strong{
-    color:#005AA9;
+    color:#01273E;
 }
 
 
@@ -457,7 +457,7 @@ a.redmine-monitor-total:hover{
 
 .redmine-monitor-loading strong{
     margin-top:4px;
-    color:#005AA9;
+    color:#01273E;
     font-size:17px;
 }
 
@@ -495,7 +495,7 @@ a.redmine-monitor-total:hover{
 }
 
 .redmine-monitor-section-header span{
-    color:#F58220;
+    color:#31ACC1;
     font-size:9px;
     font-weight:800;
     letter-spacing:.45px;
@@ -504,7 +504,7 @@ a.redmine-monitor-total:hover{
 
 .redmine-monitor-section-header h3{
     margin:0;
-    color:#005AA9;
+    color:#01273E;
     font-size:18px;
     line-height:1.2;
 }
@@ -518,7 +518,7 @@ a.redmine-monitor-total:hover{
     padding:0 10px;
     border-radius:999px;
     background:#EAF3FB;
-    color:#005AA9;
+    color:#01273E;
     font-size:13px;
     font-weight:800;
 }
@@ -565,7 +565,7 @@ a.redmine-monitor-total:hover{
 }
 
 .redmine-monitor-zero-project.is-outside-releasehub{
-    border-left-color:#F58220;
+    border-left-color:#31ACC1;
 }
 
 .redmine-monitor-zero-project > div:first-child{
@@ -577,7 +577,7 @@ a.redmine-monitor-total:hover{
 
 .redmine-monitor-zero-project > div:first-child strong{
     overflow:hidden;
-    color:#005AA9;
+    color:#01273E;
     font-size:13px;
     line-height:1.2;
     text-overflow:ellipsis;
@@ -676,7 +676,7 @@ html.dark .redmine-monitor-zero-project:hover{
 }
 
 html.dark .redmine-monitor-zero-project.is-outside-releasehub{
-    border-left-color:#F58220;
+    border-left-color:#31ACC1;
 }
 
 html.dark .redmine-monitor-zero-project > div:first-child strong{
@@ -845,7 +845,7 @@ html.dark .redmine-monitor-filter {
 html.dark .redmine-monitor-filter:hover,
 html.dark .redmine-monitor-filter.is-active {
     background: rgba(245, 130, 32, .10);
-    border-color: #F58220;
+    border-color: #31ACC1;
     color: #FB923C;
 }
 
@@ -872,7 +872,7 @@ html.dark .redmine-monitor-project.has-no-open-tasks {
 }
 
 html.dark .redmine-monitor-project.is-outside-releasehub {
-    border-left-color: #F58220;
+    border-left-color: #31ACC1;
 }
 
 html.dark .redmine-monitor-project-header > div > a {
@@ -899,7 +899,7 @@ html.dark .redmine-monitor-total {
 }
 
 html.dark a.redmine-monitor-total:hover {
-    background: #F58220;
+    background: #31ACC1;
     color: #FFFFFF;
 }
 
@@ -940,7 +940,7 @@ html.dark .redmine-monitor-empty strong {
 
 html.dark .redmine-monitor-loader {
     border-color: #334155;
-    border-top-color: #F58220;
+    border-top-color: #31ACC1;
 }
 
 html.dark .redmine-monitor-footer {

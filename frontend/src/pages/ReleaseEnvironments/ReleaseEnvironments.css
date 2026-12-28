@@ -18,7 +18,7 @@
 .release-page-eyebrow {
     display: block;
     margin-bottom: 5px;
-    color: #F58220;
+    color: #31ACC1;
     font-size: 11px;
     font-weight: 800;
     text-transform: uppercase;
@@ -27,7 +27,7 @@
 
 .release-page-header h1 {
     margin: 0;
-    color: #005AA9;
+    color: #01273E;
     font-size: 36px;
     font-weight: 750;
 }
@@ -43,7 +43,7 @@
     padding: 0 17px;
     border: none;
     border-radius: 9px;
-    background: #F58220;
+    background: #31ACC1;
     color: #ffffff;
     display: flex;
     align-items: center;
@@ -70,7 +70,7 @@
     background: #eef6fd;
     border: 1px solid #d7eaf9;
     border-radius: 12px;
-    color: #005aa9;
+    color: #01273E;
 }
 
 .release-info div {
@@ -153,7 +153,7 @@
 }
 
 .release-environment-reference {
-    color: #005aa9;
+    color: #01273E;
 }
 
 .release-environment-reference strong {
@@ -186,7 +186,7 @@
     border: 0;
     border-radius: 8px;
     background: #eef4f8;
-    color: #005aa9;
+    color: #01273E;
     cursor: pointer;
 }
 
@@ -277,12 +277,12 @@
 }
 
 .release-system-reference span {
-    color: #005aa9;
+    color: #01273E;
     font-weight: 600;
 }
 
 .release-system-reference strong {
-    color: #005aa9;
+    color: #01273E;
 }
 
 
@@ -563,7 +563,7 @@
 
 .release-wiki-modal-accent {
     height: 5px;
-    background: #005AA9;
+    background: #01273E;
 }
 
 .release-wiki-modal-body {
@@ -579,7 +579,7 @@
     gap: 6px;
     border-radius: 999px;
     background: #EAF3FB;
-    color: #005AA9;
+    color: #01273E;
     font-size: 11px;
     font-weight: 800;
     letter-spacing: 0.04em;
@@ -611,7 +611,7 @@
 }
 
 .release-wiki-version strong {
-    color: #005AA9;
+    color: #01273E;
 }
 
 .release-wiki-code-row {
@@ -656,11 +656,11 @@
 .release-wiki-copy-button {
     border: 1px solid #C8DCED;
     background: #F7FBFF;
-    color: #005AA9;
+    color: #01273E;
 }
 
 .release-wiki-copy-button:hover {
-    border-color: #005AA9;
+    border-color: #01273E;
     background: #EEF6FD;
 }
 
@@ -695,8 +695,8 @@
 
 .release-wiki-open-button {
     min-width: 190px;
-    border: 1px solid #005AA9;
-    background: #005AA9;
+    border: 1px solid #01273E;
+    background: #01273E;
     color: #FFFFFF;
 }
 
@@ -805,7 +805,7 @@
 }
 
 .release-environment-heading-toggle:focus-visible {
-    outline: 2px solid #005AA9;
+    outline: 2px solid #01273E;
     outline-offset: 3px;
 }
 
@@ -877,7 +877,7 @@
     border-radius: 999px;
 
     background: #eef6fd;
-    color: #005aa9;
+    color: #01273E;
 
     font-size: 10px;
     font-weight: 700;
@@ -944,7 +944,7 @@
 
 
 .release-remittance-version-header strong {
-    color: #005aa9;
+    color: #01273E;
 
     font-size: 14px;
     font-weight: 800;
@@ -1037,7 +1037,7 @@
 
 
 .release-remittance-history-item strong {
-    color: #005aa9;
+    color: #01273E;
 
     font-size: 12px;
     font-weight: 700;
@@ -1116,10 +1116,10 @@
 
 
 .release-remittance-history-actions button:first-child:hover {
-    border-color: #005aa9;
+    border-color: #01273E;
 
     background: #eef6fd;
-    color: #005aa9;
+    color: #01273E;
 }
 
 
@@ -1295,7 +1295,7 @@
 
 
 .release-remittance-edit-field input:focus {
-    border-color: #005aa9;
+    border-color: #01273E;
 
     box-shadow:
         0 0 0 3px
@@ -1341,7 +1341,7 @@
 .release-remittance-edit-save {
     border: none;
 
-    background: #005aa9;
+    background: #01273E;
     color: #ffffff;
 }
 
@@ -1362,7 +1362,7 @@ html.dark .release-page-header {
 }
 
 html.dark .release-page-eyebrow {
-    color: #F58220;
+    color: #31ACC1;
 }
 
 html.dark .release-page-header h1 {

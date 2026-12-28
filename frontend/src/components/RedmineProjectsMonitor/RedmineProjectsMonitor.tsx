@@ -98,7 +98,7 @@ function corSituacao(
       "qualidade"
     )
   ) {
-    return "#F58220";
+    return "#31ACC1";
   }
 
   if (
@@ -176,7 +176,7 @@ function corSituacao(
     return "#607D8B";
   }
 
-  return "#005AA9";
+  return "#01273E";
 }
 
 

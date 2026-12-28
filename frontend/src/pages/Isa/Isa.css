@@ -34,7 +34,7 @@
 
   margin-bottom: 5px;
 
-  color: #F58220;
+  color: #31ACC1;
 
   font-size: 11px;
   font-weight: 800;
@@ -47,7 +47,7 @@
 .isa-header h1 {
   margin: 0;
 
-  color: #005AA9;
+  color: #01273E;
 
   font-size: 36px;
   line-height: 1.15;
@@ -85,7 +85,7 @@
   border-radius: 9px;
 
   background: #FFFFFF;
-  color: #005AA9;
+  color: #01273E;
 
   font-size: 13px;
   font-weight: 700;
@@ -100,7 +100,7 @@
 
 
 .isa-refresh-button:hover:not(:disabled) {
-  border-color: #005AA9;
+  border-color: #01273E;
   background: #EEF6FD;
 }
 
@@ -1171,7 +1171,7 @@ html.dark .isa-header {
 }
 
 html.dark .isa-eyebrow {
-  color: #F58220;
+  color: #31ACC1;
 }
 
 html.dark .isa-header h1 {

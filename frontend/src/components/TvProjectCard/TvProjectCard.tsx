@@ -50,7 +50,7 @@ function getProjectColor(
       "intellicash"
     )
   ) {
-    return "#005AA9";
+    return "#01273E";
   }
 
   if (
@@ -58,7 +58,7 @@ function getProjectColor(
       "easycash"
     )
   ) {
-    return "#F58220";
+    return "#31ACC1";
   }
 
   if (
@@ -96,7 +96,7 @@ function getProjectColor(
     return "#546E7A";
   }
 
-  return "#005AA9";
+  return "#01273E";
 }
 
 
@@ -375,7 +375,7 @@ function TvProjectCard({
           .qualidade,
 
       cor:
-        "#F58220",
+        "#31ACC1",
 
       statusId:
         REDMINE_STATUS_IDS

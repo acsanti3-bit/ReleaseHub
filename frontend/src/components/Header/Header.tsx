@@ -1,6 +1,6 @@
 import "./Header.css";
 import Clock from "../Clock";
-import logo from "../../assets/images/logo.png";
+import logo from "../../assets/images/iws-logo-positive.png";
 
 function Header() {
   return (
@@ -16,9 +16,9 @@ function Header() {
 
         <div>
 
-          <h1>IWS Quality Hub</h1>
+          <h1>IWS ReleaseHub</h1>
 
-          <p>Central de Acompanhamento de Releases</p>
+          <p>Gestão de releases e compatibilidade</p>
 
         </div>
 

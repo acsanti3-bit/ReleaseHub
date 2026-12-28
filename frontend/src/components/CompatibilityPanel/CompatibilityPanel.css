@@ -62,7 +62,7 @@
 
 .compatibility-title strong{
 
-    color:#005AA9;
+    color:#01273E;
 
     font-size:13px;
 
@@ -194,7 +194,7 @@
 
     background:#F7FAFC;
 
-    color:#005AA9;
+    color:#01273E;
 
     text-decoration:none;
 
@@ -225,7 +225,7 @@
 
 .compatibility-wiki-link:focus-visible{
 
-    outline:2px solid #005AA9;
+    outline:2px solid #01273E;
 
     outline-offset:2px;
 
@@ -261,7 +261,7 @@
 
     width:100%;
 
-    color:#005AA9;
+    color:#01273E;
 
     font-size:12px;
 
@@ -367,7 +367,7 @@
 
     margin-left:4px;
 
-    color:#005AA9;
+    color:#01273E;
 
     font-weight:700;
 

@@ -80,7 +80,7 @@
 }
 
 .tv-logo-button:focus-visible{
-    outline:2px solid #005AA9;
+    outline:2px solid #01273E;
     outline-offset:4px;
 }
 
@@ -108,7 +108,7 @@
 
     margin:0;
 
-    color:#005AA9;
+    color:#01273E;
 
     font-size:28px;
 
@@ -202,7 +202,7 @@
 
 .tv-clock strong{
 
-    color:#005AA9;
+    color:#01273E;
 
     font-size:34px;
 
@@ -280,7 +280,7 @@
 
 .tv-release-tabs-header > span{
 
-    color:#005AA9;
+    color:#01273E;
 
     font-size:14px;
 
@@ -405,9 +405,9 @@
 
 .tv-release-tab-active{
 
-    background:#005AA9;
+    background:#01273E;
 
-    border-color:#005AA9;
+    border-color:#01273E;
 
     color:#FFF;
 
@@ -1050,8 +1050,8 @@ html.dark .tv-release-tab small {
 }
 
 html.dark .tv-release-tab-active {
-    background: #005AA9;
-    border-color: #005AA9;
+    background: #01273E;
+    border-color: #01273E;
     color: #FFFFFF;
 }
 
