@@ -6,6 +6,9 @@
 
 .sidebar {
   position: relative;
+  display: flex;
+  flex-direction: column;
+
   width: 276px;
   min-width: 276px;
   padding: 26px 18px 24px;
@@ -37,12 +40,14 @@
   opacity: 0.10;
 }
 
+/* Cabeçalho */
 .sidebar-header {
   position: relative;
   z-index: 1;
 
   display: flex;
   align-items: center;
+  flex-shrink: 0;
 
   padding: 2px 12px 24px;
   margin-bottom: 24px;
@@ -79,17 +84,30 @@
   text-transform: none;
 }
 
+/* Navegação */
 .sidebar nav {
   position: relative;
   z-index: 1;
+
+  display: flex;
+  flex-direction: column;
   gap: 22px;
+
+  width: 100%;
 }
 
+/* Grupos de navegação */
 .sidebar-group {
+  display: flex;
+  flex-direction: column;
   gap: 6px;
+
+  width: 100%;
 }
 
 .sidebar-group-title {
+  display: block;
+
   padding: 0 12px;
   margin-bottom: 5px;
 
@@ -98,7 +116,11 @@
   letter-spacing: 0.15em;
 }
 
+/* Links */
 .sidebar nav a {
+  display: flex;
+  align-items: center;
+
   min-height: 42px;
   padding: 10px 13px;
   gap: 10px;
@@ -109,6 +131,7 @@
   color: rgba(255, 255, 255, 0.82);
   font-size: 12px;
   font-weight: 500;
+  text-decoration: none;
 
   transition:
     background 0.18s ease,
@@ -129,6 +152,7 @@
   box-shadow: inset 3px 0 0 var(--iws-turquoise);
 }
 
+/* Botão de recolher */
 .sidebar-edge-toggle {
   background: #0C3A52;
   border-color: rgba(255, 255, 255, 0.14);
@@ -140,8 +164,13 @@
   color: var(--iws-navy);
 }
 
+/* Área de autenticação */
 .sidebar-auth {
+  position: relative;
   z-index: 2;
+
+  margin-top: auto;
+
   border-color: rgba(229, 229, 229, 0.16);
   background: linear-gradient(
     180deg,
