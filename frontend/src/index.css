@@ -1,151 +1,83 @@
+
+/* =========================================================
+   IWS RELEASEHUB
+   Base global da aplicação
+   A identidade visual fica centralizada em brand-theme.css
+   ========================================================= */
+
 :root {
-  font-family: "Segoe UI", Arial, sans-serif;
-
-  background: #EEF3F8;
-
-  color: #1F2937;
-
-  color-scheme: light;
+  font-family: 'Sora', sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
 }
 
+/* =========================================================
+   RESET
+   ========================================================= */
 
-* {
+*,
+*::before,
+*::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
-
 html {
   width: 100%;
-  height: 100%;
-
-  background: #EEF3F8;
-
-  color-scheme: light;
+  min-width: 320px;
+  min-height: 100%;
 }
-
 
 body {
   width: 100%;
-  height: 100%;
-
+  min-width: 320px;
+  min-height: 100vh;
   margin: 0;
   padding: 0;
-
   overflow: hidden;
-
-  background: #EEF3F8;
-
-  color: #1F2937;
-
-  font-family: "Segoe UI", Arial, sans-serif;
+  font-family: 'Sora', sans-serif;
 }
-
 
 #root {
   width: 100%;
-  height: 100%;
-
+  min-height: 100vh;
   margin: 0;
   padding: 0;
-
-  background: #EEF3F8;
-
-  color: #1F2937;
-
   isolation: isolate;
 }
 
+/* =========================================================
+   CONTROLES
+   ========================================================= */
 
 button,
 input,
 select,
 textarea {
-  font-family: inherit;
-
-  color-scheme: light;
+  font: inherit;
 }
 
+button {
+  cursor: pointer;
+}
 
 input,
 select,
 textarea {
-  background: #FFFFFF;
-
-  color: #1F2937;
+  min-width: 0;
 }
 
+/* =========================================================
+   ACESSIBILIDADE
+   ========================================================= */
 
-/* =========================
-   MODO NOTURNO
-   ========================= */
-
-html.dark {
-  background: #0F172A;
-
-  color-scheme: dark;
+:focus-visible {
+  outline-offset: 2px;
 }
-
-
-html.dark body {
-  background: #0F172A;
-
-  color: #F1F5F9;
-}
-
-
-html.dark #root {
-  background: #0F172A;
-
-  color: #F1F5F9;
-}
-
-
-html.dark button,
-html.dark input,
-html.dark select,
-html.dark textarea {
-  color-scheme: dark;
-}
-
-
-html.dark input,
-html.dark select,
-html.dark textarea {
-  background: #1E293B;
-
-  color: #F1F5F9;
-
-  border-color: #475569;
-}
-
-
-html.dark input::placeholder,
-html.dark textarea::placeholder {
-  color: #94A3B8;
-}
-
 
 /*
-  O tema do ReleaseHub é controlado
-  manualmente pelo botão claro/escuro.
-
-  A preferência do Windows ou navegador
-  não altera o tema automaticamente.
+  O tema é controlado pelo botão do ReleaseHub.
+  Não permitir que o tema do sistema operacional
+  altere automaticamente a aparência da aplicação.
 */
-
-@media (prefers-color-scheme: dark) {
-
-  :root:not(.dark),
-  html:not(.dark),
-  html:not(.dark) body,
-  html:not(.dark) #root {
-    color-scheme: light;
-
-    background: #EEF3F8;
-
-    color: #1F2937;
-  }
-
-}

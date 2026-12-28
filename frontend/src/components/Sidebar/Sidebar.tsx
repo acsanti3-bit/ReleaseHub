@@ -25,7 +25,7 @@ import type {
 
 import "./Sidebar.css";
 import "./SidebarAuth.css";
-import logoIws from "../../assets/images/iws-logo-inverse.png";
+import marcaVertical from "../../assets/images/brand/IWS_grafismo_vertical.svg";
 
 
 interface Props {
@@ -406,19 +406,22 @@ function Sidebar({
       </button>
 
 
-      <div className="sidebar-header">
+<div className="sidebar-header">
 
-        <div className="sidebar-brand">
+  <div className="sidebar-brand">
 
-          <img src={logoIws} alt="IWS" />
+    <img
+      src={marcaVertical}
+      alt="Símbolo IWS"
+    />
 
-          <span>
-            ReleaseHub · Gestão de releases
-          </span>
+    <span>
+      IWS ReleaseHub
+    </span>
 
-        </div>
+  </div>
 
-      </div>
+</div>
 
 
       <nav>

@@ -1,3 +1,4 @@
+
 import {
   useEffect,
   useRef,
@@ -17,7 +18,7 @@ import {
   useNavigate,
 } from "react-router-dom";
 
-import logo from "../../assets/images/iws-logo-positive.png";
+import marcaVertical from "../../assets/images/brand/IWS_grafismo_vertical.svg";
 
 import {
   buscarSessao,
@@ -59,74 +60,35 @@ function obterDestinoAposLogin(
   origem: string
 ): string {
 
-  /*
-    Administrador e Qualidade
-    podem retornar normalmente
-    para a rota que originou
-    o redirecionamento ao login.
-  */
-
   if (
-    usuario.role !==
-      "visualizador"
+    usuario.role !== "visualizador"
   ) {
-
     return origem;
-
   }
-
-
-  /*
-    O Visualizador não possui
-    acesso às telas de gerenciamento.
-
-    Caso o login tenha sido aberto
-    a partir de uma dessas rotas,
-    redireciona para o Dashboard.
-  */
 
   const rotasRestritas = [
     "/environments",
     "/settings",
   ];
 
-
   const origemRestrita =
     rotasRestritas.some(
       rota =>
         origem === rota ||
-        origem.startsWith(
-          `${rota}/`
-        )
+        origem.startsWith(`${rota}/`)
     );
 
-
-  if (
-    origemRestrita
-  ) {
-
+  if (origemRestrita) {
     return "/";
-
   }
 
-
-  /*
-    Compatibilidade, ISA,
-    Dashboard e Modo TV
-    continuam acessíveis.
-  */
-
   return origem;
-
 }
 
 
 declare global {
-
   interface Window {
-
     turnstile?: {
-
       render: (
         container: HTMLElement,
         options: TurnstileOptions
@@ -139,11 +101,8 @@ declare global {
       remove: (
         widgetId: TurnstileWidgetId
       ) => void;
-
     };
-
   }
-
 }
 
 
@@ -152,75 +111,49 @@ function Login() {
   const navigate =
     useNavigate();
 
-
   const location =
     useLocation();
-
 
   const [
     email,
     setEmail,
-  ] =
-    useState("");
-
+  ] = useState("");
 
   const [
     senha,
     setSenha,
-  ] =
-    useState("");
-
+  ] = useState("");
 
   const [
     mostrarSenha,
     setMostrarSenha,
-  ] =
-    useState(false);
-
+  ] = useState(false);
 
   const [
     carregando,
     setCarregando,
-  ] =
-    useState(false);
-
+  ] = useState(false);
 
   const [
     erro,
     setErro,
-  ] =
-    useState("");
-
+  ] = useState("");
 
   const [
     turnstileToken,
     setTurnstileToken,
-  ] =
-    useState("");
-
+  ] = useState("");
 
   const turnstileContainerRef =
-    useRef<
-      HTMLDivElement | null
-    >(
-      null
-    );
-
+    useRef<HTMLDivElement | null>(null);
 
   const turnstileWidgetRef =
-    useRef<
-      TurnstileWidgetId | null
-    >(
-      null
-    );
-
+    useRef<TurnstileWidgetId | null>(null);
 
   const origem =
     (
       location.state as
-        | {
-            from?: string;
-          }
+        | { from?: string }
         | null
     )?.from || "/";
 
@@ -234,121 +167,72 @@ function Login() {
 
     let ativo = true;
 
-
     function renderizarTurnstile() {
 
       if (
         !ativo ||
         !turnstileContainerRef.current ||
         !window.turnstile ||
-        turnstileWidgetRef.current !==
-          null
+        turnstileWidgetRef.current !== null
       ) {
-
         return;
-
       }
-
 
       turnstileWidgetRef.current =
         window.turnstile.render(
           turnstileContainerRef.current,
           {
-            sitekey:
-              TURNSTILE_SITE_KEY,
+            sitekey: TURNSTILE_SITE_KEY,
+            action: "login",
+            theme: "light",
 
-            action:
-              "login",
+            callback: token => {
+              if (ativo) {
+                setTurnstileToken(token);
+                setErro("");
+              }
+            },
 
-            theme:
-              "light",
+            "expired-callback": () => {
+              if (ativo) {
+                setTurnstileToken("");
+              }
+            },
 
-            callback:
-              token => {
+            "error-callback": () => {
+              if (ativo) {
+                setTurnstileToken("");
 
-                if (ativo) {
-
-                  setTurnstileToken(
-                    token
-                  );
-
-                }
-
-              },
-
-            "expired-callback":
-              () => {
-
-                if (ativo) {
-
-                  setTurnstileToken(
-                    ""
-                  );
-
-                }
-
-              },
-
-            "error-callback":
-              () => {
-
-                if (ativo) {
-
-                  setTurnstileToken(
-                    ""
-                  );
-
-
-                  setErro(
-                    "Não foi possível concluir a verificação de segurança. Tente novamente."
-                  );
-
-                }
-
-              },
+                setErro(
+                  "Não foi possível concluir a verificação de segurança. Tente novamente."
+                );
+              }
+            },
           }
         );
-
     }
-
 
     const scriptId =
       "cloudflare-turnstile-script";
 
-
     let script =
       document.getElementById(
         scriptId
-      ) as
-        | HTMLScriptElement
-        | null;
+      ) as HTMLScriptElement | null;
 
+    const handleLoad = () => {
+      renderizarTurnstile();
+    };
 
-    const handleLoad =
-      () => {
+    const handleError = () => {
+      if (ativo) {
+        setErro(
+          "Não foi possível carregar a verificação de segurança. Atualize a página e tente novamente."
+        );
+      }
+    };
 
-        renderizarTurnstile();
-
-      };
-
-
-    const handleError =
-      () => {
-
-        if (ativo) {
-
-          setErro(
-            "Não foi possível carregar a verificação de segurança. Atualize a página e tente novamente."
-          );
-
-        }
-
-      };
-
-
-    if (
-      window.turnstile
-    ) {
+    if (window.turnstile) {
 
       renderizarTurnstile();
 
@@ -357,101 +241,70 @@ function Login() {
       if (!script) {
 
         script =
-          document.createElement(
-            "script"
-          );
+          document.createElement("script");
 
-
-        script.id =
-          scriptId;
-
+        script.id = scriptId;
 
         script.src =
           "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
 
+        script.async = true;
+        script.defer = true;
 
-        script.async =
-          true;
-
-
-        script.defer =
-          true;
-
-
-        document.head.appendChild(
-          script
-        );
-
+        document.head.appendChild(script);
       }
-
 
       script.addEventListener(
         "load",
         handleLoad
       );
 
-
       script.addEventListener(
         "error",
         handleError
       );
-
     }
-
 
     return () => {
 
-      ativo =
-        false;
-
+      ativo = false;
 
       if (script) {
-
         script.removeEventListener(
           "load",
           handleLoad
         );
 
-
         script.removeEventListener(
           "error",
           handleError
         );
-
       }
-
 
       if (
         window.turnstile &&
-        turnstileWidgetRef.current !==
-          null
+        turnstileWidgetRef.current !== null
       ) {
 
         window.turnstile.remove(
           turnstileWidgetRef.current
         );
 
-
-        turnstileWidgetRef.current =
-          null;
-
+        turnstileWidgetRef.current = null;
       }
-
     };
 
   }, []);
 
 
   /*
-    Se já existir uma sessão
-    válida, não mantém o usuário
-    parado na tela de login.
+    Se já existir uma sessão válida,
+    redireciona o usuário.
   */
 
   useEffect(() => {
 
     let ativo = true;
-
 
     async function verificarSessao() {
 
@@ -460,11 +313,7 @@ function Login() {
         const usuario =
           await buscarSessao();
 
-
-        if (
-          ativo &&
-          usuario
-        ) {
+        if (ativo && usuario) {
 
           navigate(
             obterDestinoAposLogin(
@@ -472,33 +321,20 @@ function Login() {
               origem
             ),
             {
-              replace:
-                true,
+              replace: true,
             }
           );
-
         }
 
       } catch {
-
-        /*
-          Sem sessão:
-          permanece no login.
-        */
-
+        // Sem sessão: permanece no login.
       }
-
     }
-
 
     void verificarSessao();
 
-
     return () => {
-
-      ativo =
-        false;
-
+      ativo = false;
     };
 
   }, [
@@ -508,51 +344,31 @@ function Login() {
 
 
   async function handleSubmit(
-    event:
-      SyntheticEvent<HTMLFormElement>
+    event: SyntheticEvent<HTMLFormElement>
   ) {
 
     event.preventDefault();
 
-
-    if (
-      !email.trim() ||
-      !senha
-    ) {
+    if (!email.trim() || !senha) {
 
       setErro(
         "Informe seu e-mail e sua senha."
       );
 
-
       return;
-
     }
 
-
-    if (
-      !turnstileToken
-    ) {
+    if (!turnstileToken) {
 
       setErro(
         "Conclua a verificação de segurança para entrar."
       );
 
-
       return;
-
     }
 
-
-    setCarregando(
-      true
-    );
-
-
-    setErro(
-      ""
-    );
-
+    setCarregando(true);
+    setErro("");
 
     try {
 
@@ -563,15 +379,13 @@ function Login() {
           turnstileToken
         );
 
-
       navigate(
         obterDestinoAposLogin(
           usuario,
           origem
         ),
         {
-          replace:
-            true,
+          replace: true,
         }
       );
 
@@ -583,32 +397,23 @@ function Login() {
           : "Não foi possível entrar."
       );
 
-
-      setTurnstileToken(
-        ""
-      );
-
+      setTurnstileToken("");
 
       if (
         window.turnstile &&
-        turnstileWidgetRef.current !==
-          null
+        turnstileWidgetRef.current !== null
       ) {
 
         window.turnstile.reset(
           turnstileWidgetRef.current
         );
-
       }
 
     } finally {
 
-      setCarregando(
-        false
-      );
+      setCarregando(false);
 
     }
-
   }
 
 
@@ -616,10 +421,10 @@ function Login() {
 
     <div className="login-page">
 
-      <div className="login-decoration login-decoration-one" />
-
-      <div className="login-decoration login-decoration-two" />
-
+      <div
+        className="login-background-graphics"
+        aria-hidden="true"
+      />
 
       <main className="login-card">
 
@@ -628,22 +433,21 @@ function Login() {
           <div className="login-logo-container">
 
             <img
-              src={logo}
-              alt="IWS"
+              src={marcaVertical}
+              alt="Símbolo IWS"
             />
 
           </div>
 
+          <div className="login-brand-name">
 
-          <div>
+            <span className="login-brand-overline">
+              IWS SISTEMAS
+            </span>
 
             <h1>
               IWS ReleaseHub
             </h1>
-
-            <span>
-              Gestão de Releases
-            </span>
 
           </div>
 
@@ -652,65 +456,64 @@ function Login() {
 
         <div className="login-heading">
 
+          <span className="login-eyebrow">
+            ACESSO À PLATAFORMA
+          </span>
+
           <h2>
             Bem-vindo(a)
           </h2>
 
           <p>
-            Entre para acessar o painel de gerenciamento.
+            Entre com suas credenciais para acessar o painel.
           </p>
 
         </div>
 
 
         <form
-          onSubmit={
-            handleSubmit
-          }
+          onSubmit={handleSubmit}
           className="login-form"
         >
 
-          <label>
+          <label htmlFor="login-email">
             E-mail
           </label>
-
 
           <div className="login-input">
 
             <MdOutlineEmail
               size={20}
+              aria-hidden="true"
             />
 
-
             <input
+              id="login-email"
               type="email"
               autoComplete="email"
               placeholder="seu@email.com"
               value={email}
-              onChange={
-                event =>
-                  setEmail(
-                    event.target.value
-                  )
+              onChange={event =>
+                setEmail(event.target.value)
               }
             />
 
           </div>
 
 
-          <label>
+          <label htmlFor="login-password">
             Senha
           </label>
-
 
           <div className="login-input">
 
             <MdLockOutline
               size={20}
+              aria-hidden="true"
             />
 
-
             <input
+              id="login-password"
               type={
                 mostrarSenha
                   ? "text"
@@ -719,23 +522,16 @@ function Login() {
               autoComplete="current-password"
               placeholder="Digite sua senha"
               value={senha}
-              onChange={
-                event =>
-                  setSenha(
-                    event.target.value
-                  )
+              onChange={event =>
+                setSenha(event.target.value)
               }
             />
-
 
             <button
               type="button"
               className="login-show-password"
               onClick={() =>
-                setMostrarSenha(
-                  valor =>
-                    !valor
-                )
+                setMostrarSenha(valor => !valor)
               }
               aria-label={
                 mostrarSenha
@@ -745,17 +541,9 @@ function Login() {
             >
 
               {mostrarSenha ? (
-
-                <MdVisibilityOff
-                  size={20}
-                />
-
+                <MdVisibilityOff size={20} />
               ) : (
-
-                <MdVisibility
-                  size={20}
-                />
-
+                <MdVisibility size={20} />
               )}
 
             </button>
@@ -764,30 +552,18 @@ function Login() {
 
 
           <div
-            ref={
-              turnstileContainerRef
-            }
-            style={{
-              display:
-                "flex",
-
-              justifyContent:
-                "center",
-
-              minHeight:
-                "65px",
-            }}
+            ref={turnstileContainerRef}
+            className="login-turnstile"
           />
 
 
           {erro && (
-
-            <div className="login-error">
-
+            <div
+              className="login-error"
+              role="alert"
+            >
               {erro}
-
             </div>
-
           )}
 
 
@@ -800,9 +576,20 @@ function Login() {
             }
           >
 
-            {carregando
-              ? "Entrando..."
-              : "Entrar"}
+            <span>
+              {carregando
+                ? "Entrando..."
+                : "Entrar"}
+            </span>
+
+            {!carregando && (
+              <span
+                className="login-submit-arrow"
+                aria-hidden="true"
+              >
+                →
+              </span>
+            )}
 
           </button>
 
@@ -823,7 +610,6 @@ function Login() {
 
           </div>
 
-
           <span className="login-credit">
             Desenvolvido por Ana Carolina Santi Teixeira • QA
           </span>
@@ -835,7 +621,6 @@ function Login() {
     </div>
 
   );
-
 }
 
 

@@ -1,6 +1,14 @@
+
 @import url('https://fonts.googleapis.com/css2?family=MuseoModerno:wght@300;400;600;700&family=Sora:wght@300;400;500;600;700;800&display=swap');
 
+/* =========================================================
+   IWS RELEASEHUB
+   Identidade visual global
+   ========================================================= */
+
 :root {
+  color-scheme: light;
+
   --iws-navy: #01273E;
   --iws-turquoise: #31ACC1;
   --iws-purple: #585A8C;
@@ -8,191 +16,775 @@
   --iws-brown: #964D22;
   --iws-offwhite: #E5E5E5;
   --iws-white: #FFFFFF;
+
   --iws-ink: #16384A;
   --iws-muted: #647985;
   --iws-border: #D8E2E6;
   --iws-surface: #FFFFFF;
   --iws-canvas: #F2F5F6;
-  --iws-shadow: 0 12px 32px rgba(1, 39, 62, .075);
+
+  --iws-success: #286653;
+  --iws-success-bg: #EFF8F4;
+  --iws-success-border: #B8DAD0;
+
+  --iws-danger: #8E392A;
+  --iws-danger-bg: #FCF3F0;
+  --iws-danger-border: #E7C6BE;
+
+  --iws-info: #0B4965;
+  --iws-info-bg: #EFF9FA;
+  --iws-info-border: #B9E1E7;
+
+  --iws-shadow: 0 12px 32px rgba(1, 39, 62, 0.075);
+  --iws-shadow-soft: 0 5px 20px rgba(1, 39, 62, 0.045);
+
   --iws-radius: 16px;
-  font-family: 'Sora', sans-serif;
-  color: var(--iws-ink);
-  background: var(--iws-canvas);
+  --iws-radius-small: 9px;
+
+  --iws-font-body: 'Sora', sans-serif;
+  --iws-font-heading: 'MuseoModerno', sans-serif;
+
+  font-family: var(--iws-font-body);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
+  color: var(--iws-ink);
+  background: var(--iws-canvas);
 }
 
-* { box-sizing: border-box; }
-html, body, #root { min-height: 100%; background: var(--iws-canvas); color: var(--iws-ink); }
-body, button, input, select, textarea { font-family: 'Sora', sans-serif; }
-body { overflow: hidden; }
-button { transition: background .18s ease, border-color .18s ease, color .18s ease, box-shadow .18s ease, transform .18s ease; }
-button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid rgba(49,172,193,.35); outline-offset: 2px; }
+/* =========================================================
+   DARK MODE TOKENS
+   ========================================================= */
 
-/* Shell */
-.layout { min-height: 100vh; background: var(--iws-canvas); }
-.content { padding: 34px clamp(22px, 3vw, 48px) 44px; background: var(--iws-canvas); }
-.content > * { max-width: 1680px; margin-inline: auto; }
+html.dark {
+  color-scheme: dark;
 
-/* Official brand pattern: the repeated cut-circle derived from the IWS dot. */
-.sidebar::after, .dashboard-hero-copy::after, .login-page::after {
+  --iws-ink: #E5EEF1;
+  --iws-muted: #A8C0C9;
+  --iws-border: #204458;
+  --iws-surface: #0D2B3D;
+  --iws-canvas: #071E2D;
+
+  --iws-success: #A8D8C6;
+  --iws-success-bg: #123A36;
+  --iws-success-border: #286653;
+
+  --iws-danger: #F0B5A9;
+  --iws-danger-bg: #422A2B;
+  --iws-danger-border: #79443D;
+
+  --iws-info: #DDF5F7;
+  --iws-info-bg: #103545;
+  --iws-info-border: #286274;
+
+  --iws-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+  --iws-shadow-soft: 0 5px 20px rgba(0, 0, 0, 0.14);
+}
+
+/* =========================================================
+   RESET E ELEMENTOS GLOBAIS
+   ========================================================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  margin: 0;
+  background: var(--iws-canvas);
+  color: var(--iws-ink);
+}
+
+body,
+button,
+input,
+select,
+textarea {
+  font-family: var(--iws-font-body);
+}
+
+body {
+  overflow: hidden;
+}
+
+button {
+  transition:
+    background 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease,
+    box-shadow 0.18s ease,
+    transform 0.18s ease;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid rgba(49, 172, 193, 0.35);
+  outline-offset: 2px;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--iws-font-heading);
+  letter-spacing: -0.035em;
+}
+
+p,
+label,
+input,
+select,
+textarea,
+table,
+small {
+  font-family: var(--iws-font-body);
+}
+
+/* =========================================================
+   ESTRUTURA PRINCIPAL
+   ========================================================= */
+
+.layout {
+  min-height: 100vh;
+  background: var(--iws-canvas);
+  color: var(--iws-ink);
+  transition:
+    background 0.25s ease,
+    color 0.25s ease;
+}
+
+.content {
+  min-width: 0;
+  padding: 34px clamp(22px, 3vw, 48px) 44px;
+  background: var(--iws-canvas);
+  color: var(--iws-ink);
+  transition:
+    background 0.25s ease,
+    color 0.25s ease;
+}
+
+.content > * {
+  max-width: 1680px;
+  margin-inline: auto;
+}
+
+/* =========================================================
+   SIDEBAR
+   Estrutura e navegação controladas por Sidebar.css
+   ========================================================= */
+
+/* A aparência, dimensões, grafismo, navegação e recolhimento
+   da Sidebar ficam centralizados em Sidebar.css. */
+
+/* =========================================================
+   TIPOGRAFIA DAS PÁGINAS
+   ========================================================= */
+
+h1,
+h2,
+h3,
+h4,
+.dashboard-hero-copy h1,
+.compatibility-page-header h1,
+.isa-header h1,
+.client-versions-header h1,
+.release-page-header h1,
+.settings-header h1,
+.time-management-header h1 {
+  color: var(--iws-navy);
+  font-family: var(--iws-font-heading);
+}
+
+.dashboard,
+.compatibility-page,
+.isa-page,
+.client-versions-page {
+  gap: 20px;
+}
+
+.dashboard-hero-copy h1 {
+  font-size: clamp(28px, 2.4vw, 38px);
+  line-height: 1.12;
+}
+
+.dashboard-hero-copy p,
+.compatibility-page-header p,
+.isa-header p,
+.client-versions-header p {
+  color: var(--iws-muted);
+}
+
+.dashboard-eyebrow,
+.compatibility-page-eyebrow,
+.isa-eyebrow,
+.client-versions-eyebrow,
+.release-page-eyebrow {
+  color: var(--iws-turquoise);
+  letter-spacing: 0.12em;
+}
+
+/* =========================================================
+   DASHBOARD
+   ========================================================= */
+
+.dashboard-hero-copy,
+.dashboard-release-card {
+  border: 1px solid var(--iws-border);
+  border-radius: var(--iws-radius);
+  background: var(--iws-surface);
+  box-shadow: var(--iws-shadow-soft);
+}
+
+.dashboard-hero-copy {
+  position: relative;
+  padding: 30px 32px;
+  overflow: hidden;
+}
+
+.dashboard-hero-copy::before {
+  width: 4px;
+  background: var(--iws-turquoise);
+}
+
+.dashboard-hero-copy::after {
   content: '';
   position: absolute;
   pointer-events: none;
-  background-image: url('/brand-grafismo.svg');
+
+  width: 190px;
+  height: 190px;
+  right: -55px;
+  bottom: -80px;
+
+  background-image: url('./assets/images/brand/IWS_grafismo_03.svg');
   background-repeat: no-repeat;
+  background-position: center;
   background-size: contain;
-  opacity: .12;
-}
-.sidebar { width: 276px; min-width: 276px; padding: 26px 18px 24px; position: relative; overflow: hidden; background: var(--iws-navy); color: var(--iws-white); box-shadow: 10px 0 30px rgba(1,39,62,.08); }
-.sidebar::after { width: 250px; height: 250px; right: -125px; top: 150px; opacity: .10; }
-.sidebar-header { position: relative; z-index: 1; align-items: center; padding: 2px 12px 24px; margin-bottom: 24px; border-bottom: 1px solid rgba(229,229,229,.14); }
-.sidebar-brand { display: flex; flex-direction: column; gap: 8px; }
-.sidebar-brand img { display: block; width: 112px; height: auto; object-fit: contain; }
-.sidebar-brand span { margin: 0; color: rgba(229,229,229,.62); font-size: 10px; font-weight: 500; letter-spacing: .11em; text-transform: uppercase; }
-.sidebar nav { position: relative; z-index: 1; gap: 22px; }
-.sidebar-group { gap: 6px; }
-.sidebar-group-title { padding: 0 12px; margin-bottom: 5px; color: rgba(229,229,229,.52); font-size: 9px; letter-spacing: .15em; }
-.sidebar nav a { min-height: 42px; padding: 10px 13px; gap: 10px; border: 1px solid transparent; border-radius: 10px; color: rgba(255,255,255,.82); font-size: 12px; font-weight: 500; }
-.sidebar nav a:hover { background: rgba(49,172,193,.12); color: #fff; }
-.sidebar nav a.active, .sidebar nav a.active:hover { background: rgba(49,172,193,.18); border-color: rgba(49,172,193,.34); color: #fff; box-shadow: inset 3px 0 0 var(--iws-turquoise); }
-.sidebar-edge-toggle { background: #0C3A52; border-color: rgba(255,255,255,.14); color: #D7EEF1; }
-.sidebar-edge-toggle:hover { background: var(--iws-turquoise); color: var(--iws-navy); }
-.sidebar-auth { z-index: 2; border-color: rgba(229,229,229,.16); background: linear-gradient(180deg, transparent, rgba(1,39,62,.9)); }
-.sidebar-auth-avatar { background: var(--iws-turquoise); color: var(--iws-navy); border-radius: 50%; }
-.sidebar-theme-toggle { border-color: rgba(229,229,229,.2); background: rgba(229,229,229,.07); border-radius: 9px; }
-.sidebar-theme-toggle:hover { background: rgba(49,172,193,.16); border-color: var(--iws-turquoise); }
-.sidebar-theme-toggle:focus-visible { outline-color: var(--iws-yellow); }
-.sidebar.is-collapsed { width: 12px; min-width: 12px; }
 
-/* Page typography */
-h1, h2, h3, h4, .dashboard-hero-copy h1, .compatibility-page-header h1, .isa-header h1, .client-versions-header h1 { font-family: 'MuseoModerno', sans-serif; color: var(--iws-navy); letter-spacing: -.035em; }
-p, label, input, select, textarea, table, small { font-family: 'Sora', sans-serif; }
-.dashboard, .compatibility-page, .isa-page, .client-versions-page { gap: 20px; }
-.dashboard-hero-copy, .dashboard-release-card, .compatibility-global-card, .isa-environment-card, .client-versions-summary > div,
-[class*='-card'], [class*='-panel'], [class*='-section'], .settings-card, .time-management-card {
-  border-color: var(--iws-border);
-  border-radius: var(--iws-radius);
-  box-shadow: 0 5px 20px rgba(1,39,62,.045);
+  opacity: 0.09;
 }
-.dashboard-hero-copy, .dashboard-release-card, .compatibility-global-card, .isa-environment-card, .client-versions-summary > div { background: var(--iws-surface); }
-.dashboard-hero-copy { padding: 30px 32px; }
-.dashboard-hero-copy::before { width: 4px; background: var(--iws-turquoise); }
-.dashboard-hero-copy::after { width: 190px; height: 190px; right: -55px; bottom: -80px; opacity: .09; }
-.dashboard-eyebrow, .compatibility-page-eyebrow, .isa-eyebrow, .client-versions-eyebrow { color: var(--iws-turquoise); letter-spacing: .12em; }
-.dashboard-hero-copy h1 { font-size: clamp(28px, 2.4vw, 38px); line-height: 1.12; }
-.dashboard-hero-copy p, .compatibility-page-header p, .isa-header p, .client-versions-header p { color: var(--iws-muted); }
-.dashboard-release-card { border-top: 3px solid var(--iws-turquoise); }
-.dashboard-release-card-header strong { color: var(--iws-navy); }
 
-/* Buttons and links */
-button, .compatibility-refresh-button, .compatibility-edit-button, .compatibility-save-button, .client-versions-import,
-.isa-refresh-button, .release-actions button, [class*='primary-button'] {
-  border-radius: 9px;
+.dashboard-release-card {
+  border-top: 3px solid var(--iws-turquoise);
+}
+
+.dashboard-release-card-header strong {
+  color: var(--iws-navy);
+}
+
+/* =========================================================
+   BOTÕES E LINKS
+   ========================================================= */
+
+button,
+.compatibility-refresh-button,
+.compatibility-edit-button,
+.compatibility-save-button,
+.client-versions-import,
+.isa-refresh-button,
+.release-actions button,
+[class*='primary-button'] {
+  border-radius: var(--iws-radius-small);
   font-weight: 600;
 }
-.compatibility-refresh-button, .compatibility-edit-button, .compatibility-save-button, .client-versions-import {
-  background: var(--iws-navy); border-color: var(--iws-navy); color: #fff;
-}
-.compatibility-refresh-button:hover:not(:disabled), .compatibility-edit-button:hover:not(:disabled), .compatibility-save-button:hover:not(:disabled), .client-versions-import:hover:not(:disabled) {
-  background: #0B4965; border-color: #0B4965;
-}
-.compatibility-wiki-button, .isa-refresh-button { color: var(--iws-navy); border-color: var(--iws-border); background: #fff; }
-.compatibility-wiki-button:hover, .isa-refresh-button:hover:not(:disabled) { color: var(--iws-navy); border-color: var(--iws-turquoise); background: #EAF7F9; }
-button:disabled { opacity: .55; }
 
-/* Forms and data */
-input, select, textarea { border-color: var(--iws-border); border-radius: 8px; color: var(--iws-ink); }
-input:focus, select:focus, textarea:focus { border-color: var(--iws-turquoise); box-shadow: 0 0 0 3px rgba(49,172,193,.12); }
-table { border-color: var(--iws-border); }
-th { color: var(--iws-navy); font-weight: 700; }
-tr:hover td { background-color: rgba(49,172,193,.045); }
-
-/* Login */
-.login-page { background: linear-gradient(135deg, #E5E5E5 0%, #F5F7F7 58%, #DDF1F4 100%); }
-.login-page::before { height: 5px; background: linear-gradient(90deg, var(--iws-navy) 0 58%, var(--iws-turquoise) 58% 84%, var(--iws-yellow) 84%); }
-.login-page::after { width: 420px; height: 420px; right: -140px; bottom: -160px; opacity: .11; }
-.login-decoration-one { background: rgba(49,172,193,.12); }
-.login-decoration-two { background: rgba(88,90,140,.10); }
-.login-card { border-color: rgba(1,39,62,.10); border-radius: 20px; box-shadow: 0 26px 70px rgba(1,39,62,.13); }
-.login-logo-container { background: var(--iws-offwhite); border-color: var(--iws-border); }
-.login-brand h1 { color: var(--iws-navy); font-family: 'MuseoModerno', sans-serif; }
-.login-brand span { color: var(--iws-turquoise); }
-
-/* Release/compatibility tables, panels and drawers */
-.release-environments-page, .release-environments, .compatibility-page, .client-versions-page { color: var(--iws-ink); }
-.release-environment-card, .release-system-card, .compatibility-system-card, .client-versions-table-wrap, .time-management-table-wrap {
-  background: var(--iws-surface); border-color: var(--iws-border); border-radius: 13px;
+.compatibility-refresh-button,
+.compatibility-edit-button,
+.compatibility-save-button,
+.client-versions-import,
+.new-environment-button,
+.release-wiki-open-button,
+.release-remittance-edit-save,
+.time-management-primary-button {
+  background: var(--iws-navy);
+  border-color: var(--iws-navy);
+  color: var(--iws-white);
 }
-.release-systems-grid { background: #F6F9FA; }
-.release-system-item { border-color: var(--iws-border); border-radius: 10px; }
-.compatibility-page-header, .isa-header, .client-versions-header { border-color: var(--iws-border); }
-.compatibility-global-icon { background: #E8F6F8; color: var(--iws-navy); }
-.compatibility-info { border-color: #B9E1E7; background: #EFF9FA; color: var(--iws-navy); }
-.compatibility-feedback-sucesso, .isa-feedback-sucesso, .client-versions-feedback-sucesso { border-color: #B8DAD0; background: #EFF8F4; color: #286653; }
-.compatibility-feedback-erro, .isa-feedback-erro, .client-versions-feedback-erro { border-color: #E7C6BE; background: #FCF3F0; color: #8E392A; }
 
-/* Dark mode uses the same brand palette */
-html.dark, html.dark body, html.dark #root { background: #071E2D; color: #E5EEF1; color-scheme: dark; }
-html.dark .layout, html.dark .content { background: #071E2D; color: #E5EEF1; }
-html.dark .sidebar { background: #041A28; }
-html.dark .dashboard-hero-copy, html.dark .dashboard-release-card, html.dark .compatibility-global-card, html.dark .isa-environment-card,
-html.dark .client-versions-summary > div, html.dark [class*='-card'], html.dark [class*='-panel'], html.dark [class*='-section'], html.dark .login-card {
-  background: #0D2B3D; border-color: #204458; color: #E5EEF1; box-shadow: 0 8px 24px rgba(0,0,0,.16);
+.compatibility-refresh-button:hover:not(:disabled),
+.compatibility-edit-button:hover:not(:disabled),
+.compatibility-save-button:hover:not(:disabled),
+.client-versions-import:hover:not(:disabled),
+.new-environment-button:hover:not(:disabled),
+.release-wiki-open-button:hover:not(:disabled),
+.release-remittance-edit-save:hover:not(:disabled),
+.time-management-primary-button:hover:not(:disabled) {
+  background: #0B4965;
+  border-color: #0B4965;
 }
-html.dark h1, html.dark h2, html.dark h3, html.dark h4, html.dark .dashboard-hero-copy h1, html.dark .compatibility-page-header h1, html.dark .isa-header h1, html.dark .client-versions-header h1,
-html.dark .dashboard-release-card-header strong, html.dark .compatibility-global-content > strong { color: #E8F4F6; }
-html.dark .dashboard-hero-copy p, html.dark .compatibility-page-header p, html.dark .isa-header p, html.dark .client-versions-header p,
-html.dark .dashboard-release-card-header span, html.dark .dashboard-release-card-header small { color: #A8C0C9; }
-html.dark input, html.dark select, html.dark textarea { background: #092538; color: #E5EEF1; border-color: #31566A; }
-html.dark .release-systems-grid { background: #092538; }
-html.dark .release-system-item { background: #0D2B3D; border-color: #204458; }
-html.dark .compatibility-info { background: #103545; border-color: #286274; color: #DDF5F7; }
-html.dark .compatibility-wiki-button, html.dark .isa-refresh-button { background: #0D2B3D; color: #DDF5F7; border-color: #31566A; }
-html.dark .compatibility-wiki-button:hover, html.dark .isa-refresh-button:hover:not(:disabled) { background: #154255; border-color: var(--iws-turquoise); }
-html.dark .compatibility-global-icon { background: #164355; color: var(--iws-turquoise); }
-html.dark .sidebar-auth { background: linear-gradient(180deg, transparent, rgba(4,26,40,.96)); }
+
+.compatibility-wiki-button,
+.isa-refresh-button {
+  color: var(--iws-navy);
+  border-color: var(--iws-border);
+  background: var(--iws-surface);
+}
+
+.compatibility-wiki-button:hover,
+.isa-refresh-button:hover:not(:disabled) {
+  color: var(--iws-navy);
+  border-color: var(--iws-turquoise);
+  background: #EAF7F9;
+}
+
+/* =========================================================
+   FORMULÁRIOS
+   ========================================================= */
+
+input,
+select,
+textarea {
+  border-color: var(--iws-border);
+  border-radius: 8px;
+  color: var(--iws-ink);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--iws-turquoise);
+  box-shadow: 0 0 0 3px rgba(49, 172, 193, 0.12);
+}
+
+/* =========================================================
+   TABELAS
+   ========================================================= */
+
+table {
+  border-color: var(--iws-border);
+}
+
+th {
+  color: var(--iws-navy);
+  font-weight: 700;
+}
+
+tr:hover td {
+  background-color: rgba(49, 172, 193, 0.045);
+}
+
+/* =========================================================
+   LOGIN
+   ========================================================= */
+
+.login-page {
+  background: linear-gradient(
+    135deg,
+    #E5E5E5 0%,
+    #F5F7F7 58%,
+    #DDF1F4 100%
+  );
+}
+
+.login-page::before {
+  height: 5px;
+  background: linear-gradient(
+    90deg,
+    var(--iws-navy) 0 58%,
+    var(--iws-turquoise) 58% 84%,
+    var(--iws-yellow) 84%
+  );
+}
+
+.login-page::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+
+  width: 420px;
+  height: 420px;
+  right: -140px;
+  bottom: -160px;
+
+  background-image: url('./assets/images/brand/IWS_grafismo_02.svg');
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+
+  opacity: 0.11;
+}
+
+.login-decoration-one {
+  background: rgba(49, 172, 193, 0.12);
+}
+
+.login-decoration-two {
+  background: rgba(88, 90, 140, 0.10);
+}
+
+.login-card {
+  border-color: rgba(1, 39, 62, 0.10);
+  border-radius: 20px;
+  box-shadow: 0 26px 70px rgba(1, 39, 62, 0.13);
+}
+
+.login-logo-container {
+  background: var(--iws-offwhite);
+  border-color: var(--iws-border);
+}
+
+.login-brand h1 {
+  color: var(--iws-navy);
+  font-family: var(--iws-font-heading);
+}
+
+.login-brand span {
+  color: var(--iws-turquoise);
+}
+
+/* =========================================================
+   RELEASES E AMBIENTES
+   ========================================================= */
+
+.release-environments-page,
+.release-environments,
+.compatibility-page,
+.client-versions-page {
+  color: var(--iws-ink);
+}
+
+.release-environment-card,
+.release-system-card,
+.compatibility-system-card,
+.client-versions-table-wrap,
+.time-management-table-wrap {
+  background: var(--iws-surface);
+  border-color: var(--iws-border);
+  border-radius: 13px;
+}
+
+.release-environment-card {
+  background: var(--iws-surface);
+  border-color: var(--iws-border);
+}
+
+.release-environment-card-header {
+  border-color: var(--iws-border);
+}
+
+.release-environment-heading {
+  color: var(--iws-navy);
+}
+
+.release-systems-grid {
+  background: #F6F9FA;
+}
+
+.release-system-item {
+  background: var(--iws-surface);
+  border-color: var(--iws-border);
+  border-radius: 10px;
+}
+
+.release-page-header h1,
+.settings-header h1,
+.time-management-header h1 {
+  color: var(--iws-navy);
+}
+
+/* =========================================================
+   COMPATIBILITY
+   ========================================================= */
+
+.compatibility-page-header {
+  border-color: var(--iws-border);
+}
+
+.compatibility-global-card {
+  background: var(--iws-surface);
+  border-color: var(--iws-border);
+  border-radius: var(--iws-radius);
+  box-shadow: var(--iws-shadow-soft);
+}
+
+.compatibility-global-icon {
+  background: #E8F6F8;
+  color: var(--iws-navy);
+}
+
+.compatibility-info {
+  border-color: var(--iws-info-border);
+  background: var(--iws-info-bg);
+  color: var(--iws-info);
+}
+
+/* =========================================================
+   INTELLISTOCK
+   ========================================================= */
+
+.isa-header {
+  border-color: var(--iws-border);
+}
+
+.isa-environment-card {
+  background: var(--iws-surface);
+  border-color: var(--iws-border);
+  border-radius: var(--iws-radius);
+  box-shadow: var(--iws-shadow-soft);
+}
+
+/* =========================================================
+   CLIENT VERSIONS
+   ========================================================= */
+
+.client-versions-header {
+  border-color: var(--iws-border);
+}
+
+.client-versions-summary > div {
+  background: var(--iws-surface);
+  border-color: var(--iws-border);
+  border-radius: var(--iws-radius);
+  box-shadow: var(--iws-shadow-soft);
+}
+
+/* =========================================================
+   FEEDBACKS E MENSAGENS
+   ========================================================= */
+
+.compatibility-feedback-sucesso,
+.isa-feedback-sucesso,
+.client-versions-feedback-sucesso,
+.release-feedback-success {
+  border-color: var(--iws-success-border);
+  background: var(--iws-success-bg);
+  color: var(--iws-success);
+}
+
+.compatibility-feedback-erro,
+.isa-feedback-erro,
+.client-versions-feedback-erro {
+  border-color: var(--iws-danger-border);
+  background: var(--iws-danger-bg);
+  color: var(--iws-danger);
+}
+
+.release-info {
+  border-color: var(--iws-info-border);
+  background: var(--iws-info-bg);
+  color: var(--iws-info);
+}
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.header h1 {
+  color: var(--iws-navy);
+  font-family: var(--iws-font-heading);
+}
+
+/* =========================================================
+   TV / WALL DISPLAY
+   ========================================================= */
+
+.tv-dashboard {
+  background: var(--iws-canvas);
+}
+
+.tv-header {
+  background: var(--iws-surface);
+  border: 1px solid var(--iws-border);
+  box-shadow: var(--iws-shadow-soft);
+}
+
+.tv-brand-text h1 {
+  color: var(--iws-navy);
+  font-family: var(--iws-font-heading);
+}
+
+.tv-brand-subtitle > span {
+  color: var(--iws-muted);
+}
+
+.tv-online {
+  color: var(--iws-success);
+  background: var(--iws-success-bg);
+}
+
+.tv-online-dot {
+  background: var(--iws-turquoise);
+}
+
+.tv-project-card {
+  background: var(--iws-surface);
+  border: 1px solid var(--iws-border);
+  border-radius: 14px;
+}
+
+/* =========================================================
+   MODO NOTURNO
+   ========================================================= */
+
+html.dark,
+html.dark body,
+html.dark #root {
+  background: var(--iws-canvas);
+  color: var(--iws-ink);
+}
+
+html.dark .layout,
+html.dark .content {
+  background: var(--iws-canvas);
+  color: var(--iws-ink);
+}
+
+html.dark h1,
+html.dark h2,
+html.dark h3,
+html.dark h4,
+html.dark .dashboard-hero-copy h1,
+html.dark .compatibility-page-header h1,
+html.dark .isa-header h1,
+html.dark .client-versions-header h1,
+html.dark .release-page-header h1,
+html.dark .settings-header h1,
+html.dark .time-management-header h1,
+html.dark .header h1 {
+  color: #E8F4F6;
+}
+
+html.dark .dashboard-hero-copy,
+html.dark .dashboard-release-card,
+html.dark .compatibility-global-card,
+html.dark .isa-environment-card,
+html.dark .client-versions-summary > div,
+html.dark .release-environment-card,
+html.dark .release-system-card,
+html.dark .compatibility-system-card,
+html.dark .client-versions-table-wrap,
+html.dark .time-management-table-wrap,
+html.dark .login-card {
+  background: var(--iws-surface);
+  border-color: var(--iws-border);
+  color: var(--iws-ink);
+  box-shadow: var(--iws-shadow-soft);
+}
+
+html.dark .dashboard-release-card-header strong,
+html.dark .compatibility-global-content > strong,
+html.dark .release-environment-heading {
+  color: #E8F4F6;
+}
+
+html.dark .dashboard-hero-copy p,
+html.dark .compatibility-page-header p,
+html.dark .isa-header p,
+html.dark .client-versions-header p,
+html.dark .dashboard-release-card-header span,
+html.dark .dashboard-release-card-header small,
+html.dark .header p {
+  color: var(--iws-muted);
+}
+
+html.dark input,
+html.dark select,
+html.dark textarea {
+  background: #092538;
+  color: var(--iws-ink);
+  border-color: #31566A;
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #8BA8B4;
+}
+
+html.dark .release-systems-grid {
+  background: #092538;
+}
+
+html.dark .release-system-item {
+  background: var(--iws-surface);
+  border-color: var(--iws-border);
+}
+
+html.dark .compatibility-info,
+html.dark .release-info {
+  background: var(--iws-info-bg);
+  border-color: var(--iws-info-border);
+  color: var(--iws-info);
+}
+
+html.dark .compatibility-wiki-button,
+html.dark .isa-refresh-button {
+  background: var(--iws-surface);
+  color: #DDF5F7;
+  border-color: #31566A;
+}
+
+html.dark .compatibility-wiki-button:hover,
+html.dark .isa-refresh-button:hover:not(:disabled) {
+  background: #154255;
+  border-color: var(--iws-turquoise);
+}
+
+html.dark .compatibility-global-icon {
+  background: #164355;
+  color: var(--iws-turquoise);
+}
+
+html.dark .tv-header,
+html.dark .tv-project-card {
+  background: var(--iws-surface);
+  border-color: var(--iws-border);
+}
+
+html.dark .tv-dashboard {
+  background: var(--iws-canvas);
+}
+
+html.dark .tv-brand-text h1 {
+  color: #E5EEF1;
+}
+
+html.dark .tv-brand-subtitle > span {
+  color: var(--iws-muted);
+}
+
+/* =========================================================
+   RESPONSIVIDADE
+   ========================================================= */
 
 @media (max-width: 1100px) {
-  .content { padding: 24px 20px 34px; }
-  .dashboard-hero { grid-template-columns: 1fr; }
-}
-@media (max-width: 720px) {
-  .content { padding: 18px 14px 28px; }
-  .sidebar { width: 230px; min-width: 230px; padding-inline: 12px; }
-  .dashboard-hero-copy { padding: 24px 22px; }
+  .content {
+    padding: 24px 20px 34px;
+  }
+
+  .dashboard-hero {
+    grid-template-columns: 1fr;
+  }
 }
 
-/* Remaining application modules and the wall-display mode. */
-.release-page-header h1, .settings-header h1, .time-management-header h1,
-.client-versions-header h1, .compatibility-page-header h1, .isa-header h1 { color: var(--iws-navy); }
-.release-page-eyebrow { color: var(--iws-turquoise); }
-.new-environment-button, .release-wiki-open-button, .release-modal-delete-button,
-.release-remittance-edit-save, .time-management-primary-button {
-  background: var(--iws-navy); border-color: var(--iws-navy); color: #fff;
+@media (max-width: 720px) {
+  .content {
+    padding: 18px 14px 28px;
+  }
+
+  .dashboard-hero-copy {
+    padding: 24px 22px;
+  }
 }
-.new-environment-button:hover, .release-wiki-open-button:hover, .release-remittance-edit-save:hover,
-.time-management-primary-button:hover { background: #0B4965; border-color: #0B4965; }
-.release-environment-card { background: #fff; border-color: var(--iws-border); }
-.release-environment-card-header { border-color: var(--iws-border); }
-.release-environment-heading { color: var(--iws-navy); }
-.release-system-item { background: #fff; border-color: var(--iws-border); }
-.release-feedback-success { background: #EFF8F4; border-color: #B8DAD0; color: #286653; }
-.release-info { background: #EFF9FA; border-color: #B9E1E7; color: var(--iws-navy); }
-.tv-dashboard { background: var(--iws-canvas); }
-.tv-header { background: #fff; border: 1px solid var(--iws-border); box-shadow: 0 8px 24px rgba(1,39,62,.06); }
-.tv-brand-text h1 { color: var(--iws-navy); font-family: 'MuseoModerno', sans-serif; }
-.tv-brand-subtitle > span { color: var(--iws-muted); }
-.tv-online { color: #286653; background: #EFF8F4; }
-.tv-online-dot { background: #31ACC1; }
-.tv-project-card { background: #fff; border: 1px solid var(--iws-border); border-radius: 14px; }
-html.dark .header h1 { color: #E5EEF1; }
-html.dark .header p { color: #A8C0C9; }
-html.dark .release-page-header h1, html.dark .settings-header h1, html.dark .time-management-header h1,
-html.dark .client-versions-header h1, html.dark .compatibility-page-header h1, html.dark .isa-header h1,
-html.dark .release-environment-heading { color: #E5EEF1; }
-html.dark .release-environment-card, html.dark .release-system-item, html.dark .tv-header, html.dark .tv-project-card { background: #0D2B3D; border-color: #204458; }
-html.dark .tv-dashboard { background: #071E2D; }
-html.dark .tv-brand-text h1 { color: #E5EEF1; }
-html.dark .tv-brand-subtitle > span { color: #A8C0C9; }
-html.dark .release-info { background: #103545; border-color: #286274; color: #DDF5F7; }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

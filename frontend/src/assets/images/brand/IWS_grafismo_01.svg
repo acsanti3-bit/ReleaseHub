@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="IWS" xmlns="http://www.w3.org/2000/svg" width="252" height="180" viewBox="0 0 252 180">
+  <rect x="11.543" y="76.5" width="121.041" height="27" fill="#31acc1"/>
+  <path d="M90,4.119C53.487,15.588,27,49.698,27,89.996s26.487,74.409,63,85.877V4.119Z" fill="#31acc1"/>
+  <path d="M27,25.727C10.338,42.06,0,64.82,0,89.996s10.338,47.937,27,64.27V25.727Z" fill="#31acc1"/>
+  <circle cx="162" cy="90" r="90" fill="#31acc1"/>
+</svg>

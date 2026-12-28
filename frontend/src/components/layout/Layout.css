@@ -1,86 +1,124 @@
+
+/* =========================================================
+   IWS RELEASEHUB
+   Estrutura principal da aplicação
+   ========================================================= */
+
 .layout {
     display: flex;
+    width: 100%;
     min-height: 100vh;
-    background: #EEF3F8;
+    overflow: hidden;
+
+    background: var(--iws-canvas);
+    color: var(--iws-ink);
+
     transition:
         background 0.25s ease,
         color 0.25s ease;
 }
 
+/* =========================================================
+   ÁREA DE CONTEÚDO
+   ========================================================= */
 
 .content {
     flex: 1;
-    padding: 30px;
+    min-width: 0;
     height: 100vh;
+    padding: 30px;
+
+    overflow-x: hidden;
     overflow-y: auto;
+
+    background: var(--iws-canvas);
+    color: var(--iws-ink);
+
     transition:
         background 0.25s ease,
         color 0.25s ease;
 }
 
-
-/* BOTÃO DE TEMA */
+/* =========================================================
+   BOTÃO DE TEMA
+   Mantido para compatibilidade com componentes existentes.
+   ========================================================= */
 
 .theme-toggle {
     position: fixed;
-
     top: 18px;
     right: 22px;
-
-    width: 42px;
-    height: 42px;
+    z-index: 1200;
 
     display: flex;
     align-items: center;
     justify-content: center;
 
-    z-index: 1200;
+    width: 42px;
+    height: 42px;
 
-    border: 1px solid #D8E0E8;
+    border: 1px solid var(--iws-border);
     border-radius: 12px;
 
-    background: #FFFFFF;
-    color: #1F2937;
+    background: var(--iws-surface);
+    color: var(--iws-ink);
 
     font-size: 19px;
-
     cursor: pointer;
 
-    box-shadow:
-        0 4px 14px
-        rgba(15, 23, 42, 0.08);
+    box-shadow: var(--iws-shadow-soft);
 
     transition:
         background 0.2s ease,
         border-color 0.2s ease,
-        transform 0.2s ease;
+        color 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
 }
-
 
 .theme-toggle:hover {
     transform: translateY(-1px);
 }
 
-
-/* MODO NOTURNO */
-
-html.dark .layout {
-    background: #0F172A;
+.theme-toggle:focus-visible {
+    outline: 3px solid rgba(49, 172, 193, 0.35);
+    outline-offset: 2px;
 }
 
+/* =========================================================
+   MODO NOTURNO
+   ========================================================= */
 
+html.dark .layout,
 html.dark .content {
-    background: #0F172A;
-    color: #F8FAFC;
+    background: var(--iws-canvas);
+    color: var(--iws-ink);
 }
-
 
 html.dark .theme-toggle {
-    background: #1E293B;
-    border-color: #334155;
-    color: #F8FAFC;
+    background: var(--iws-surface);
+    border-color: var(--iws-border);
+    color: var(--iws-ink);
+    box-shadow: var(--iws-shadow-soft);
+}
 
-    box-shadow:
-        0 4px 14px
-        rgba(0, 0, 0, 0.25);
+/* =========================================================
+   RESPONSIVIDADE
+   ========================================================= */
+
+@media (max-width: 1100px) {
+    .content {
+        padding: 24px 20px 34px;
+    }
+}
+
+@media (max-width: 720px) {
+    .content {
+        padding: 18px 14px 28px;
+    }
+
+    .theme-toggle {
+        top: 12px;
+        right: 14px;
+    }
 }
