@@ -18,7 +18,7 @@ import {
   useNavigate,
 } from "react-router-dom";
 
-import marcaVertical from "../../assets/images/brand/IWS_grafismo_vertical.svg";
+import logo from "../../assets/images/iws-logo-inverse.png";
 
 import {
   buscarSessao,
@@ -292,6 +292,7 @@ function Login() {
 
         turnstileWidgetRef.current = null;
       }
+
     };
 
   }, []);
@@ -421,10 +422,13 @@ function Login() {
 
     <div className="login-page">
 
+      {/* Único grafismo de fundo */}
+
       <div
         className="login-background-graphics"
         aria-hidden="true"
       />
+
 
       <main className="login-card">
 
@@ -433,21 +437,21 @@ function Login() {
           <div className="login-logo-container">
 
             <img
-              src={marcaVertical}
-              alt="Símbolo IWS"
+              src={logo}
+              alt="IWS Sistemas"
             />
 
           </div>
 
           <div className="login-brand-name">
 
-            <span className="login-brand-overline">
-              IWS SISTEMAS
-            </span>
-
             <h1>
               IWS ReleaseHub
             </h1>
+
+            <span>
+              Gestão de Releases
+            </span>
 
           </div>
 
@@ -455,10 +459,6 @@ function Login() {
 
 
         <div className="login-heading">
-
-          <span className="login-eyebrow">
-            ACESSO À PLATAFORMA
-          </span>
 
           <h2>
             Bem-vindo(a)
