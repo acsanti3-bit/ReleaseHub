@@ -884,3 +884,22 @@ html.dark .client-versions-column-menu small {
     flex-direction: column;
   }
 }
+
+/* Ajuste fino de tipografia: Versões de Clientes */
+.client-versions-search input,
+.client-versions-filter-summary,
+.client-versions-filter-summary strong,
+.client-versions-table td,
+.client-versions-name,
+.client-versions-product,
+.client-versions-version,
+.client-versions-licenses {
+    font-size: 12px;
+}
+
+/* Informações secundárias, um pouco menores */
+.client-versions-tax-regime,
+.client-versions-source,
+.client-versions-update-status {
+    font-size: 11px;
+}
