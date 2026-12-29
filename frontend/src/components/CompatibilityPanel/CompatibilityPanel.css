@@ -310,3 +310,92 @@
         --compatibility-columns: 2 !important;
     }
 }
+
+
+/* =========================================================
+   MODO ESCURO | COMPATIBILITY PANEL
+   ========================================================= */
+
+html.dark .compatibility-panel {
+    background: var(--iws-surface);
+    color: var(--iws-ink);
+    border-color: var(--iws-border);
+    box-shadow: var(--iws-shadow-soft);
+}
+
+/* TÍTULO */
+
+html.dark .compatibility-title {
+    border-color: var(--iws-border);
+}
+
+html.dark .compatibility-title strong {
+    color: var(--iws-turquoise);
+}
+
+html.dark .compatibility-title small {
+    color: var(--iws-muted);
+}
+
+/* VERSÕES E SISTEMAS */
+
+html.dark .compatibility-version {
+    background: var(--iws-surface);
+    border-color: var(--iws-border);
+}
+
+html.dark .compatibility-system-info strong {
+    color: var(--iws-ink);
+}
+
+html.dark .compatibility-system-info small {
+    color: var(--iws-muted);
+}
+
+/* SISTEMAS SEM VERSÃO */
+
+html.dark .compatibility-version-empty {
+    background: var(--iws-canvas);
+}
+
+html.dark .compatibility-version-empty .compatibility-system-info strong {
+    color: var(--iws-muted);
+    opacity: 1;
+}
+
+html.dark .compatibility-version-empty .compatibility-system-info small {
+    color: var(--iws-muted);
+    opacity: .8;
+}
+
+/* LINK DO MANUAL */
+
+html.dark .compatibility-wiki-link {
+    background: var(--iws-canvas);
+    border-color: var(--iws-border);
+    color: var(--iws-turquoise);
+}
+
+html.dark .compatibility-wiki-link:hover {
+    background: var(--iws-info-bg);
+    border-color: var(--iws-turquoise);
+    color: var(--iws-info);
+}
+
+/* CARREGAMENTO E ESTADOS VAZIOS */
+
+html.dark .compatibility-empty {
+    color: var(--iws-muted);
+}
+
+html.dark .compatibility-empty strong {
+    color: var(--iws-turquoise);
+}
+
+/* DIVISÓRIAS */
+
+html.dark .compatibility-panel,
+html.dark .compatibility-title,
+html.dark .compatibility-version {
+    border-color: var(--iws-border);
+}

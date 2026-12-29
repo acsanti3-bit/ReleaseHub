@@ -715,3 +715,169 @@ html.dark .tv-deadline-invalid span {
         transition: none;
     }
 }
+
+
+/* =========================================================
+   MODO ESCURO | TV PROJECT CARD
+   ========================================================= */
+
+html.dark .tv-project-card {
+    background: var(--iws-surface);
+    color: var(--iws-ink);
+    border-color: var(--iws-border);
+    box-shadow: var(--iws-shadow-soft);
+}
+
+/* CABEÇALHO */
+
+html.dark .tv-card-header {
+    border-color: var(--iws-border);
+}
+
+html.dark .tv-card-project-label {
+    color: var(--iws-muted);
+}
+
+html.dark .tv-card-version strong {
+    background: var(--iws-canvas);
+    border-color: var(--iws-border);
+    color: var(--iws-ink);
+}
+
+/* INDICADORES */
+
+html.dark .tv-status-card {
+    background: var(--iws-canvas);
+    border-color: var(--iws-border);
+    color: var(--iws-ink);
+}
+
+html.dark .tv-status-card-top {
+    color: var(--iws-ink);
+}
+
+html.dark .tv-status-card-clickable:hover {
+    background: var(--iws-surface);
+    border-color: var(--iws-turquoise);
+}
+
+html.dark .tv-status-card-resolved {
+    background: var(--iws-success-bg);
+    border-color: var(--iws-success-border);
+}
+
+html.dark .tv-status-card-resolved .tv-status-card-top,
+html.dark .tv-status-card-resolved strong {
+    color: var(--iws-success);
+}
+
+html.dark .tv-status-card-total {
+    background: var(--iws-info-bg);
+    border-color: var(--iws-info-border);
+}
+
+html.dark .tv-status-card-total .tv-status-card-top,
+html.dark .tv-status-card-total strong {
+    color: var(--iws-info);
+}
+
+html.dark .tv-status-card-zero {
+    background: var(--iws-surface);
+}
+
+html.dark .tv-status-card-zero .tv-status-card-top,
+html.dark .tv-status-card-zero strong {
+    color: var(--iws-muted) !important;
+}
+
+/* RODAPÉ */
+
+html.dark .tv-card-footer {
+    background: var(--iws-canvas);
+    border-color: var(--iws-border);
+}
+
+html.dark .tv-card-date small {
+    color: var(--iws-muted);
+}
+
+html.dark .tv-card-date strong {
+    color: var(--iws-ink);
+}
+
+/* PRAZOS */
+
+html.dark .tv-deadline-ok strong,
+html.dark .tv-deadline-ok span {
+    color: var(--iws-success);
+}
+
+html.dark .tv-deadline-warning strong,
+html.dark .tv-deadline-warning span {
+    color: #F6C477;
+}
+
+html.dark .tv-deadline-late strong,
+html.dark .tv-deadline-late span {
+    color: var(--iws-danger);
+}
+
+html.dark .tv-deadline-neutral strong,
+html.dark .tv-deadline-neutral span {
+    color: var(--iws-muted);
+}
+
+html.dark .tv-deadline-invalid strong,
+html.dark .tv-deadline-invalid span {
+    color: #D0A0E8;
+}
+
+/* RESOLVIDAS */
+
+html.dark .tv-card-resolved {
+    background: var(--iws-success-bg);
+    border-color: var(--iws-success-border);
+}
+
+html.dark .tv-card-resolved small,
+html.dark .tv-card-resolved strong,
+html.dark .tv-card-resolved span {
+    color: var(--iws-success);
+}
+
+/* MODAL REDMINE */
+
+html.dark .tv-redmine-login-modal {
+    background: var(--iws-surface);
+    border-color: var(--iws-border);
+    color: var(--iws-ink);
+}
+
+html.dark .tv-redmine-login-modal h2 {
+    color: var(--iws-turquoise);
+}
+
+html.dark .tv-redmine-login-modal p {
+    color: var(--iws-muted);
+}
+
+html.dark .tv-redmine-login-close {
+    color: var(--iws-muted);
+}
+
+html.dark .tv-redmine-login-close:hover {
+    background: var(--iws-canvas);
+    color: var(--iws-ink);
+}
+
+html.dark .tv-redmine-login-cancel {
+    background: var(--iws-canvas);
+    border-color: var(--iws-border);
+    color: var(--iws-ink);
+}
+
+html.dark .tv-redmine-login-primary {
+    background: var(--iws-turquoise);
+    border-color: var(--iws-turquoise);
+    color: #071E2D;
+}
