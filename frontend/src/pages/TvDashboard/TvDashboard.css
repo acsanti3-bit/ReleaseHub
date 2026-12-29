@@ -558,3 +558,38 @@ html.dark .tv-release-tab-active span,
 html.dark .tv-release-tab-active small {
     color: var(--iws-canvas);
 }
+
+
+/* =========================================================
+   CORREÇÕES DE CONTRASTE NO MODO ESCURO
+   ========================================================= */
+
+html.dark .tv-brand-text h1 {
+    color: var(--iws-turquoise);
+}
+
+html.dark .tv-clock strong {
+    color: var(--iws-turquoise);
+}
+
+html.dark .tv-release-tabs-header > span {
+    color: var(--iws-turquoise);
+}
+
+html.dark .tv-release-tab:not(.tv-release-tab-active) {
+    color: var(--iws-ink);
+}
+
+html.dark .tv-release-tab:not(.tv-release-tab-active) span {
+    color: var(--iws-ink);
+}
+
+html.dark .tv-release-tab:not(.tv-release-tab-active) small {
+    color: var(--iws-muted);
+}
+
+html.dark .tv-loading {
+    color: var(--iws-ink);
+    background: var(--iws-surface);
+    border-color: var(--iws-border);
+}
