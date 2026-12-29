@@ -1,3 +1,4 @@
+
 function corsHeaders(context) {
   return {
     "Access-Control-Allow-Origin":
@@ -27,19 +28,34 @@ function sanitizarDocumento(valor) {
 
 function sanitizarVersao(valor) {
   const versao = sanitizarTexto(valor, 120);
-  if (!versao || versao.toLowerCase().includes("undefined.undefined")) {
+
+  if (
+    !versao ||
+    versao.toLowerCase().includes("undefined.undefined")
+  ) {
     return "";
   }
+
   return versao;
 }
 
 function sanitizarLicencas(valor) {
   const numero = Number(valor);
+
   if (!Number.isFinite(numero) || numero < 0) {
     return 0;
   }
+
   return Math.trunc(numero);
 }
+
+function normalizarProduto(valor) {
+  return sanitizarTexto(valor, 250).toLowerCase();
+}
+
+/* =========================================================
+   ESTRUTURA DO BANCO
+========================================================= */
 
 async function garantirColunaProduto(context) {
   const resultado = await context.env.DB
@@ -52,15 +68,18 @@ async function garantirColunaProduto(context) {
 
   if (!possuiProduto) {
     await context.env.DB
-      .prepare(
-        "ALTER TABLE client_versions ADD COLUMN product TEXT NOT NULL DEFAULT ''"
-      )
+      .prepare(`
+        ALTER TABLE client_versions
+        ADD COLUMN product TEXT NOT NULL DEFAULT ''
+      `)
       .run();
   }
 }
 
 async function garantirTabelas(context) {
-  await context.env.DB
+  const db = context.env.DB;
+
+  await db
     .prepare(`
       CREATE TABLE IF NOT EXISTS client_version_imports (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -72,7 +91,7 @@ async function garantirTabelas(context) {
     `)
     .run();
 
-  await context.env.DB
+  await db
     .prepare(`
       CREATE TABLE IF NOT EXISTS client_versions (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -85,14 +104,15 @@ async function garantirTabelas(context) {
         version TEXT NOT NULL DEFAULT '',
         active_licenses INTEGER NOT NULL DEFAULT 0,
         created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
-        FOREIGN KEY (import_id) REFERENCES client_version_imports(id)
+        FOREIGN KEY (import_id)
+          REFERENCES client_version_imports(id)
       )
     `)
     .run();
 
   await garantirColunaProduto(context);
 
-  await context.env.DB
+  await db
     .prepare(`
       CREATE TABLE IF NOT EXISTS company_tax_regimes (
         document TEXT PRIMARY KEY,
@@ -105,22 +125,90 @@ async function garantirTabelas(context) {
     `)
     .run();
 
+  await db
+    .prepare(`
+      CREATE TABLE IF NOT EXISTS clients (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        document TEXT NOT NULL UNIQUE,
+        fantasy_name TEXT NOT NULL DEFAULT '',
+        state TEXT NOT NULL DEFAULT '',
+        partner TEXT NOT NULL DEFAULT '',
+        first_seen_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        last_seen_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+      )
+    `)
+    .run();
+
+  await db
+    .prepare(`
+      CREATE TABLE IF NOT EXISTS client_products (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        client_id INTEGER NOT NULL,
+        product TEXT NOT NULL,
+        version TEXT NOT NULL DEFAULT '',
+        active_licenses INTEGER NOT NULL DEFAULT 0,
+        last_seen_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        is_active INTEGER NOT NULL DEFAULT 1,
+        has_version_conflict INTEGER NOT NULL DEFAULT 0,
+        UNIQUE(client_id, product),
+        FOREIGN KEY (client_id) REFERENCES clients(id)
+      )
+    `)
+    .run();
+
+  await db
+    .prepare(`
+      CREATE TABLE IF NOT EXISTS client_sync_history (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        source TEXT NOT NULL,
+        status TEXT NOT NULL,
+        received_rows INTEGER NOT NULL DEFAULT 0,
+        processed_rows INTEGER NOT NULL DEFAULT 0,
+        error_message TEXT NOT NULL DEFAULT '',
+        started_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        finished_at TEXT
+      )
+    `)
+    .run();
+
+  await db
+    .prepare(`
+      CREATE TABLE IF NOT EXISTS client_sync_metadata (
+        key TEXT PRIMARY KEY,
+        value TEXT NOT NULL DEFAULT ''
+      )
+    `)
+    .run();
+
   const indices = [
-    "CREATE INDEX IF NOT EXISTS idx_client_versions_import ON client_versions (import_id)",
-    "CREATE INDEX IF NOT EXISTS idx_client_versions_document ON client_versions (document)",
-    "CREATE INDEX IF NOT EXISTS idx_client_versions_product ON client_versions (product)",
-    "CREATE INDEX IF NOT EXISTS idx_client_versions_version ON client_versions (version)",
+    "CREATE INDEX IF NOT EXISTS idx_client_versions_import ON client_versions(import_id)",
+    "CREATE INDEX IF NOT EXISTS idx_client_versions_document ON client_versions(document)",
+    "CREATE INDEX IF NOT EXISTS idx_client_versions_product ON client_versions(product)",
+    "CREATE INDEX IF NOT EXISTS idx_client_versions_version ON client_versions(version)",
+    "CREATE INDEX IF NOT EXISTS idx_clients_document ON clients(document)",
+    "CREATE INDEX IF NOT EXISTS idx_client_products_client ON client_products(client_id)",
+    "CREATE INDEX IF NOT EXISTS idx_client_products_product ON client_products(product)",
+    "CREATE INDEX IF NOT EXISTS idx_client_sync_history_date ON client_sync_history(started_at)",
   ];
 
   for (const sql of indices) {
-    await context.env.DB.prepare(sql).run();
+    await db.prepare(sql).run();
   }
 }
+
+/* =========================================================
+   IMPORTAÇÕES
+========================================================= */
 
 async function buscarUltimaImportacao(context) {
   return context.env.DB
     .prepare(`
-      SELECT id, file_name, total_rows, total_active_licenses, imported_at
+      SELECT
+        id,
+        file_name,
+        total_rows,
+        total_active_licenses,
+        imported_at
       FROM client_version_imports
       ORDER BY id DESC
       LIMIT 1
@@ -128,10 +216,103 @@ async function buscarUltimaImportacao(context) {
     .first();
 }
 
+async function salvarSnapshot(context, fileName, linhas) {
+  if (!Array.isArray(linhas) || linhas.length === 0) {
+    throw new Error(
+      "Nenhum registro válido foi encontrado para salvar."
+    );
+  }
+
+  const db = context.env.DB;
+
+  const totalActiveLicenses = linhas.reduce(
+    (total, item) => total + item.activeLicenses,
+    0
+  );
+
+  const resultadoImportacao = await db
+    .prepare(`
+      INSERT INTO client_version_imports (
+        file_name,
+        total_rows,
+        total_active_licenses
+      ) VALUES (?, ?, ?)
+    `)
+    .bind(
+      fileName,
+      linhas.length,
+      totalActiveLicenses
+    )
+    .run();
+
+  const importId = Number(
+    resultadoImportacao.meta?.last_row_id
+  );
+
+  if (!importId) {
+    throw new Error(
+      "Não foi possível identificar a importação criada."
+    );
+  }
+
+  const tamanhoLote = 50;
+
+  for (
+    let inicio = 0;
+    inicio < linhas.length;
+    inicio += tamanhoLote
+  ) {
+    const lote = linhas.slice(
+      inicio,
+      inicio + tamanhoLote
+    );
+
+    const statements = lote.map(item =>
+      db
+        .prepare(`
+          INSERT INTO client_versions (
+            import_id,
+            fantasy_name,
+            document,
+            product,
+            state,
+            partner,
+            version,
+            active_licenses
+          ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+        `)
+        .bind(
+          importId,
+          item.fantasyName,
+          item.document,
+          item.product,
+          item.state,
+          item.partner,
+          item.version,
+          item.activeLicenses
+        )
+    );
+
+    await db.batch(statements);
+  }
+
+  return importId;
+}
+
+/* =========================================================
+   LEITURA DOS REGIMES TRIBUTÁRIOS
+========================================================= */
+
 async function buscarRegimesEmCache(context) {
   const resultado = await context.env.DB
     .prepare(`
-      SELECT document, regime, label, source, reference_year, consulted_at
+      SELECT
+        document,
+        regime,
+        label,
+        source,
+        reference_year,
+        consulted_at
       FROM company_tax_regimes
     `)
     .all();
@@ -140,6 +321,7 @@ async function buscarRegimesEmCache(context) {
 
   for (const item of resultado.results ?? []) {
     const documento = sanitizarDocumento(item.document);
+
     if (!documento) continue;
 
     regimes[documento] = {
@@ -148,7 +330,8 @@ async function buscarRegimesEmCache(context) {
       label: item.label ?? "",
       source: item.source ?? "",
       referenceYear:
-        item.reference_year === null || item.reference_year === undefined
+        item.reference_year === null ||
+        item.reference_year === undefined
           ? null
           : Number(item.reference_year),
       consultedAt: item.consulted_at ?? "",
@@ -158,59 +341,402 @@ async function buscarRegimesEmCache(context) {
   return regimes;
 }
 
-async function montarResposta(context) {
-  const ultimaImportacao = await buscarUltimaImportacao(context);
-  const taxRegimes = await buscarRegimesEmCache(context);
+/* =========================================================
+   CONSOLIDAÇÃO DOS REGISTROS
+========================================================= */
 
-  if (!ultimaImportacao) {
-    return {
-      clients: [],
-      lastImport: null,
-      taxRegimes,
-    };
+function agruparRegistros(linhas) {
+  const grupos = new Map();
+
+  for (const item of linhas) {
+    const document = sanitizarDocumento(item.document);
+    const productKey = normalizarProduto(item.product);
+
+    // Registros sem documento ou produto continuam no histórico,
+    // mas não entram na base consolidada.
+    if (!document || !productKey) continue;
+
+    const chave = `${document}|${productKey}`;
+
+    if (!grupos.has(chave)) {
+      grupos.set(chave, {
+        fantasyName: item.fantasyName,
+        document,
+        product: sanitizarTexto(item.product, 250),
+        state: item.state,
+        partner: item.partner,
+        versions: new Set(),
+        activeLicenses: 0,
+      });
+    }
+
+    const grupo = grupos.get(chave);
+
+    if (item.version) {
+      grupo.versions.add(item.version);
+    }
+
+    // Não somamos possíveis duplicações.
+    // Mantemos o maior total recebido.
+    grupo.activeLicenses = Math.max(
+      grupo.activeLicenses,
+      sanitizarLicencas(item.activeLicenses)
+    );
+
+    if (!grupo.fantasyName && item.fantasyName) {
+      grupo.fantasyName = item.fantasyName;
+    }
+
+    if (!grupo.state && item.state) {
+      grupo.state = item.state;
+    }
+
+    if (!grupo.partner && item.partner) {
+      grupo.partner = item.partner;
+    }
   }
 
-  const resultadoClientes = await context.env.DB
+  return [...grupos.values()].map(grupo => ({
+    ...grupo,
+    hasVersionConflict: grupo.versions.size > 1,
+    version:
+      grupo.versions.size === 1
+        ? [...grupo.versions][0]
+        : "",
+  }));
+}
+
+async function consolidarRegistros(context, linhas) {
+  const db = context.env.DB;
+  const grupos = agruparRegistros(linhas);
+
+  for (const item of grupos) {
+    const clienteExistente = await db
+      .prepare(`
+        SELECT id
+        FROM clients
+        WHERE document = ?
+      `)
+      .bind(item.document)
+      .first();
+
+    let clientId;
+
+    if (clienteExistente) {
+      clientId = Number(clienteExistente.id);
+
+      await db
+        .prepare(`
+          UPDATE clients
+          SET
+            fantasy_name = CASE
+              WHEN ? <> '' THEN ?
+              ELSE fantasy_name
+            END,
+            state = CASE
+              WHEN ? <> '' THEN ?
+              ELSE state
+            END,
+            partner = CASE
+              WHEN ? <> '' THEN ?
+              ELSE partner
+            END,
+            last_seen_at = CURRENT_TIMESTAMP
+          WHERE id = ?
+        `)
+        .bind(
+          item.fantasyName,
+          item.fantasyName,
+          item.state,
+          item.state,
+          item.partner,
+          item.partner,
+          clientId
+        )
+        .run();
+    } else {
+      const inserido = await db
+        .prepare(`
+          INSERT INTO clients (
+            document,
+            fantasy_name,
+            state,
+            partner
+          ) VALUES (?, ?, ?, ?)
+        `)
+        .bind(
+          item.document,
+          item.fantasyName,
+          item.state,
+          item.partner
+        )
+        .run();
+
+      clientId = Number(
+        inserido.meta?.last_row_id
+      );
+    }
+
+    if (!clientId) {
+      throw new Error(
+        "Não foi possível identificar o cliente consolidado."
+      );
+    }
+
+    const produtoExistente = await db
+      .prepare(`
+        SELECT id
+        FROM client_products
+        WHERE client_id = ?
+          AND LOWER(product) = LOWER(?)
+      `)
+      .bind(
+        clientId,
+        item.product
+      )
+      .first();
+
+    if (produtoExistente) {
+      await db
+        .prepare(`
+          UPDATE client_products
+          SET
+            version = CASE
+              WHEN ? = 1 THEN version
+              WHEN ? <> '' THEN ?
+              ELSE version
+            END,
+            active_licenses = ?,
+            last_seen_at = CURRENT_TIMESTAMP,
+            is_active = 1,
+            has_version_conflict = ?
+          WHERE id = ?
+        `)
+        .bind(
+          item.hasVersionConflict ? 1 : 0,
+          item.version,
+          item.version,
+          item.activeLicenses,
+          item.hasVersionConflict ? 1 : 0,
+          produtoExistente.id
+        )
+        .run();
+    } else {
+      await db
+        .prepare(`
+          INSERT INTO client_products (
+            client_id,
+            product,
+            version,
+            active_licenses,
+            has_version_conflict
+          ) VALUES (?, ?, ?, ?, ?)
+        `)
+        .bind(
+          clientId,
+          item.product,
+          item.version,
+          item.activeLicenses,
+          item.hasVersionConflict ? 1 : 0
+        )
+        .run();
+    }
+  }
+
+  return grupos.length;
+}
+
+/* =========================================================
+   MIGRAÇÃO DO HISTÓRICO ANTIGO
+========================================================= */
+
+async function migrarHistoricoAntigo(context) {
+  const db = context.env.DB;
+
+  const marcador = await db
     .prepare(`
-      SELECT id, import_id, fantasy_name, document, product, state,
-             partner, version, active_licenses
-      FROM client_versions
-      WHERE import_id = ?
-      ORDER BY fantasy_name COLLATE NOCASE
+      SELECT value
+      FROM client_sync_metadata
+      WHERE key = 'legacy_migration_completed'
     `)
-    .bind(ultimaImportacao.id)
+    .first();
+
+  if (marcador) return;
+
+  const importacoes = await db
+    .prepare(`
+      SELECT id
+      FROM client_version_imports
+      ORDER BY id ASC
+    `)
     .all();
 
-  return {
-    clients: (resultadoClientes.results ?? []).map(item => ({
-      id: Number(item.id),
-      importId: Number(item.import_id),
+  for (const importacao of importacoes.results ?? []) {
+    const registros = await db
+      .prepare(`
+        SELECT
+          fantasy_name,
+          document,
+          product,
+          state,
+          partner,
+          version,
+          active_licenses
+        FROM client_versions
+        WHERE import_id = ?
+      `)
+      .bind(importacao.id)
+      .all();
+
+    const linhas = (registros.results ?? []).map(item => ({
       fantasyName: item.fantasy_name ?? "",
       document: item.document ?? "",
       product: item.product ?? "",
       state: item.state ?? "",
       partner: item.partner ?? "",
       version: item.version ?? "",
-      activeLicenses: Number(item.active_licenses ?? 0),
-    })),
-    lastImport: {
-      id: Number(ultimaImportacao.id),
-      fileName: ultimaImportacao.file_name,
-      totalRows: Number(ultimaImportacao.total_rows ?? 0),
-      totalActiveLicenses: Number(
-        ultimaImportacao.total_active_licenses ?? 0
+      activeLicenses: Number(
+        item.active_licenses ?? 0
       ),
-      importedAt: ultimaImportacao.imported_at,
-    },
+    }));
+
+    await consolidarRegistros(context, linhas);
+  }
+
+  await db
+    .prepare(`
+      INSERT OR REPLACE INTO client_sync_metadata (
+        key,
+        value
+      ) VALUES (
+        'legacy_migration_completed',
+        CURRENT_TIMESTAMP
+      )
+    `)
+    .run();
+}
+
+/* =========================================================
+   HISTÓRICO DE SINCRONIZAÇÕES
+========================================================= */
+
+async function registrarSincronizacao(
+  context,
+  source,
+  status,
+  receivedRows,
+  processedRows,
+  errorMessage = ""
+) {
+  await context.env.DB
+    .prepare(`
+      INSERT INTO client_sync_history (
+        source,
+        status,
+        received_rows,
+        processed_rows,
+        error_message,
+        finished_at
+      ) VALUES (?, ?, ?, ?, ?, CURRENT_TIMESTAMP)
+    `)
+    .bind(
+      source,
+      status,
+      receivedRows,
+      processedRows,
+      errorMessage
+    )
+    .run();
+}
+
+/* =========================================================
+   RESPOSTA DA API
+========================================================= */
+
+async function montarResposta(context) {
+  const db = context.env.DB;
+
+  const ultimaImportacao = await buscarUltimaImportacao(context);
+  const taxRegimes = await buscarRegimesEmCache(context);
+
+  const resultadoClientes = await db
+    .prepare(`
+      SELECT
+        cp.id,
+        c.id AS client_id,
+        c.fantasy_name,
+        c.document,
+        c.state,
+        c.partner,
+        cp.product,
+        cp.version,
+        cp.active_licenses,
+        cp.last_seen_at,
+        cp.is_active,
+        cp.has_version_conflict
+      FROM client_products cp
+      INNER JOIN clients c
+        ON c.id = cp.client_id
+      ORDER BY c.fantasy_name COLLATE NOCASE
+    `)
+    .all();
+
+  return {
+    clients: (resultadoClientes.results ?? []).map(item => ({
+      id: Number(item.id),
+      importId: ultimaImportacao
+        ? Number(ultimaImportacao.id)
+        : 0,
+      fantasyName: item.fantasy_name ?? "",
+      document: item.document ?? "",
+      product: item.product ?? "",
+      state: item.state ?? "",
+      partner: item.partner ?? "",
+      version: item.version ?? "",
+      activeLicenses: Number(
+        item.active_licenses ?? 0
+      ),
+      isActive:
+        Number(item.is_active ?? 1) === 1,
+      hasVersionConflict:
+        Number(item.has_version_conflict ?? 0) === 1,
+      lastSeenAt: item.last_seen_at ?? "",
+    })),
+
+    lastImport: ultimaImportacao
+      ? {
+          id: Number(ultimaImportacao.id),
+          fileName: ultimaImportacao.file_name,
+          totalRows: Number(
+            ultimaImportacao.total_rows ?? 0
+          ),
+          totalActiveLicenses: Number(
+            ultimaImportacao.total_active_licenses ?? 0
+          ),
+          importedAt: ultimaImportacao.imported_at,
+        }
+      : null,
+
     taxRegimes,
   };
 }
 
+/* =========================================================
+   INTELLIWEB
+========================================================= */
+
 function obterConfiguracaoIntelliWeb(context) {
-  const email = String(context.env.INTELLIWEB_EMAIL ?? "").trim();
-  const password = String(context.env.INTELLIWEB_PASSWORD ?? "");
+  const email = String(
+    context.env.INTELLIWEB_EMAIL ?? ""
+  ).trim();
+
+  const password = String(
+    context.env.INTELLIWEB_PASSWORD ?? ""
+  );
+
   const baseUrl = String(
-    context.env.INTELLIWEB_URL ?? "https://intelliweb.iws.com.br"
+    context.env.INTELLIWEB_URL ??
+    "https://intelliweb.iws.com.br"
   )
     .trim()
     .replace(/\/+$/, "");
@@ -221,7 +747,11 @@ function obterConfiguracaoIntelliWeb(context) {
     );
   }
 
-  return { email, password, baseUrl };
+  return {
+    email,
+    password,
+    baseUrl,
+  };
 }
 
 function separarSetCookies(headers) {
@@ -230,6 +760,7 @@ function separarSetCookies(headers) {
   }
 
   const combinado = headers.get("set-cookie") || "";
+
   if (!combinado) return [];
 
   return combinado.split(/,(?=\s*[^;,\s]+=)/g);
@@ -245,18 +776,21 @@ function montarCookieHeader(headers) {
 async function autenticarIntelliWeb(context) {
   const config = obterConfiguracaoIntelliWeb(context);
 
-  const response = await fetch(`${config.baseUrl}/api/v1/auth/login`, {
-    method: "POST",
-    headers: {
-      Accept: "application/json",
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      email: config.email,
-      password: config.password,
-    }),
-    redirect: "manual",
-  });
+  const response = await fetch(
+    `${config.baseUrl}/api/v1/auth/login`,
+    {
+      method: "POST",
+      headers: {
+        Accept: "application/json",
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        email: config.email,
+        password: config.password,
+      }),
+      redirect: "manual",
+    }
+  );
 
   if (response.status === 429) {
     throw new Error(
@@ -264,17 +798,23 @@ async function autenticarIntelliWeb(context) {
     );
   }
 
-  if (response.status === 401 || response.status === 403) {
+  if (
+    response.status === 401 ||
+    response.status === 403
+  ) {
     throw new Error(
       "O IntelliWeb recusou as credenciais configuradas no ReleaseHub."
     );
   }
 
   if (!response.ok) {
-    throw new Error(`O login do IntelliWeb retornou o erro ${response.status}.`);
+    throw new Error(
+      `O login do IntelliWeb retornou o erro ${response.status}.`
+    );
   }
 
   const cookie = montarCookieHeader(response.headers);
+
   if (!cookie) {
     throw new Error(
       "O IntelliWeb autenticou, mas não devolveu os cookies necessários para a consulta."
@@ -287,8 +827,15 @@ async function autenticarIntelliWeb(context) {
   };
 }
 
-async function buscarPaginaIntelliWeb(sessao, pagina, limite) {
-  const url = new URL(`${sessao.baseUrl}/api/v1/admin/reports/versions`);
+async function buscarPaginaIntelliWeb(
+  sessao,
+  pagina,
+  limite
+) {
+  const url = new URL(
+    `${sessao.baseUrl}/api/v1/admin/reports/versions`
+  );
+
   url.searchParams.set("page", String(pagina));
   url.searchParams.set("limit", String(limite));
 
@@ -301,7 +848,10 @@ async function buscarPaginaIntelliWeb(sessao, pagina, limite) {
     redirect: "manual",
   });
 
-  if (response.status === 401 || response.status === 403) {
+  if (
+    response.status === 401 ||
+    response.status === 403
+  ) {
     throw new Error(
       "A sessão do IntelliWeb não possui acesso ao relatório de versões."
     );
@@ -314,8 +864,11 @@ async function buscarPaginaIntelliWeb(sessao, pagina, limite) {
   }
 
   const data = await response.json();
+
   if (!Array.isArray(data)) {
-    throw new Error("O IntelliWeb retornou um formato inesperado de versões.");
+    throw new Error(
+      "O IntelliWeb retornou um formato inesperado de versões."
+    );
   }
 
   return data;
@@ -323,12 +876,22 @@ async function buscarPaginaIntelliWeb(sessao, pagina, limite) {
 
 async function buscarTodasVersoesIntelliWeb(context) {
   const sessao = await autenticarIntelliWeb(context);
+
   const limite = 500;
   const maxPaginas = 50;
   const registros = [];
 
-  for (let pagina = 1; pagina <= maxPaginas; pagina += 1) {
-    const itens = await buscarPaginaIntelliWeb(sessao, pagina, limite);
+  for (
+    let pagina = 1;
+    pagina <= maxPaginas;
+    pagina += 1
+  ) {
+    const itens = await buscarPaginaIntelliWeb(
+      sessao,
+      pagina,
+      limite
+    );
+
     registros.push(...itens);
 
     if (itens.length < limite) {
@@ -347,82 +910,115 @@ async function buscarTodasVersoesIntelliWeb(context) {
 
 function mapearLinhaIntelliWeb(item) {
   return {
-    fantasyName: sanitizarTexto(item?.trading_name, 300),
-    document: sanitizarDocumento(item?.document),
-    product: sanitizarTexto(item?.name, 250),
-    state: sanitizarTexto(item?.uf, 10),
-    partner: sanitizarTexto(item?.partner, 250),
-    version: sanitizarVersao(item?.full_version),
-    activeLicenses: sanitizarLicencas(item?.total),
+    fantasyName: sanitizarTexto(
+      item?.trading_name,
+      300
+    ),
+    document: sanitizarDocumento(
+      item?.document
+    ),
+    product: sanitizarTexto(
+      item?.name,
+      250
+    ),
+    state: sanitizarTexto(
+      item?.uf,
+      10
+    ),
+    partner: sanitizarTexto(
+      item?.partner,
+      250
+    ),
+    version: sanitizarVersao(
+      item?.full_version
+    ),
+    activeLicenses: sanitizarLicencas(
+      item?.total
+    ),
   };
 }
 
-async function salvarSnapshot(context, fileName, linhas) {
-  if (!Array.isArray(linhas) || linhas.length === 0) {
-    throw new Error("Nenhum cliente válido foi encontrado para salvar.");
-  }
-
-  const totalActiveLicenses = linhas.reduce(
-    (total, item) => total + item.activeLicenses,
-    0
-  );
-
-  const resultadoImportacao = await context.env.DB
-    .prepare(`
-      INSERT INTO client_version_imports (
-        file_name, total_rows, total_active_licenses
-      ) VALUES (?, ?, ?)
-    `)
-    .bind(fileName, linhas.length, totalActiveLicenses)
-    .run();
-
-  const importId = Number(resultadoImportacao.meta?.last_row_id);
-  if (!importId) {
-    throw new Error("Não foi possível identificar a consulta criada.");
-  }
-
-  const tamanhoLote = 50;
-  for (let inicio = 0; inicio < linhas.length; inicio += tamanhoLote) {
-    const lote = linhas.slice(inicio, inicio + tamanhoLote);
-    const statements = lote.map(item =>
-      context.env.DB
-        .prepare(`
-          INSERT INTO client_versions (
-            import_id, fantasy_name, document, product, state,
-            partner, version, active_licenses
-          ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-        `)
-        .bind(
-          importId,
-          item.fantasyName,
-          item.document,
-          item.product,
-          item.state,
-          item.partner,
-          item.version,
-          item.activeLicenses
-        )
-    );
-
-    await context.env.DB.batch(statements);
-  }
-
-  return importId;
-}
+/* =========================================================
+   SINCRONIZAÇÃO INTELLIWEB
+========================================================= */
 
 async function sincronizarIntelliWeb(context) {
   const dados = await buscarTodasVersoesIntelliWeb(context);
+
   const linhas = dados
     .map(mapearLinhaIntelliWeb)
-    .filter(item => item.fantasyName && item.product);
+    .filter(item =>
+      item.fantasyName &&
+      item.product
+    );
 
   if (linhas.length === 0) {
-    throw new Error("O IntelliWeb não retornou clientes válidos.");
+    throw new Error(
+      "O IntelliWeb não retornou clientes válidos."
+    );
   }
 
-  await salvarSnapshot(context, "IntelliWeb - consulta automática", linhas);
-  return linhas.length;
+  const ultimaImportacao = await buscarUltimaImportacao(context);
+
+  if (ultimaImportacao) {
+    const quantidadeAnterior = Number(
+      ultimaImportacao.total_rows ?? 0
+    );
+
+    if (
+      quantidadeAnterior > 0 &&
+      linhas.length < quantidadeAnterior * 0.7
+    ) {
+      throw new Error(
+        `Sincronização bloqueada: recebemos ${linhas.length} registros, ` +
+        `mas a consulta anterior tinha ${quantidadeAnterior}. ` +
+        "A base consolidada não foi atualizada."
+      );
+    }
+  }
+
+  // Salva o snapshot original.
+  // Mesmo registros repetidos são preservados.
+  await salvarSnapshot(
+    context,
+    "IntelliWeb - consulta automática",
+    linhas
+  );
+
+  try {
+    const processados = await consolidarRegistros(
+      context,
+      linhas
+    );
+
+    await registrarSincronizacao(
+      context,
+      "IntelliWeb",
+      "success",
+      linhas.length,
+      processados
+    );
+
+    return linhas.length;
+  } catch (erro) {
+    await registrarSincronizacao(
+      context,
+      "IntelliWeb",
+      "error",
+      linhas.length,
+      0,
+      erro instanceof Error
+        ? erro.message
+        : "Erro desconhecido"
+    );
+
+    throw erro;
+  }
 }
+
+/* =========================================================
+   HANDLERS HTTP
+========================================================= */
 
 export async function onRequestOptions(context) {
   return new Response(null, {
@@ -435,10 +1031,15 @@ export async function onRequestGet(context) {
   try {
     await garantirTabelas(context);
 
+    await migrarHistoricoAntigo(context);
+
     const url = new URL(context.request.url);
-    const atualizar = url.searchParams.get("refresh") === "1";
+
+    const atualizar =
+      url.searchParams.get("refresh") === "1";
 
     let syncedRows = null;
+
     if (atualizar) {
       syncedRows = await sincronizarIntelliWeb(context);
     }
@@ -450,7 +1051,10 @@ export async function onRequestGet(context) {
       syncedRows,
     });
   } catch (erro) {
-    console.error("Erro ao consultar versões dos clientes:", erro);
+    console.error(
+      "Erro ao consultar versões dos clientes:",
+      erro
+    );
 
     return respostaJson(
       context,
@@ -469,43 +1073,95 @@ export async function onRequestPost(context) {
   try {
     await garantirTabelas(context);
 
+    await migrarHistoricoAntigo(context);
+
     const body = await context.request.json();
-    const fileName = sanitizarTexto(body?.fileName, 300) || "importacao.xlsx";
+
+    const fileName =
+      sanitizarTexto(body?.fileName, 300) ||
+      "importacao.xlsx";
 
     if (!Array.isArray(body?.rows)) {
       return respostaJson(
         context,
-        { erro: "Nenhuma linha foi enviada para importação." },
+        {
+          erro: "Nenhuma linha foi enviada para importação.",
+        },
         400
       );
     }
 
     const linhas = body.rows
       .map(item => ({
-        fantasyName: sanitizarTexto(item?.fantasyName, 300),
-        document: sanitizarDocumento(item?.document),
-        product: sanitizarTexto(item?.product, 250),
-        state: sanitizarTexto(item?.state, 10),
-        partner: sanitizarTexto(item?.partner, 250),
-        version: sanitizarVersao(item?.version),
-        activeLicenses: sanitizarLicencas(item?.activeLicenses),
+        fantasyName: sanitizarTexto(
+          item?.fantasyName,
+          300
+        ),
+        document: sanitizarDocumento(
+          item?.document
+        ),
+        product: sanitizarTexto(
+          item?.product,
+          250
+        ),
+        state: sanitizarTexto(
+          item?.state,
+          10
+        ),
+        partner: sanitizarTexto(
+          item?.partner,
+          250
+        ),
+        version: sanitizarVersao(
+          item?.version
+        ),
+        activeLicenses: sanitizarLicencas(
+          item?.activeLicenses
+        ),
       }))
       .filter(item => item.fantasyName);
 
     if (linhas.length === 0) {
       return respostaJson(
         context,
-        { erro: "O arquivo não possui clientes válidos para importação." },
+        {
+          erro: "O arquivo não possui clientes válidos para importação.",
+        },
         400
       );
     }
 
-    await salvarSnapshot(context, fileName, linhas);
+    await salvarSnapshot(
+      context,
+      fileName,
+      linhas
+    );
+
+    const processados = await consolidarRegistros(
+      context,
+      linhas
+    );
+
+    await registrarSincronizacao(
+      context,
+      "Excel",
+      "success",
+      linhas.length,
+      processados
+    );
+
     const resultado = await montarResposta(context);
 
-    return respostaJson(context, resultado, 201);
+    return respostaJson(
+      context,
+      resultado,
+      201
+    );
   } catch (erro) {
-    console.error("Erro ao importar versões dos clientes:", erro);
+    console.error(
+      "Erro ao importar versões dos clientes:",
+      erro
+    );
 
     return respostaJson(
       context,
