@@ -883,3 +883,69 @@ html.dark .client-versions-column-menu small {
     flex-direction: column;
   }
 }
+
+
+/* =========================================================
+   AJUSTE DE TIPOGRAFIA | VERSÕES DE CLIENTES
+   ========================================================= */
+
+/* Conteúdo geral da tabela */
+.client-versions-table {
+    font-size: 13px;
+}
+
+/* Nome dos clientes */
+.client-versions-name {
+    font-size: 14px;
+}
+
+/* Regime tributário */
+.client-versions-tax-regime {
+    font-size: 13px;
+}
+
+/* Fonte dos dados */
+.client-versions-source {
+    font-size: 12px;
+}
+
+/* Produto */
+.client-versions-product {
+    font-size: 13px;
+}
+
+/* Versão */
+.client-versions-version {
+    font-size: 13px;
+}
+
+/* Situação da atualização */
+.client-versions-update-status {
+    font-size: 12px;
+}
+
+/* Licenças */
+.client-versions-licenses {
+    font-size: 13px;
+}
+
+/* Informações dos filtros */
+.client-versions-filter-summary {
+    font-size: 13px;
+}
+
+/* Campo de pesquisa */
+.client-versions-search {
+    font-size: 14px;
+}
+
+/* Melhor leitura em telas menores */
+@media (max-width: 900px) {
+    .client-versions-table {
+        font-size: 12.5px;
+    }
+
+    .client-versions-name {
+        font-size: 13.5px;
+    }
+}
