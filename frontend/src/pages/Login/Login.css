@@ -77,9 +77,9 @@
 
     /* Grafismo ampliado */
 
-    background-size: min(175vw, 2200px) auto;
+    background-size: min(115vw, 1450px) auto;
 
-    opacity: .16;
+    opacity: .13;
 }
 
 /* Cartão de login */
@@ -429,8 +429,8 @@
     }
 
     .login-background-graphics {
-        background-size: 190vw auto;
-        opacity: .14;
+        background-size: 125vw auto;
+        opacity: .12;
     }
 
     .login-footer-main {
