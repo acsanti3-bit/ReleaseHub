@@ -881,3 +881,8 @@ html.dark .tv-redmine-login-primary {
     border-color: var(--iws-turquoise);
     color: #071E2D;
 }
+
+/* IntelliCash: título branco no modo escuro */
+html.dark .tv-project-card[style*="#01273E"] .tv-card-heading h3 {
+    color: #FFFFFF !important;
+}
