@@ -681,35 +681,70 @@ async function montarResposta(context) {
     `)
     .all();
 
-  return {
-    clients: (resultadoClientes.results ?? []).map(item => ({
+  let clientes = (resultadoClientes.results ?? []).map(item => ({
+    id: Number(item.id),
+    importId: ultimaImportacao
+      ? Number(ultimaImportacao.id)
+      : 0,
+    fantasyName: item.fantasy_name ?? "",
+    document: item.document ?? "",
+    product: item.product ?? "",
+    state: item.state ?? "",
+    partner: item.partner ?? "",
+    version: item.version ?? "",
+    activeLicenses: Number(item.active_licenses ?? 0),
+    isActive: Number(item.is_active ?? 1) === 1,
+    hasVersionConflict: Number(item.has_version_conflict ?? 0) === 1,
+    lastSeenAt: item.last_seen_at ?? "",
+  }));
+
+  // Contingência para bases antigas ainda não migradas:
+  // se a tabela consolidada estiver vazia, apresenta a última importação.
+  if (clientes.length === 0 && ultimaImportacao) {
+    const legado = await db
+      .prepare(`
+        SELECT
+          id,
+          import_id,
+          fantasy_name,
+          document,
+          product,
+          state,
+          partner,
+          version,
+          active_licenses,
+          created_at
+        FROM client_versions
+        WHERE import_id = ?
+        ORDER BY fantasy_name COLLATE NOCASE
+      `)
+      .bind(ultimaImportacao.id)
+      .all();
+
+    clientes = (legado.results ?? []).map(item => ({
       id: Number(item.id),
-      importId: ultimaImportacao
-        ? Number(ultimaImportacao.id)
-        : 0,
+      importId: Number(item.import_id),
       fantasyName: item.fantasy_name ?? "",
       document: item.document ?? "",
       product: item.product ?? "",
       state: item.state ?? "",
       partner: item.partner ?? "",
       version: item.version ?? "",
-      activeLicenses: Number(
-        item.active_licenses ?? 0
-      ),
-      isActive:
-        Number(item.is_active ?? 1) === 1,
-      hasVersionConflict:
-        Number(item.has_version_conflict ?? 0) === 1,
-      lastSeenAt: item.last_seen_at ?? "",
-    })),
+      activeLicenses: Number(item.active_licenses ?? 0),
+      isActive: true,
+      hasVersionConflict: false,
+      lastSeenAt: item.created_at ?? "",
+    }));
+  }
+
+  return {
+    clients: clientes,
 
     lastImport: ultimaImportacao
       ? {
           id: Number(ultimaImportacao.id),
           fileName: ultimaImportacao.file_name,
-          totalRows: Number(
-            ultimaImportacao.total_rows ?? 0
-          ),
+          totalRows: Number(ultimaImportacao.total_rows ?? 0),
           totalActiveLicenses: Number(
             ultimaImportacao.total_active_licenses ?? 0
           ),
@@ -1031,8 +1066,6 @@ export async function onRequestGet(context) {
   try {
     await garantirTabelas(context);
 
-    await migrarHistoricoAntigo(context);
-
     const url = new URL(context.request.url);
 
     const atualizar =
@@ -1072,8 +1105,6 @@ export async function onRequestGet(context) {
 export async function onRequestPost(context) {
   try {
     await garantirTabelas(context);
-
-    await migrarHistoricoAntigo(context);
 
     const body = await context.request.json();
 
