@@ -338,7 +338,7 @@ function Sidebar({
 
         <div className="sidebar-brand">
 
-          <span>
+          <span className="sidebar-brand-title">
             IWS ReleaseHub
           </span>
 

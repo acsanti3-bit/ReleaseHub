@@ -74,9 +74,12 @@
 
     background-repeat: no-repeat;
     background-position: center center;
-    background-size: min(100vw, 1250px) auto;
 
-    opacity: .13;
+    /* Grafismo ampliado */
+
+    background-size: min(175vw, 2200px) auto;
+
+    opacity: .16;
 }
 
 /* Cartão de login */
@@ -426,8 +429,8 @@
     }
 
     .login-background-graphics {
-        background-size: 130vw auto;
-        opacity: .10;
+        background-size: 190vw auto;
+        opacity: .14;
     }
 
     .login-footer-main {
@@ -455,7 +458,7 @@ html.dark .login-page {
 }
 
 html.dark .login-background-graphics {
-    opacity: .10;
+    opacity: .13;
 }
 
 html.dark .login-card {
