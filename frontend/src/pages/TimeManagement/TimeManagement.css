@@ -1231,3 +1231,532 @@ html.dark .time-management-project-users {
 html.dark .time-management-project-user-bar {
   background: #334155;
 }
+
+
+/* =========================================================
+   IWS DESIGN SYSTEM
+   GESTÃO DE HORAS
+   ========================================================= */
+
+.time-management-page {
+  color: var(--iws-ink);
+  font-family: var(--iws-font-body);
+  gap: 18px;
+}
+
+/* CABEÇALHO */
+
+.time-management-header {
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--iws-border);
+}
+
+.time-management-kicker {
+  color: var(--iws-turquoise);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .8px;
+}
+
+.time-management-header h1 {
+  color: var(--iws-navy);
+  font-family: var(--iws-font-heading);
+  font-size: 36px;
+  font-weight: 750;
+}
+
+.time-management-header p {
+  color: var(--iws-muted);
+}
+
+/* CARTÕES */
+
+.time-management-query-card,
+.time-management-refine-card,
+.time-management-summary-card,
+.time-management-distribution-section,
+.time-management-table-card {
+  background: var(--iws-surface);
+  border: 1px solid var(--iws-border);
+  border-radius: 14px;
+  box-shadow: var(--iws-shadow-soft);
+}
+
+.time-management-query-card {
+  border-left: 4px solid var(--iws-navy);
+}
+
+.time-management-refine-card {
+  border-left: 4px solid var(--iws-turquoise);
+}
+
+.time-management-section-heading h2,
+.time-management-table-header h2 {
+  color: var(--iws-navy);
+  font-family: var(--iws-font-heading);
+  font-weight: 700;
+}
+
+.time-management-section-heading p,
+.time-management-table-header p {
+  color: var(--iws-muted);
+}
+
+.time-management-step {
+  background: var(--iws-info-bg);
+  color: var(--iws-info);
+  border: 1px solid var(--iws-info-border);
+  border-radius: 9px;
+}
+
+/* CAMPOS */
+
+.time-management-field label,
+.time-management-search-field label {
+  color: var(--iws-muted);
+  font-weight: 700;
+}
+
+.time-management-field input,
+.time-management-field select,
+.time-management-project-filter select {
+  height: 40px;
+  border: 1px solid var(--iws-border);
+  border-radius: 9px;
+  background: var(--iws-surface);
+  color: var(--iws-ink);
+  font-family: var(--iws-font-body);
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+
+.time-management-field input:focus,
+.time-management-field select:focus,
+.time-management-project-filter select:focus {
+  border-color: var(--iws-turquoise);
+  box-shadow: 0 0 0 3px rgba(49, 172, 193, .13);
+  outline: none;
+}
+
+/* BOTÕES */
+
+.time-management-filter-button,
+.time-management-export-button {
+  background: var(--iws-navy);
+  border: 1px solid var(--iws-navy);
+  color: #fff;
+  border-radius: 9px;
+  font-family: var(--iws-font-body);
+  font-weight: 700;
+  transition: background .15s ease, transform .15s ease;
+}
+
+.time-management-filter-button:hover:not(:disabled),
+.time-management-export-button:hover:not(:disabled) {
+  background: #064663;
+  border-color: #064663;
+}
+
+.time-management-shortcuts button,
+.time-management-department-manage,
+.time-management-clear-button,
+.time-management-table-collapse-button {
+  border: 1px solid var(--iws-border);
+  border-radius: 8px;
+  background: var(--iws-surface);
+  color: var(--iws-ink);
+  font-family: var(--iws-font-body);
+  transition: background .15s ease, border-color .15s ease;
+}
+
+.time-management-shortcuts button:hover:not(:disabled),
+.time-management-department-manage:hover:not(:disabled),
+.time-management-clear-button:hover:not(:disabled),
+.time-management-table-collapse-button:hover {
+  border-color: var(--iws-turquoise);
+  background: var(--iws-info-bg);
+  color: var(--iws-info);
+}
+
+.time-management-department-manage {
+  color: var(--iws-navy);
+}
+
+.time-management-department-manage.danger {
+  border-color: var(--iws-danger-border);
+  color: var(--iws-danger);
+}
+
+.time-management-project-filter {
+  border-left-color: var(--iws-border);
+}
+
+.time-management-project-filter > span,
+.time-management-shortcuts > span {
+  color: var(--iws-muted);
+}
+
+/* RESUMO */
+
+.time-management-summary-card {
+  border-radius: 12px;
+}
+
+.time-management-summary-card::before {
+  background: var(--iws-turquoise);
+}
+
+.time-management-summary-card span {
+  color: var(--iws-muted);
+}
+
+.time-management-summary-card strong {
+  color: var(--iws-navy);
+  font-family: var(--iws-font-heading);
+}
+
+.time-management-summary-card small {
+  color: var(--iws-muted);
+}
+
+.time-management-summary-card.warning::before {
+  background: var(--iws-yellow);
+}
+
+.time-management-summary-card.warning strong {
+  color: var(--iws-brown);
+}
+
+/* DISTRIBUIÇÃO */
+
+.time-management-distribution-header h2,
+.time-management-distribution-title h3 {
+  color: var(--iws-navy);
+  font-family: var(--iws-font-heading);
+}
+
+.time-management-distribution-header p,
+.time-management-distribution-title small {
+  color: var(--iws-muted);
+}
+
+.time-management-distribution-card {
+  background: var(--iws-canvas);
+  border: 1px solid var(--iws-border);
+  border-radius: 11px;
+}
+
+.time-management-distribution-name,
+.time-management-project-user-row span {
+  color: var(--iws-ink);
+}
+
+.time-management-distribution-row strong,
+.time-management-project-hours strong {
+  color: var(--iws-navy);
+}
+
+.time-management-distribution-bar,
+.time-management-project-user-bar {
+  background: var(--iws-border);
+}
+
+.time-management-distribution-progress,
+.time-management-project-user-bar > div {
+  background: var(--iws-turquoise);
+}
+
+.time-management-project-item.expanded {
+  border-color: var(--iws-info-border);
+  background: var(--iws-surface);
+}
+
+.time-management-project-button:hover {
+  background: var(--iws-info-bg);
+}
+
+.time-management-project-chevron {
+  color: var(--iws-turquoise);
+}
+
+.time-management-project-users,
+.time-management-activities-card .time-management-project-users {
+  background: var(--iws-canvas);
+  border-top-color: var(--iws-border);
+}
+
+.time-management-project-users-heading {
+  color: var(--iws-muted);
+}
+
+.time-management-project-user-row strong {
+  color: var(--iws-navy);
+}
+
+/* TABELA */
+
+.time-management-table-wrapper {
+  border-color: var(--iws-border);
+  border-radius: 10px;
+}
+
+.time-management-table thead {
+  background: var(--iws-canvas);
+}
+
+.time-management-table th {
+  border-bottom-color: var(--iws-border);
+  color: var(--iws-muted);
+}
+
+.time-management-sort:hover {
+  background: var(--iws-info-bg);
+  color: var(--iws-info);
+}
+
+.time-management-sort.active {
+  color: var(--iws-turquoise);
+}
+
+.time-management-table td {
+  border-bottom-color: var(--iws-border);
+  color: var(--iws-ink);
+}
+
+.time-management-table tbody tr:hover td {
+  background: var(--iws-canvas);
+}
+
+.time-management-user-name {
+  color: var(--iws-navy);
+}
+
+.time-management-hours,
+.time-management-task-link {
+  color: var(--iws-info);
+}
+
+.time-management-comment {
+  color: var(--iws-muted);
+}
+
+.time-management-empty-row td {
+  color: var(--iws-muted);
+}
+
+/* ERROS */
+
+.time-management-error,
+.time-management-group-error {
+  border-radius: 9px;
+}
+
+.time-management-error {
+  border: 1px solid var(--iws-danger-border);
+  background: var(--iws-danger-bg);
+  color: var(--iws-danger);
+}
+
+.time-management-group-error {
+  color: var(--iws-danger);
+}
+
+/* =========================================================
+   DARK MODE IWS
+   ========================================================= */
+
+html.dark .time-management-header {
+  border-bottom-color: var(--iws-border);
+}
+
+html.dark .time-management-kicker {
+  color: var(--iws-turquoise);
+}
+
+html.dark .time-management-header h1,
+html.dark .time-management-section-heading h2,
+html.dark .time-management-table-header h2,
+html.dark .time-management-summary-card strong,
+html.dark .time-management-distribution-header h2,
+html.dark .time-management-distribution-title h3,
+html.dark .time-management-distribution-row strong,
+html.dark .time-management-project-hours strong {
+  color: var(--iws-ink);
+}
+
+html.dark .time-management-header p,
+html.dark .time-management-section-heading p,
+html.dark .time-management-field label,
+html.dark .time-management-search-field label,
+html.dark .time-management-table td,
+html.dark .time-management-distribution-header p,
+html.dark .time-management-distribution-name,
+html.dark .time-management-summary-card span,
+html.dark .time-management-summary-card small {
+  color: var(--iws-muted);
+}
+
+html.dark .time-management-query-card,
+html.dark .time-management-refine-card,
+html.dark .time-management-summary-card,
+html.dark .time-management-table-card,
+html.dark .time-management-distribution-section {
+  background: var(--iws-surface);
+  border-color: var(--iws-border);
+}
+
+html.dark .time-management-distribution-card {
+  background: var(--iws-canvas);
+  border-color: var(--iws-border);
+}
+
+html.dark .time-management-field input,
+html.dark .time-management-field select,
+html.dark .time-management-project-filter select {
+  background: var(--iws-canvas);
+  border-color: var(--iws-border);
+  color: var(--iws-ink);
+}
+
+html.dark .time-management-field input:focus,
+html.dark .time-management-field select:focus,
+html.dark .time-management-project-filter select:focus {
+  border-color: var(--iws-turquoise);
+  box-shadow: 0 0 0 3px rgba(49, 172, 193, .13);
+}
+
+html.dark .time-management-shortcuts button,
+html.dark .time-management-department-manage,
+html.dark .time-management-clear-button,
+html.dark .time-management-table-collapse-button {
+  background: var(--iws-canvas);
+  border-color: var(--iws-border);
+  color: var(--iws-ink);
+}
+
+html.dark .time-management-shortcuts button:hover:not(:disabled),
+html.dark .time-management-department-manage:hover:not(:disabled),
+html.dark .time-management-clear-button:hover:not(:disabled),
+html.dark .time-management-table-collapse-button:hover {
+  background: var(--iws-info-bg);
+  border-color: var(--iws-info-border);
+  color: var(--iws-info);
+}
+
+html.dark .time-management-department-manage.danger {
+  color: var(--iws-danger);
+  border-color: var(--iws-danger-border);
+}
+
+html.dark .time-management-step {
+  background: var(--iws-info-bg);
+  color: var(--iws-info);
+  border-color: var(--iws-info-border);
+}
+
+html.dark .time-management-distribution-bar,
+html.dark .time-management-project-user-bar {
+  background: var(--iws-border);
+}
+
+html.dark .time-management-distribution-progress,
+html.dark .time-management-project-user-bar > div {
+  background: var(--iws-turquoise);
+}
+
+html.dark .time-management-project-item.expanded {
+  background: var(--iws-surface);
+  border-color: var(--iws-info-border);
+}
+
+html.dark .time-management-project-button:hover {
+  background: var(--iws-info-bg);
+}
+
+html.dark .time-management-project-users,
+html.dark .time-management-activities-card .time-management-project-users {
+  background: var(--iws-canvas);
+  border-top-color: var(--iws-border);
+}
+
+html.dark .time-management-project-user-row span,
+html.dark .time-management-project-user-row strong {
+  color: var(--iws-ink);
+}
+
+html.dark .time-management-table-wrapper {
+  border-color: var(--iws-border);
+}
+
+html.dark .time-management-table thead {
+  background: var(--iws-canvas);
+}
+
+html.dark .time-management-table th {
+  border-bottom-color: var(--iws-border);
+  color: var(--iws-muted);
+}
+
+html.dark .time-management-sort:hover {
+  background: var(--iws-info-bg);
+  color: var(--iws-info);
+}
+
+html.dark .time-management-sort.active,
+html.dark .time-management-hours,
+html.dark .time-management-task-link {
+  color: var(--iws-turquoise);
+}
+
+html.dark .time-management-table td {
+  border-bottom-color: var(--iws-border);
+}
+
+html.dark .time-management-table tbody tr:hover td {
+  background: var(--iws-canvas);
+}
+
+html.dark .time-management-user-name {
+  color: var(--iws-ink);
+}
+
+html.dark .time-management-comment,
+html.dark .time-management-empty-row td,
+html.dark .time-management-sort-hint {
+  color: var(--iws-muted);
+}
+
+html.dark .time-management-summary-card.warning strong {
+  color: var(--iws-yellow);
+}
+
+html.dark .time-management-error {
+  background: var(--iws-danger-bg);
+  border-color: var(--iws-danger-border);
+  color: var(--iws-danger);
+}
+
+@media (max-width: 760px) {
+  .time-management-header h1 {
+    font-size: 28px;
+  }
+
+  .time-management-query-footer {
+    align-items: stretch;
+  }
+
+  .time-management-department-actions {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .time-management-page *,
+  .time-management-page *::before,
+  .time-management-page *::after {
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}

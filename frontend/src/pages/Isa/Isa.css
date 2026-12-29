@@ -1481,3 +1481,506 @@ html.dark .isa-readonly {
   }
 
 }
+
+
+/* =========================================
+   PADRONIZAÇÃO VISUAL IWS
+   IntelliStock
+   ========================================= */
+
+/* Página e cabeçalho */
+
+.isa-page {
+  gap: 18px;
+  color: var(--iws-ink);
+  font-family: var(--iws-font-body);
+}
+
+.isa-header {
+  border-bottom-color: var(--iws-border);
+}
+
+.isa-header h1 {
+  color: var(--iws-navy);
+  font-family: var(--iws-font-heading);
+}
+
+.isa-header p {
+  color: var(--iws-muted);
+}
+
+.isa-eyebrow,
+.isa-section-kicker {
+  color: var(--iws-turquoise);
+}
+
+/* Botões */
+
+.isa-refresh-button {
+  height: 40px;
+  border-color: var(--iws-border);
+  border-radius: var(--iws-radius-small);
+  background: var(--iws-surface);
+  color: var(--iws-navy);
+}
+
+.isa-refresh-button:hover:not(:disabled) {
+  border-color: var(--iws-turquoise);
+  background: var(--iws-info-bg);
+  color: var(--iws-info);
+}
+
+/* Feedback */
+
+.isa-feedback-sucesso {
+  border-color: var(--iws-success-border);
+  background: var(--iws-success-bg);
+  color: var(--iws-success);
+}
+
+.isa-feedback-erro {
+  border-color: var(--iws-danger-border);
+  background: var(--iws-danger-bg);
+  color: var(--iws-danger);
+}
+
+/* Seleção da release */
+
+.isa-environment-card {
+  border-color: var(--iws-border);
+  border-radius: var(--iws-radius);
+  background: var(--iws-surface);
+  box-shadow: var(--iws-shadow-soft);
+}
+
+.isa-environment-title span,
+.isa-environment-field > span {
+  color: var(--iws-muted);
+}
+
+.isa-environment-title strong {
+  color: var(--iws-ink);
+}
+
+.isa-environment-field select {
+  min-height: 40px;
+  border-color: var(--iws-border);
+  border-radius: var(--iws-radius-small);
+  background: var(--iws-surface);
+  color: var(--iws-ink);
+}
+
+.isa-environment-field select:focus {
+  border-color: var(--iws-turquoise);
+  box-shadow: 0 0 0 3px rgba(49, 172, 193, .12);
+}
+
+/* Loading e vazio */
+
+.isa-loading,
+.isa-empty {
+  border-color: var(--iws-border);
+  background: var(--iws-surface);
+  color: var(--iws-muted);
+}
+
+/* Títulos das seções */
+
+.isa-section-heading h2 {
+  color: var(--iws-navy);
+  font-family: var(--iws-font-heading);
+}
+
+.isa-section-heading p {
+  color: var(--iws-muted);
+}
+
+/* IntelliStock Servidor */
+
+.isa-server-card {
+  border-color: var(--iws-info-border);
+  border-radius: var(--iws-radius);
+  background: var(--iws-info-bg);
+  box-shadow: var(--iws-shadow-soft);
+}
+
+.isa-server-icon {
+  background: var(--iws-navy);
+  color: var(--iws-white);
+  box-shadow: none;
+}
+
+.isa-server-content > span,
+.isa-server-release > span {
+  color: var(--iws-muted);
+}
+
+.isa-server-content > strong,
+.isa-server-release strong {
+  color: var(--iws-navy);
+}
+
+.isa-server-content > small {
+  color: var(--iws-muted);
+}
+
+.isa-server-release {
+  border-left-color: var(--iws-border);
+}
+
+/* Contador */
+
+.isa-app-count {
+  border-color: var(--iws-success-border);
+  background: var(--iws-success-bg);
+  color: var(--iws-success);
+}
+
+/* Cards dos aplicativos */
+
+.isa-app-card {
+  border-color: var(--iws-border);
+  border-radius: var(--iws-radius);
+  background: var(--iws-surface);
+  box-shadow: var(--iws-shadow-soft);
+}
+
+.isa-app-card::before {
+  background: var(--iws-turquoise);
+}
+
+.isa-app-card:hover {
+  border-color: var(--iws-turquoise);
+  box-shadow: var(--iws-shadow);
+}
+
+.isa-app-card-changed {
+  border-color: var(--iws-turquoise);
+  box-shadow: 0 0 0 1px rgba(49, 172, 193, .12);
+}
+
+/* Ícone e título */
+
+.isa-app-icon {
+  background: var(--iws-success-bg);
+  color: var(--iws-success);
+  box-shadow: none;
+}
+
+.isa-app-card-header span {
+  color: var(--iws-muted);
+}
+
+.isa-app-card-header h3 {
+  color: var(--iws-ink);
+  font-family: var(--iws-font-heading);
+}
+
+/* Área da versão */
+
+.isa-version-area {
+  border-color: var(--iws-border);
+  border-radius: var(--iws-radius-small);
+  background: var(--iws-canvas);
+}
+
+.isa-version-heading span {
+  color: var(--iws-ink);
+}
+
+.isa-version-heading small {
+  color: var(--iws-muted);
+}
+
+.isa-version-status {
+  border-color: var(--iws-info-border);
+  background: var(--iws-info-bg);
+  color: var(--iws-info);
+}
+
+/* Campo da versão */
+
+.isa-version-field input {
+  min-height: 40px;
+  border-color: var(--iws-border);
+  border-radius: var(--iws-radius-small);
+  background: var(--iws-surface);
+  color: var(--iws-ink);
+}
+
+.isa-version-field input:hover:not(:disabled) {
+  border-color: var(--iws-turquoise);
+}
+
+.isa-version-field input:focus {
+  border-color: var(--iws-turquoise);
+  box-shadow: 0 0 0 3px rgba(49, 172, 193, .12);
+}
+
+.isa-version-field input:disabled {
+  background: var(--iws-canvas);
+  color: var(--iws-muted);
+}
+
+/* Salvar */
+
+.isa-save-button {
+  min-height: 40px;
+  border: 1px solid var(--iws-navy);
+  border-radius: var(--iws-radius-small);
+  background: var(--iws-navy);
+  color: var(--iws-white);
+  box-shadow: none;
+}
+
+.isa-save-button:hover:not(:disabled) {
+  border-color: var(--iws-turquoise);
+  background: var(--iws-turquoise);
+  color: var(--iws-white);
+  box-shadow: none;
+}
+
+/* Somente visualização */
+
+.isa-readonly {
+  background: var(--iws-canvas);
+  color: var(--iws-muted);
+}
+
+/* =========================================
+   MODO NOTURNO IWS
+   ========================================= */
+
+html.dark .isa-page {
+  color: var(--iws-ink);
+}
+
+html.dark .isa-header {
+  border-bottom-color: var(--iws-border);
+}
+
+html.dark .isa-header h1,
+html.dark .isa-section-heading h2 {
+  color: var(--iws-ink);
+}
+
+html.dark .isa-header p,
+html.dark .isa-section-heading p {
+  color: var(--iws-muted);
+}
+
+html.dark .isa-eyebrow,
+html.dark .isa-section-kicker {
+  color: var(--iws-turquoise);
+}
+
+/* Botões */
+
+html.dark .isa-refresh-button {
+  border-color: var(--iws-border);
+  background: var(--iws-surface);
+  color: var(--iws-ink);
+}
+
+html.dark .isa-refresh-button:hover:not(:disabled) {
+  border-color: var(--iws-turquoise);
+  background: var(--iws-info-bg);
+  color: var(--iws-info);
+}
+
+/* Feedback */
+
+html.dark .isa-feedback-sucesso {
+  border-color: var(--iws-success-border);
+  background: var(--iws-success-bg);
+  color: var(--iws-success);
+}
+
+html.dark .isa-feedback-erro {
+  border-color: var(--iws-danger-border);
+  background: var(--iws-danger-bg);
+  color: var(--iws-danger);
+}
+
+/* Release */
+
+html.dark .isa-environment-card {
+  border-color: var(--iws-border);
+  background: var(--iws-surface);
+  box-shadow: var(--iws-shadow-soft);
+}
+
+html.dark .isa-environment-title span,
+html.dark .isa-environment-field > span {
+  color: var(--iws-muted);
+}
+
+html.dark .isa-environment-title strong {
+  color: var(--iws-ink);
+}
+
+html.dark .isa-environment-field select {
+  border-color: var(--iws-border);
+  background: var(--iws-canvas);
+  color: var(--iws-ink);
+}
+
+html.dark .isa-environment-field select:focus {
+  border-color: var(--iws-turquoise);
+  box-shadow: 0 0 0 3px rgba(49, 172, 193, .12);
+}
+
+/* Loading e vazio */
+
+html.dark .isa-loading,
+html.dark .isa-empty {
+  border-color: var(--iws-border);
+  background: var(--iws-surface);
+  color: var(--iws-muted);
+}
+
+/* Servidor */
+
+html.dark .isa-server-card {
+  border-color: var(--iws-info-border);
+  background: var(--iws-info-bg);
+  box-shadow: var(--iws-shadow-soft);
+}
+
+html.dark .isa-server-icon {
+  background: var(--iws-navy);
+  color: var(--iws-white);
+}
+
+html.dark .isa-server-content > span,
+html.dark .isa-server-release > span,
+html.dark .isa-server-content > small {
+  color: var(--iws-muted);
+}
+
+html.dark .isa-server-content > strong,
+html.dark .isa-server-release strong {
+  color: var(--iws-info);
+}
+
+html.dark .isa-server-release {
+  border-left-color: var(--iws-border);
+}
+
+/* Contador */
+
+html.dark .isa-app-count {
+  border-color: var(--iws-success-border);
+  background: var(--iws-success-bg);
+  color: var(--iws-success);
+}
+
+/* Aplicativos */
+
+html.dark .isa-app-card {
+  border-color: var(--iws-border);
+  background: var(--iws-surface);
+  box-shadow: var(--iws-shadow-soft);
+}
+
+html.dark .isa-app-card::before {
+  background: var(--iws-turquoise);
+}
+
+html.dark .isa-app-card:hover {
+  border-color: var(--iws-turquoise);
+  box-shadow: var(--iws-shadow);
+}
+
+html.dark .isa-app-card-changed {
+  border-color: var(--iws-turquoise);
+  box-shadow: 0 0 0 1px rgba(49, 172, 193, .15);
+}
+
+/* Ícones e títulos */
+
+html.dark .isa-app-icon {
+  background: var(--iws-success-bg);
+  color: var(--iws-success);
+}
+
+html.dark .isa-app-card-header span {
+  color: var(--iws-muted);
+}
+
+html.dark .isa-app-card-header h3 {
+  color: var(--iws-ink);
+}
+
+/* Área da versão */
+
+html.dark .isa-version-area {
+  border-color: var(--iws-border);
+  background: var(--iws-canvas);
+}
+
+html.dark .isa-version-heading span {
+  color: var(--iws-ink);
+}
+
+html.dark .isa-version-heading small {
+  color: var(--iws-muted);
+}
+
+html.dark .isa-version-status {
+  border-color: var(--iws-info-border);
+  background: var(--iws-info-bg);
+  color: var(--iws-info);
+}
+
+/* Campo da versão */
+
+html.dark .isa-version-field input {
+  border-color: var(--iws-border);
+  background: var(--iws-surface);
+  color: var(--iws-ink);
+}
+
+html.dark .isa-version-field input:hover:not(:disabled) {
+  border-color: var(--iws-turquoise);
+  background: var(--iws-surface);
+}
+
+html.dark .isa-version-field input:focus {
+  border-color: var(--iws-turquoise);
+  box-shadow: 0 0 0 3px rgba(49, 172, 193, .12);
+}
+
+html.dark .isa-version-field input:disabled {
+  background: var(--iws-canvas);
+  color: var(--iws-muted);
+}
+
+/* Salvar */
+
+html.dark .isa-save-button {
+  border-color: var(--iws-turquoise);
+  background: var(--iws-turquoise);
+  color: #062B38;
+}
+
+html.dark .isa-save-button:hover:not(:disabled) {
+  border-color: #55C1D1;
+  background: #55C1D1;
+  color: #062B38;
+}
+
+/* Somente visualização */
+
+html.dark .isa-readonly {
+  background: var(--iws-canvas);
+  color: var(--iws-muted);
+}
+
+/* Divisores responsivos */
+
+@media (max-width: 820px) {
+  html.dark .isa-server-release {
+    border-top-color: var(--iws-border);
+  }
+}

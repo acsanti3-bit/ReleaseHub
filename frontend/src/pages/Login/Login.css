@@ -1,10 +1,10 @@
 
-.login-page {
-    --iws-navy: #01273E;
-    --iws-turquoise: #31ACC1;
-    --iws-purple: #585A8C;
-    --iws-yellow: #FDB913;
+/* =========================================================
+   LOGIN | IWS RELEASEHUB
+   Identidade visual global
+   ========================================================= */
 
+.login-page {
     position: relative;
     isolation: isolate;
 
@@ -29,7 +29,14 @@
             rgba(88, 90, 140, .08),
             transparent 35%
         ),
-        #E5E5E5;
+        var(--iws-canvas, #F2F5F6);
+
+    color: var(--iws-ink, #16384A);
+    font-family: var(--iws-font-body, 'Sora', sans-serif);
+
+    transition:
+        background .25s ease,
+        color .25s ease;
 }
 
 /* Faixa superior da identidade IWS */
@@ -49,18 +56,18 @@
     background:
         linear-gradient(
             90deg,
-            var(--iws-navy) 0%,
-            var(--iws-navy) 58%,
-            var(--iws-turquoise) 58%,
-            var(--iws-turquoise) 78%,
-            var(--iws-purple) 78%,
-            var(--iws-purple) 90%,
-            var(--iws-yellow) 90%,
-            var(--iws-yellow) 100%
+            #01273E 0%,
+            #01273E 58%,
+            #31ACC1 58%,
+            #31ACC1 78%,
+            #585A8C 78%,
+            #585A8C 90%,
+            #FDB913 90%,
+            #FDB913 100%
         );
 }
 
-/* Único grafismo de fundo */
+/* Grafismo de fundo */
 
 .login-background-graphics {
     position: absolute;
@@ -74,15 +81,14 @@
 
     background-repeat: no-repeat;
     background-position: center center;
-
-    /* Grafismo ampliado */
-
     background-size: min(115vw, 1450px) auto;
 
     opacity: .13;
 }
 
-/* Cartão de login */
+/* =========================================================
+   CARTÃO
+   ========================================================= */
 
 .login-card {
     position: relative;
@@ -93,19 +99,27 @@
 
     padding: 38px 38px 28px;
 
-    background: rgba(255, 255, 255, .97);
+    background: var(--iws-surface, #FFFFFF);
 
-    border: 1px solid rgba(1, 39, 62, .09);
-    border-radius: 20px;
+    border: 1px solid var(--iws-border, #D8E2E6);
+    border-radius: 16px;
 
-    box-shadow:
-        0 28px 70px rgba(1, 39, 62, .13),
-        0 4px 14px rgba(1, 39, 62, .04);
+    box-shadow: var(
+        --iws-shadow,
+        0 12px 32px rgba(1, 39, 62, .075)
+    );
 
     backdrop-filter: blur(12px);
+
+    transition:
+        background .25s ease,
+        border-color .25s ease,
+        box-shadow .25s ease;
 }
 
-/* Marca */
+/* =========================================================
+   MARCA
+   ========================================================= */
 
 .login-brand {
     display: flex;
@@ -127,7 +141,7 @@
     align-items: center;
     justify-content: center;
 
-    background: var(--iws-navy);
+    background: var(--iws-navy, #01273E);
 
     border: 1px solid rgba(1, 39, 62, .12);
     border-radius: 15px;
@@ -149,8 +163,9 @@
 .login-brand h1 {
     margin: 0;
 
-    color: var(--iws-navy);
+    color: var(--iws-navy, #01273E);
 
+    font-family: var(--iws-font-heading, 'MuseoModerno', sans-serif);
     font-size: 23px;
     line-height: 1.15;
     font-weight: 750;
@@ -162,13 +177,15 @@
 
     margin-top: 5px;
 
-    color: var(--iws-turquoise);
+    color: var(--iws-turquoise, #31ACC1);
 
     font-size: 12px;
     font-weight: 700;
 }
 
-/* Apresentação */
+/* =========================================================
+   APRESENTAÇÃO
+   ========================================================= */
 
 .login-heading {
     margin-bottom: 27px;
@@ -177,8 +194,9 @@
 .login-heading h2 {
     margin: 0;
 
-    color: var(--iws-navy);
+    color: var(--iws-navy, #01273E);
 
+    font-family: var(--iws-font-heading, 'MuseoModerno', sans-serif);
     font-size: 28px;
     line-height: 1.2;
     font-weight: 750;
@@ -186,15 +204,17 @@
 }
 
 .login-heading p {
-    margin-top: 8px;
+    margin: 8px 0 0;
 
-    color: #74818B;
+    color: var(--iws-muted, #647985);
 
     font-size: 13px;
     line-height: 1.6;
 }
 
-/* Formulário */
+/* =========================================================
+   FORMULÁRIO
+   ========================================================= */
 
 .login-form {
     display: flex;
@@ -204,7 +224,7 @@
 .login-form > label {
     margin-bottom: 8px;
 
-    color: #344653;
+    color: var(--iws-ink, #16384A);
 
     font-size: 12px;
     font-weight: 700;
@@ -220,28 +240,29 @@
     margin-bottom: 19px;
     padding: 0 14px;
 
-    background: #F7F9FA;
+    background: var(--iws-canvas, #F2F5F6);
 
-    border: 1px solid #DCE4E9;
+    border: 1px solid var(--iws-border, #D8E2E6);
     border-radius: 10px;
 
-    color: #84939D;
+    color: var(--iws-muted, #647985);
 
     transition:
         border-color .2s ease,
         background .2s ease,
-        box-shadow .2s ease;
+        box-shadow .2s ease,
+        color .2s ease;
 }
 
 .login-input:focus-within {
-    background: #FFFFFF;
+    background: var(--iws-surface, #FFFFFF);
 
-    border-color: var(--iws-turquoise);
+    border-color: var(--iws-turquoise, #31ACC1);
 
     box-shadow:
-        0 0 0 3px rgba(49, 172, 193, .12);
+        0 0 0 3px rgba(49, 172, 193, .13);
 
-    color: var(--iws-navy);
+    color: var(--iws-navy, #01273E);
 }
 
 .login-input input {
@@ -256,13 +277,15 @@
 
     background: transparent;
 
-    color: #263943;
+    color: var(--iws-ink, #16384A);
 
+    font-family: inherit;
     font-size: 13px;
 }
 
 .login-input input::placeholder {
-    color: #A4AFB6;
+    color: var(--iws-muted, #647985);
+    opacity: .7;
 }
 
 .login-show-password {
@@ -278,20 +301,31 @@
     padding: 0;
 
     border: none;
+    border-radius: 7px;
     background: transparent;
 
-    color: #84939D;
+    color: var(--iws-muted, #647985);
 
     cursor: pointer;
 
-    transition: color .2s ease;
+    transition:
+        color .2s ease,
+        background .2s ease;
 }
 
 .login-show-password:hover {
-    color: var(--iws-turquoise);
+    color: var(--iws-turquoise, #31ACC1);
+    background: rgba(49, 172, 193, .09);
 }
 
-/* Cloudflare Turnstile */
+.login-show-password:focus-visible {
+    outline: 2px solid var(--iws-turquoise, #31ACC1);
+    outline-offset: 2px;
+}
+
+/* =========================================================
+   CLOUDFLARE TURNSTILE
+   ========================================================= */
 
 .login-turnstile {
     min-height: 65px;
@@ -303,24 +337,28 @@
     margin: 0 0 12px;
 }
 
-/* Mensagem de erro */
+/* =========================================================
+   MENSAGEM DE ERRO
+   ========================================================= */
 
 .login-error {
     margin-bottom: 15px;
     padding: 11px 13px;
 
-    background: #FFF1F1;
+    background: var(--iws-danger-bg, #FCF3F0);
 
-    border: 1px solid #FFD6D6;
+    border: 1px solid var(--iws-danger-border, #E7C6BE);
     border-radius: 9px;
 
-    color: #B42318;
+    color: var(--iws-danger, #8E392A);
 
     font-size: 12px;
     line-height: 1.5;
 }
 
-/* Botão de entrada */
+/* =========================================================
+   BOTÃO DE ENTRADA
+   ========================================================= */
 
 .login-submit {
     height: 50px;
@@ -336,9 +374,10 @@
     border: none;
     border-radius: 10px;
 
-    background: var(--iws-navy);
+    background: var(--iws-navy, #01273E);
     color: #FFFFFF;
 
+    font-family: inherit;
     font-size: 13px;
     font-weight: 750;
 
@@ -347,7 +386,8 @@
     transition:
         background .2s ease,
         transform .2s ease,
-        box-shadow .2s ease;
+        box-shadow .2s ease,
+        opacity .2s ease;
 }
 
 .login-submit:hover:not(:disabled) {
@@ -361,22 +401,42 @@
 
 .login-submit:active:not(:disabled) {
     transform: translateY(0);
+    box-shadow: none;
+}
+
+.login-submit:focus-visible {
+    outline: 3px solid rgba(49, 172, 193, .45);
+    outline-offset: 3px;
 }
 
 .login-submit:disabled {
-    opacity: .62;
+    opacity: .58;
     cursor: wait;
+    box-shadow: none;
+    transform: none;
 }
 
-/* Rodapé */
+.login-submit-arrow {
+    font-size: 19px;
+    line-height: 1;
+    transition: transform .2s ease;
+}
+
+.login-submit:hover:not(:disabled) .login-submit-arrow {
+    transform: translateX(3px);
+}
+
+/* =========================================================
+   RODAPÉ
+   ========================================================= */
 
 .login-footer {
     margin-top: 27px;
     padding-top: 17px;
 
-    border-top: 1px solid #E9EEF1;
+    border-top: 1px solid var(--iws-border, #D8E2E6);
 
-    color: #89959D;
+    color: var(--iws-muted, #647985);
     font-size: 10px;
 }
 
@@ -388,7 +448,7 @@
 }
 
 .login-footer-main span:first-child {
-    color: var(--iws-navy);
+    color: var(--iws-navy, #01273E);
     font-weight: 750;
 }
 
@@ -399,12 +459,132 @@
 
     text-align: center;
 
-    color: #A1ABB1;
+    color: var(--iws-muted, #647985);
     font-size: 9px;
     letter-spacing: .1px;
 }
 
-/* Responsividade */
+/* =========================================================
+   MODO ESCURO
+   ========================================================= */
+
+html.dark .login-page {
+    background:
+        radial-gradient(
+            ellipse at 10% 90%,
+            rgba(49, 172, 193, .12),
+            transparent 38%
+        ),
+        radial-gradient(
+            ellipse at 90% 10%,
+            rgba(88, 90, 140, .18),
+            transparent 35%
+        ),
+        var(--iws-canvas, #071E2D);
+
+    color: var(--iws-ink, #E5EEF1);
+}
+
+html.dark .login-background-graphics {
+    opacity: .10;
+}
+
+html.dark .login-card {
+    background: var(--iws-surface, #0D2B3D);
+
+    border-color: var(--iws-border, #204458);
+
+    box-shadow: var(
+        --iws-shadow,
+        0 12px 32px rgba(0, 0, 0, .18)
+    );
+}
+
+html.dark .login-brand h1 {
+    color: var(--iws-ink, #E5EEF1);
+}
+
+html.dark .login-brand span {
+    color: #56C4D4;
+}
+
+html.dark .login-heading h2 {
+    color: var(--iws-ink, #E5EEF1);
+}
+
+html.dark .login-heading p {
+    color: var(--iws-muted, #A8C0C9);
+}
+
+html.dark .login-form > label {
+    color: var(--iws-ink, #E5EEF1);
+}
+
+html.dark .login-input {
+    background: var(--iws-canvas, #071E2D);
+    border-color: var(--iws-border, #204458);
+    color: var(--iws-muted, #A8C0C9);
+}
+
+html.dark .login-input:focus-within {
+    background: var(--iws-surface, #0D2B3D);
+    border-color: #56C4D4;
+
+    box-shadow:
+        0 0 0 3px rgba(49, 172, 193, .15);
+
+    color: #56C4D4;
+}
+
+html.dark .login-input input {
+    color: var(--iws-ink, #E5EEF1);
+}
+
+html.dark .login-input input::placeholder {
+    color: var(--iws-muted, #A8C0C9);
+    opacity: .7;
+}
+
+html.dark .login-show-password {
+    color: var(--iws-muted, #A8C0C9);
+}
+
+html.dark .login-show-password:hover {
+    color: #56C4D4;
+    background: rgba(49, 172, 193, .12);
+}
+
+html.dark .login-error {
+    background: var(--iws-danger-bg, #422A2B);
+    border-color: var(--iws-danger-border, #79443D);
+    color: var(--iws-danger, #F0B5A9);
+}
+
+html.dark .login-submit {
+    background: var(--iws-turquoise, #31ACC1);
+    color: #01273E;
+}
+
+html.dark .login-submit:hover:not(:disabled) {
+    background: #59C3D2;
+}
+
+html.dark .login-footer {
+    border-top-color: var(--iws-border, #204458);
+    color: var(--iws-muted, #A8C0C9);
+}
+
+html.dark .login-footer-main span:first-child {
+    color: var(--iws-ink, #E5EEF1);
+}
+
+html.dark .login-credit {
+    color: var(--iws-muted, #A8C0C9);
+}
+
+/* =========================================================
+   RESPONSIVIDADE
+   ========================================================= */
 
 @media (max-width: 520px) {
     .login-page {
@@ -413,7 +593,7 @@
 
     .login-card {
         padding: 29px 23px 24px;
-        border-radius: 17px;
+        border-radius: 16px;
     }
 
     .login-brand {
@@ -440,112 +620,25 @@
     }
 }
 
-/* Modo noturno */
+@media (max-width: 360px) {
+    .login-page {
+        padding: 12px;
+    }
 
-html.dark .login-page {
-    background:
-        radial-gradient(
-            ellipse at 10% 90%,
-            rgba(49, 172, 193, .10),
-            transparent 38%
-        ),
-        radial-gradient(
-            ellipse at 90% 10%,
-            rgba(88, 90, 140, .16),
-            transparent 35%
-        ),
-        #0B1722;
-}
+    .login-card {
+        padding: 25px 18px 22px;
+    }
 
-html.dark .login-background-graphics {
-    opacity: .13;
-}
+    .login-logo-container {
+        width: 56px;
+        height: 56px;
+    }
 
-html.dark .login-card {
-    background: rgba(19, 35, 49, .97);
+    .login-brand {
+        gap: 11px;
+    }
 
-    border-color: rgba(148, 163, 184, .15);
-
-    box-shadow:
-        0 28px 70px rgba(0, 0, 0, .35);
-}
-
-html.dark .login-brand h1 {
-    color: #F1F5F9;
-}
-
-html.dark .login-brand span {
-    color: #56C4D4;
-}
-
-html.dark .login-heading h2 {
-    color: #F1F5F9;
-}
-
-html.dark .login-heading p {
-    color: #A0AFBC;
-}
-
-html.dark .login-form > label {
-    color: #D2DCE4;
-}
-
-html.dark .login-input {
-    background: #1B2C3B;
-    border-color: #35495A;
-    color: #A7B6C2;
-}
-
-html.dark .login-input:focus-within {
-    background: #1B2C3B;
-    border-color: #56C4D4;
-
-    box-shadow:
-        0 0 0 3px rgba(49, 172, 193, .12);
-
-    color: #56C4D4;
-}
-
-html.dark .login-input input {
-    color: #F1F5F9;
-}
-
-html.dark .login-input input::placeholder {
-    color: #8293A1;
-}
-
-html.dark .login-show-password {
-    color: #A0AFBC;
-}
-
-html.dark .login-show-password:hover {
-    color: #56C4D4;
-}
-
-html.dark .login-error {
-    background: rgba(239, 68, 68, .10);
-    border-color: rgba(239, 68, 68, .28);
-    color: #FCA5A5;
-}
-
-html.dark .login-submit {
-    background: #31ACC1;
-    color: #01273E;
-}
-
-html.dark .login-submit:hover:not(:disabled) {
-    background: #59C3D2;
-}
-
-html.dark .login-footer {
-    border-top-color: #2B3D4D;
-    color: #8293A1;
-}
-
-html.dark .login-footer-main span:first-child {
-    color: #DCE7ED;
-}
-
-html.dark .login-credit {
-    color: #8293A1;
+    .login-brand h1 {
+        font-size: 18px;
+    }
 }

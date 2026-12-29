@@ -1,157 +1,86 @@
+
+/* =========================================================
+   GESTÃO DE DEPARTAMENTOS
+   IDENTIDADE VISUAL IWS
+   ========================================================= */
+
 .time-management-groups-bar {
-  margin-top: 22px;
-  padding: 20px;
-  border: 1px solid #e7eaf0;
-  border-radius: 14px;
-  background: #ffffff;
-}
-
-.time-management-groups-heading {
   display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 16px;
-}
-
-.time-management-group-kicker {
-  display: block;
-  margin-bottom: 4px;
-  color: #0b66b2;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.time-management-groups-heading h3 {
-  margin: 0;
-  color: #101828;
-  font-size: 16px;
-}
-
-.time-management-groups-heading p {
-  margin: 5px 0 0;
-  color: #667085;
-  font-size: 13px;
-}
-
-.time-management-group-controls {
-  display: grid;
-  grid-template-columns:
-    minmax(260px, 1fr)
-    auto
-    auto
-    auto;
-  align-items: end;
-  gap: 10px;
+  align-items: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 22px 0 18px;
+  padding: 18px;
+  border: 1px solid var(--iws-border);
+  border-radius: 14px;
+  background: var(--iws-surface);
 }
 
 .time-management-group-field {
-  min-width: 0;
+  min-width: 280px;
+  flex: 1;
 }
 
-.time-management-group-field label {
-  display: block;
-  margin-bottom: 7px;
-  color: #344054;
-  font-size: 13px;
-  font-weight: 700;
-}
-
-.time-management-group-field select,
-.time-management-group-button {
-  height: 42px;
-  box-sizing: border-box;
-  font: inherit;
-}
-
-.time-management-group-field select {
-  width: 100%;
-  padding: 0 12px;
-  border: 1px solid #d0d5dd;
-  border-radius: 10px;
-  background: #ffffff;
-  color: #344054;
-  outline: none;
-}
-
-.time-management-group-field select:focus {
-  border-color: #1570ef;
-  box-shadow: 0 0 0 3px rgba(21, 112, 239, 0.08);
+.time-management-group-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
 }
 
 .time-management-group-button {
+  min-height: 40px;
   padding: 0 16px;
-  border: 1px solid #d0d5dd;
-  border-radius: 10px;
-  background: #ffffff;
-  color: #344054;
-  font-size: 14px;
+  border: 1px solid var(--iws-border);
+  border-radius: 9px;
+  background: var(--iws-surface);
+  color: var(--iws-ink);
+  font-family: var(--iws-font-body);
+  font-size: 12px;
   font-weight: 700;
   cursor: pointer;
-  white-space: nowrap;
-  transition:
-    background 0.15s ease,
-    border-color 0.15s ease;
+  transition: background .15s ease, border-color .15s ease;
 }
 
-.time-management-group-button:hover {
-  background: #f9fafb;
-  border-color: #b8c0cc;
+.time-management-group-button:hover:not(:disabled) {
+  background: var(--iws-info-bg);
+  border-color: var(--iws-turquoise);
 }
 
 .time-management-group-button.primary {
-  border-color: #0b66b2;
-  background: #0b66b2;
-  color: #ffffff;
+  border-color: var(--iws-navy);
+  background: var(--iws-navy);
+  color: #fff;
 }
 
-.time-management-group-button.primary:hover {
-  border-color: #095a9d;
-  background: #095a9d;
+.time-management-group-button.primary:hover:not(:disabled) {
+  background: #064663;
+  border-color: #064663;
 }
 
 .time-management-group-button.danger {
-  border-color: #fecdca;
-  color: #b42318;
-}
-
-.time-management-group-button.danger:hover {
-  background: #fef3f2;
+  color: var(--iws-danger);
+  border-color: var(--iws-danger-border);
 }
 
 .time-management-group-button:disabled {
-  opacity: 0.55;
+  opacity: .55;
   cursor: not-allowed;
 }
 
 .time-management-group-meta {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 12px;
-  padding-top: 12px;
-  border-top: 1px solid #f0f2f5;
-}
-
-.time-management-group-meta strong {
-  color: #344054;
+  width: 100%;
+  margin: 0;
+  color: var(--iws-muted);
   font-size: 13px;
-}
-
-.time-management-group-meta span {
-  color: #667085;
-  font-size: 12px;
 }
 
 .time-management-group-error {
-  margin-top: 10px;
-  color: #b42318;
-  font-size: 13px;
+  width: 100%;
+  margin-top: 8px;
+  color: var(--iws-danger);
+  font-size: 12px;
   font-weight: 600;
 }
-
 
 /* MODAL */
 
@@ -163,7 +92,8 @@
   align-items: center;
   justify-content: center;
   padding: 24px;
-  background: rgba(16, 24, 40, 0.55);
+  background: rgba(1, 20, 32, .62);
+  backdrop-filter: blur(4px);
 }
 
 .time-management-group-modal {
@@ -172,9 +102,23 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  border: 1px solid var(--iws-border);
   border-radius: 16px;
-  background: #ffffff;
-  box-shadow: 0 24px 64px rgba(16, 24, 40, 0.2);
+  background: var(--iws-surface);
+  color: var(--iws-ink);
+  box-shadow: var(--iws-shadow);
+  animation: timeGroupModalIn .18s ease-out;
+}
+
+@keyframes timeGroupModalIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 .time-management-group-modal-header {
@@ -183,28 +127,44 @@
   justify-content: space-between;
   gap: 18px;
   padding: 22px 24px 16px;
-  border-bottom: 1px solid #eaecf0;
+  border-bottom: 1px solid var(--iws-border);
 }
 
 .time-management-group-modal-header h2 {
   margin: 0;
-  color: #101828;
+  color: var(--iws-navy);
+  font-family: var(--iws-font-heading);
   font-size: 20px;
+  font-weight: 700;
 }
 
 .time-management-group-modal-header p {
   margin: 6px 0 0;
-  color: #667085;
-  font-size: 14px;
+  color: var(--iws-muted);
+  font-size: 12px;
+  line-height: 1.6;
 }
 
 .time-management-group-modal-close {
-  border: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 auto;
+  border: 1px solid transparent;
+  border-radius: 8px;
   background: transparent;
-  color: #667085;
-  font-size: 26px;
+  color: var(--iws-muted);
+  font-size: 24px;
   line-height: 1;
   cursor: pointer;
+}
+
+.time-management-group-modal-close:hover {
+  border-color: var(--iws-border);
+  background: var(--iws-canvas);
+  color: var(--iws-ink);
 }
 
 .time-management-group-modal-body {
@@ -212,30 +172,41 @@
   padding: 20px 24px;
 }
 
+/* NOME DO DEPARTAMENTO */
+
 .time-management-group-name {
   display: grid;
   gap: 7px;
-  margin-bottom: 18px;
+  margin-bottom: 20px;
 }
 
 .time-management-group-name label {
-  color: #344054;
-  font-size: 13px;
+  color: var(--iws-ink);
+  font-size: 12px;
   font-weight: 700;
 }
 
 .time-management-group-name input {
-  min-height: 42px;
+  width: 100%;
+  min-height: 40px;
+  box-sizing: border-box;
   padding: 0 12px;
-  border: 1px solid #d0d5dd;
+  border: 1px solid var(--iws-border);
   border-radius: 9px;
   outline: none;
+  background: var(--iws-surface);
+  color: var(--iws-ink);
+  font-family: var(--iws-font-body);
+  font-size: 12px;
+  transition: border-color .15s ease, box-shadow .15s ease;
 }
 
 .time-management-group-name input:focus {
-  border-color: #1570ef;
-  box-shadow: 0 0 0 3px rgba(21, 112, 239, 0.08);
+  border-color: var(--iws-turquoise);
+  box-shadow: 0 0 0 3px rgba(49, 172, 193, .13);
 }
+
+/* MEMBROS */
 
 .time-management-group-members-title {
   display: flex;
@@ -246,13 +217,14 @@
 }
 
 .time-management-group-members-title strong {
-  color: #344054;
-  font-size: 14px;
+  color: var(--iws-ink);
+  font-size: 13px;
+  font-weight: 700;
 }
 
 .time-management-group-members-title span {
-  color: #667085;
-  font-size: 12px;
+  color: var(--iws-muted);
+  font-size: 11px;
 }
 
 .time-management-group-members {
@@ -268,383 +240,175 @@
   align-items: center;
   gap: 10px;
   padding: 10px 12px;
-  border: 1px solid #eaecf0;
-  border-radius: 10px;
+  border: 1px solid var(--iws-border);
+  border-radius: 9px;
+  background: var(--iws-surface);
   cursor: pointer;
+  transition: background .15s ease, border-color .15s ease;
 }
 
 .time-management-group-member:hover {
-  background: #f9fafb;
+  border-color: var(--iws-info-border);
+  background: var(--iws-info-bg);
 }
 
 .time-management-group-member input {
   width: 16px;
   height: 16px;
+  flex: 0 0 auto;
+  margin: 0;
+  accent-color: var(--iws-turquoise);
+  cursor: pointer;
 }
 
 .time-management-group-member span {
-  color: #344054;
-  font-size: 14px;
+  color: var(--iws-ink);
+  font-size: 12px;
+  font-weight: 500;
 }
 
 .time-management-group-empty {
   padding: 18px;
-  border: 1px dashed #d0d5dd;
+  border: 1px dashed var(--iws-border);
   border-radius: 10px;
-  color: #667085;
-  font-size: 13px;
+  color: var(--iws-muted);
+  font-size: 12px;
   text-align: center;
 }
+
+/* RODAPÉ DO MODAL */
 
 .time-management-group-modal-actions {
   display: flex;
   justify-content: flex-end;
   gap: 10px;
   padding: 16px 24px 22px;
-  border-top: 1px solid #eaecf0;
+  border-top: 1px solid var(--iws-border);
 }
-
 
 /* DARK MODE */
 
-body.dark-mode .time-management-groups-bar {
-  border-color: #344054;
-  background: #1d2939;
+html.dark .time-management-groups-bar {
+  border-color: var(--iws-border);
+  background: var(--iws-surface);
 }
 
-body.dark-mode .time-management-group-kicker {
-  color: #84caff;
+html.dark .time-management-group-button {
+  border-color: var(--iws-border);
+  background: var(--iws-canvas);
+  color: var(--iws-ink);
 }
 
-body.dark-mode .time-management-groups-heading h3,
-body.dark-mode .time-management-group-field label,
-body.dark-mode .time-management-group-meta strong {
-  color: #f2f4f7;
+html.dark .time-management-group-button:hover:not(:disabled) {
+  border-color: var(--iws-turquoise);
+  background: var(--iws-info-bg);
 }
 
-body.dark-mode .time-management-groups-heading p,
-body.dark-mode .time-management-group-meta span {
-  color: #98a2b3;
+html.dark .time-management-group-button.primary {
+  border-color: var(--iws-turquoise);
+  background: var(--iws-turquoise);
+  color: #071e2d;
 }
 
-body.dark-mode .time-management-group-field select {
-  border-color: #475467;
-  background: #101828;
-  color: #f2f4f7;
+html.dark .time-management-group-button.primary:hover:not(:disabled) {
+  border-color: #57c2d3;
+  background: #57c2d3;
 }
 
-body.dark-mode .time-management-group-button {
-  border-color: #475467;
-  background: #101828;
-  color: #eaecf0;
+html.dark .time-management-group-button.danger {
+  color: var(--iws-danger);
+  border-color: var(--iws-danger-border);
 }
 
-body.dark-mode .time-management-group-button:hover {
-  background: #344054;
+html.dark .time-management-group-modal {
+  background: var(--iws-surface);
+  border-color: var(--iws-border);
 }
 
-body.dark-mode .time-management-group-button.primary {
-  border-color: #0b66b2;
-  background: #0b66b2;
-  color: #ffffff;
+html.dark .time-management-group-modal-header,
+html.dark .time-management-group-modal-actions {
+  border-color: var(--iws-border);
 }
 
-body.dark-mode .time-management-group-button.danger {
-  color: #fda29b;
+html.dark .time-management-group-modal-header h2 {
+  color: var(--iws-ink);
 }
 
-body.dark-mode .time-management-group-meta {
-  border-color: #344054;
+html.dark .time-management-group-modal-header p,
+html.dark .time-management-group-members-title span {
+  color: var(--iws-muted);
 }
 
-body.dark-mode .time-management-group-modal {
-  background: #101828;
+html.dark .time-management-group-name label,
+html.dark .time-management-group-members-title strong,
+html.dark .time-management-group-member span {
+  color: var(--iws-ink);
 }
 
-body.dark-mode .time-management-group-modal-header,
-body.dark-mode .time-management-group-modal-actions {
-  border-color: #344054;
+html.dark .time-management-group-name input {
+  border-color: var(--iws-border);
+  background: var(--iws-canvas);
+  color: var(--iws-ink);
 }
 
-body.dark-mode .time-management-group-modal-header h2,
-body.dark-mode .time-management-group-members-title strong,
-body.dark-mode .time-management-group-member span,
-body.dark-mode .time-management-group-name label {
-  color: #f2f4f7;
+html.dark .time-management-group-member {
+  border-color: var(--iws-border);
+  background: var(--iws-surface);
 }
 
-body.dark-mode .time-management-group-modal-header p,
-body.dark-mode .time-management-group-members-title span {
-  color: #98a2b3;
+html.dark .time-management-group-member:hover {
+  border-color: var(--iws-info-border);
+  background: var(--iws-info-bg);
 }
 
-body.dark-mode .time-management-group-name input {
-  border-color: #475467;
-  background: #1d2939;
-  color: #f2f4f7;
+html.dark .time-management-group-empty {
+  border-color: var(--iws-border);
+  color: var(--iws-muted);
 }
 
-body.dark-mode .time-management-group-member {
-  border-color: #344054;
-}
+/* RESPONSIVIDADE */
 
-body.dark-mode .time-management-group-member:hover {
-  background: #1d2939;
-}
-
-body.dark-mode .time-management-group-empty {
-  border-color: #475467;
-  color: #98a2b3;
-}
-
-
-@media (max-width: 900px) {
-  .time-management-group-controls {
-    grid-template-columns:
-      1fr
-      auto
-      auto;
+@media (max-width: 720px) {
+  .time-management-groups-bar {
+    align-items: stretch;
   }
 
   .time-management-group-field {
-    grid-column:
-      1 / -1;
-  }
-}
-
-
-@media (max-width: 640px) {
-  .time-management-group-controls {
-    grid-template-columns:
-      1fr;
+    min-width: 100%;
   }
 
-  .time-management-group-button {
+  .time-management-group-actions,
+  .time-management-group-actions .time-management-group-button {
     width: 100%;
-  }
-
-  .time-management-group-meta {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 3px;
   }
 
   .time-management-group-modal-overlay {
     padding: 12px;
   }
-}
 
-
-/* CONSULTA COMPACTA */
-
-.time-management-groups-bar,
-.time-management-groups-heading,
-.time-management-group-controls,
-.time-management-group-meta {
-  display: none;
-}
-
-.time-management-search-row {
-  display: grid;
-  grid-template-columns:
-    minmax(190px, 1.05fr)
-    minmax(170px, 0.9fr)
-    minmax(170px, 0.9fr)
-    auto;
-  align-items: end;
-  gap: 12px;
-  margin-top: 20px;
-}
-
-.time-management-search-field {
-  min-width: 0;
-}
-
-.time-management-search-field label {
-  display: block;
-  margin-bottom: 7px;
-  color: #344054;
-  font-size: 13px;
-  font-weight: 700;
-}
-
-.time-management-search-field select,
-.time-management-search-field input,
-.time-management-search-button {
-  height: 42px;
-  box-sizing: border-box;
-}
-
-.time-management-search-field select,
-.time-management-search-field input {
-  width: 100%;
-  padding: 0 12px;
-  border: 1px solid #d0d5dd;
-  border-radius: 10px;
-  background: #ffffff;
-  color: #344054;
-  outline: none;
-}
-
-.time-management-search-field select:focus,
-.time-management-search-field input:focus {
-  border-color: #1570ef;
-  box-shadow: 0 0 0 3px rgba(21, 112, 239, 0.08);
-}
-
-.time-management-search-button {
-  min-width: 112px;
-  padding: 0 20px;
-  border-radius: 10px;
-}
-
-.time-management-query-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  margin-top: 13px;
-}
-
-.time-management-shortcuts,
-.time-management-department-actions {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 7px;
-}
-
-.time-management-shortcuts > span {
-  margin-right: 2px;
-  color: #667085;
-  font-size: 12px;
-  font-weight: 700;
-}
-
-.time-management-shortcuts button,
-.time-management-department-manage {
-  min-height: 32px;
-  padding: 0 11px;
-  border: 1px solid #d0d5dd;
-  border-radius: 8px;
-  background: #ffffff;
-  color: #475467;
-  font-size: 12px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.time-management-shortcuts button:hover,
-.time-management-department-manage:hover {
-  border-color: #98a2b3;
-  background: #f9fafb;
-}
-
-.time-management-shortcuts button:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
-}
-
-.time-management-department-manage {
-  color: #0b66b2;
-}
-
-.time-management-department-manage.danger {
-  border-color: #fecdca;
-  color: #b42318;
-}
-
-.time-management-department-manage.danger:hover {
-  background: #fef3f2;
-}
-
-.time-management-department-meta {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 12px;
-  padding: 10px 12px;
-  border-radius: 9px;
-  background: #f8fafc;
-}
-
-.time-management-department-meta strong {
-  color: #344054;
-  font-size: 12px;
-}
-
-.time-management-department-meta span {
-  color: #667085;
-  font-size: 12px;
-}
-
-.time-management-table-actions {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-body.dark-mode .time-management-search-field label,
-body.dark-mode .time-management-department-meta strong {
-  color: #f2f4f7;
-}
-
-body.dark-mode .time-management-search-field select,
-body.dark-mode .time-management-search-field input,
-body.dark-mode .time-management-shortcuts button,
-body.dark-mode .time-management-department-manage {
-  border-color: #475467;
-  background: #101828;
-  color: #eaecf0;
-}
-
-body.dark-mode .time-management-shortcuts > span,
-body.dark-mode .time-management-department-meta span {
-  color: #98a2b3;
-}
-
-body.dark-mode .time-management-department-meta {
-  background: #101828;
-}
-
-@media (max-width: 1000px) {
-  .time-management-search-row {
-    grid-template-columns: 1fr 1fr;
+  .time-management-group-modal {
+    max-height: calc(100vh - 24px);
   }
 
-  .time-management-search-button {
-    width: 100%;
+  .time-management-group-modal-header {
+    padding: 18px 18px 14px;
   }
 
-  .time-management-query-footer {
-    align-items: flex-start;
-    flex-direction: column;
+  .time-management-group-modal-body {
+    padding: 18px;
+  }
+
+  .time-management-group-modal-actions {
+    padding: 14px 18px 18px;
+  }
+
+  .time-management-group-modal-actions .time-management-group-button {
+    flex: 1;
   }
 }
 
-@media (max-width: 640px) {
-  .time-management-search-row {
-    grid-template-columns: 1fr;
-  }
-
-  .time-management-shortcuts,
-  .time-management-department-actions {
-    width: 100%;
-  }
-
-  .time-management-shortcuts button,
-  .time-management-department-manage {
-    flex: 1 1 auto;
-  }
-
-  .time-management-department-meta {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 3px;
-  }
-
-  .time-management-table-actions {
-    align-items: flex-end;
-    flex-direction: column;
+@media (prefers-reduced-motion: reduce) {
+  .time-management-group-modal {
+    animation: none;
   }
 }

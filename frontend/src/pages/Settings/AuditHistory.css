@@ -1,9 +1,19 @@
+
+/* =========================================================
+   HISTÓRICO DE ALTERAÇÕES
+   Identidade visual IWS
+   ========================================================= */
+
 .audit-card {
     overflow: hidden;
-    background: #ffffff;
+    background: var(--iws-surface);
+    border: 1px solid var(--iws-border);
     border-radius: 15px;
-    box-shadow: 0 5px 16px rgba(0, 0, 0, 0.06);
+    box-shadow: var(--iws-shadow-soft);
+    color: var(--iws-ink);
 }
+
+/* HEADER */
 
 .audit-header {
     padding: 20px;
@@ -11,7 +21,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 20px;
-    border-bottom: 1px solid #edf0f3;
+    border-bottom: 1px solid var(--iws-border);
 }
 
 .audit-title,
@@ -24,6 +34,7 @@
 
 .audit-title {
     gap: 12px;
+    min-width: 0;
 }
 
 .audit-title-icon {
@@ -34,25 +45,31 @@
     justify-content: center;
     flex-shrink: 0;
     border-radius: 10px;
-    background: #eaf3fb;
-    color: #01273E;
+    background: var(--iws-info-bg);
+    color: var(--iws-info);
 }
 
 .audit-title h2 {
     margin: 0;
-    color: #263238;
-    font-size: 18px;
+    color: var(--iws-navy);
+    font-size: 17px;
+    font-weight: 750;
 }
 
 .audit-title p {
-    margin: 4px 0 0;
-    color: #8a939d;
-    font-size: 12px;
+    margin: 5px 0 0;
+    color: var(--iws-muted);
+    font-size: 11px;
+    line-height: 1.5;
 }
+
+/* AÇÕES DO HEADER */
 
 .audit-header-actions {
     gap: 10px;
 }
+
+/* PESQUISA */
 
 .audit-search {
     width: 260px;
@@ -60,57 +77,81 @@
     gap: 8px;
     padding: 0 12px;
     box-sizing: border-box;
-    border: 1px solid #dce3e8;
+    border: 1px solid var(--iws-border);
     border-radius: 9px;
-    color: #84919c;
+    background: var(--iws-canvas);
+    color: var(--iws-muted);
+    transition: .2s ease;
 }
 
 .audit-search:focus-within {
-    border-color: #01273E;
-    color: #01273E;
+    border-color: var(--iws-turquoise);
+    background: var(--iws-surface);
+    color: var(--iws-turquoise);
+    box-shadow: 0 0 0 3px rgba(49, 172, 193, .10);
 }
 
 .audit-search input {
     width: 100%;
     height: 100%;
+    min-width: 0;
     border: 0;
     outline: 0;
     background: transparent;
-    font-size: 13px;
+    color: var(--iws-ink);
+    font-family: var(--iws-font-body);
+    font-size: 11px;
 }
+
+.audit-search input::placeholder {
+    color: var(--iws-muted);
+    opacity: .75;
+}
+
+/* ATUALIZAR */
 
 .audit-refresh {
     height: 40px;
     padding: 0 13px;
     justify-content: center;
     gap: 6px;
-    border: 1px solid #cbd9e4;
+    border: 1px solid var(--iws-border);
     border-radius: 9px;
-    background: #ffffff;
-    color: #01273E;
-    font-size: 12px;
+    background: var(--iws-surface);
+    color: var(--iws-navy);
+    font-family: var(--iws-font-body);
+    font-size: 11px;
     font-weight: 700;
+    white-space: nowrap;
     cursor: pointer;
+    transition: .2s ease;
 }
 
 .audit-refresh:hover:not(:disabled) {
-    background: #eef6fd;
+    background: var(--iws-info-bg);
+    border-color: var(--iws-info-border);
+    color: var(--iws-info);
 }
 
 .audit-refresh:disabled {
     cursor: wait;
-    opacity: 0.6;
+    opacity: .55;
 }
+
+/* ERRO */
 
 .audit-error {
     margin: 15px 20px 0;
-    padding: 10px 12px;
-    border: 1px solid #ffd2d2;
-    border-radius: 8px;
-    background: #fff1f1;
-    color: #c62828;
-    font-size: 12px;
+    padding: 11px 13px;
+    border: 1px solid var(--iws-danger-border);
+    border-radius: 9px;
+    background: var(--iws-danger-bg);
+    color: var(--iws-danger);
+    font-size: 11px;
+    line-height: 1.5;
 }
+
+/* TABELA */
 
 .audit-table-container {
     overflow-x: auto;
@@ -119,35 +160,47 @@
 .audit-table {
     width: 100%;
     border-collapse: collapse;
+    text-align: left;
 }
 
 .audit-table th {
     padding: 12px 18px;
-    background: #f8fafc;
-    color: #7b8791;
+    background: var(--iws-canvas);
+    color: var(--iws-muted);
     font-size: 10px;
+    font-weight: 750;
     text-align: left;
     text-transform: uppercase;
-    letter-spacing: 0.4px;
+    letter-spacing: .5px;
+    white-space: nowrap;
 }
 
 .audit-table td {
     padding: 14px 18px;
-    border-top: 1px solid #eff2f4;
-    color: #3d4852;
-    font-size: 12px;
+    border-top: 1px solid var(--iws-border);
+    color: var(--iws-ink);
+    font-size: 11px;
     vertical-align: top;
 }
 
-.audit-table tbody tr:hover {
-    background: #fbfcfd;
+.audit-table tbody tr {
+    transition: background .15s ease;
 }
+
+.audit-table tbody tr:hover {
+    background: var(--iws-canvas);
+}
+
+/* DATA */
 
 .audit-date {
     min-width: 125px;
-    color: #687580;
+    color: var(--iws-muted);
     white-space: nowrap;
+    font-variant-numeric: tabular-nums;
 }
+
+/* USUÁRIO E ENTIDADE */
 
 .audit-user,
 .audit-entity {
@@ -159,58 +212,74 @@
 
 .audit-user strong,
 .audit-entity strong {
-    color: #263238;
-    font-size: 12px;
+    color: var(--iws-ink);
+    font-size: 11px;
+    font-weight: 700;
 }
 
 .audit-user span,
 .audit-entity span {
-    color: #89949d;
+    color: var(--iws-muted);
     font-size: 10px;
 }
 
+/* AÇÕES */
+
 .audit-action {
     display: inline-flex;
+    align-items: center;
     padding: 5px 9px;
+    border: 1px solid transparent;
     border-radius: 20px;
-    background: #eef2f5;
-    color: #65717b;
+    background: var(--iws-canvas);
+    color: var(--iws-muted);
     font-size: 10px;
-    font-weight: 800;
+    font-weight: 750;
     white-space: nowrap;
 }
 
 .audit-action-criar,
 .audit-action-reabrir {
-    background: #eaf7ec;
-    color: #2e7d32;
+    background: var(--iws-success-bg);
+    border-color: var(--iws-success-border);
+    color: var(--iws-success);
 }
 
 .audit-action-editar,
 .audit-action-redefinir_senha {
-    background: #eaf3fb;
-    color: #01273E;
+    background: var(--iws-info-bg);
+    border-color: var(--iws-info-border);
+    color: var(--iws-info);
 }
 
 .audit-action-concluir {
-    background: #fff2e7;
-    color: #c45d00;
+    background: rgba(253, 185, 19, .12);
+    border-color: rgba(253, 185, 19, .24);
+    color: #946500;
 }
 
 .audit-action-excluir {
-    background: #fff1f0;
-    color: #b42318;
+    background: var(--iws-danger-bg);
+    border-color: var(--iws-danger-border);
+    color: var(--iws-danger);
 }
+
+/* DETALHES */
 
 .audit-details {
     min-width: 105px;
 }
 
 .audit-details summary {
-    color: #01273E;
-    font-size: 11px;
-    font-weight: 700;
+    color: var(--iws-info);
+    font-size: 10px;
+    font-weight: 750;
     cursor: pointer;
+    transition: color .2s ease;
+}
+
+.audit-details summary:hover {
+    color: var(--iws-turquoise);
 }
 
 .audit-details-content {
@@ -228,9 +297,10 @@
 .audit-details-content strong {
     display: block;
     margin-bottom: 5px;
-    color: #56616c;
+    color: var(--iws-muted);
     font-size: 10px;
     text-transform: uppercase;
+    letter-spacing: .3px;
 }
 
 .audit-details-content pre {
@@ -238,25 +308,46 @@
     margin: 0;
     padding: 10px;
     overflow: auto;
-    border: 1px solid #e1e7ec;
+    border: 1px solid var(--iws-border);
     border-radius: 8px;
-    background: #f7f9fb;
-    color: #344054;
+    background: var(--iws-canvas);
+    color: var(--iws-ink);
     font: 10px/1.5 Consolas, monospace;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
 }
 
 .audit-no-details {
-    color: #98a2ad;
+    color: var(--iws-muted);
+    opacity: .7;
 }
+
+/* VAZIO */
 
 .audit-empty {
     padding: 35px;
-    color: #8a939d;
-    font-size: 13px;
+    color: var(--iws-muted);
+    font-size: 12px;
     text-align: center;
 }
+
+/* =========================================================
+   MODO ESCURO
+   ========================================================= */
+
+html.dark .audit-title h2 {
+    color: var(--iws-ink);
+}
+
+html.dark .audit-action-concluir {
+    background: rgba(253, 185, 19, .12);
+    border-color: rgba(253, 185, 19, .22);
+    color: #F5CB69;
+}
+
+/* =========================================================
+   RESPONSIVIDADE
+   ========================================================= */
 
 @media (max-width: 900px) {
     .audit-header {
@@ -264,187 +355,38 @@
         flex-direction: column;
     }
 
-    .audit-header-actions,
-    .audit-search {
+    .audit-header-actions {
         width: 100%;
     }
 
     .audit-search {
         flex: 1;
+        width: auto;
     }
 }
 
 @media (max-width: 560px) {
+    .audit-header {
+        padding: 16px;
+    }
+
     .audit-header-actions {
         align-items: stretch;
         flex-direction: column;
+    }
+
+    .audit-search,
+    .audit-refresh {
+        width: 100%;
     }
 
     .audit-details-content {
         width: 70vw;
         grid-template-columns: 1fr;
     }
-}
 
-/* =========================
-   MODO NOTURNO
-   ========================= */
-
-html.dark .audit-card {
-    background: #162131;
-
-    box-shadow:
-        0 5px 16px
-        rgba(0, 0, 0, .20);
-}
-
-html.dark .audit-header {
-    border-bottom-color: #263548;
-}
-
-html.dark .audit-title-icon {
-    background: rgba(59, 130, 246, .12);
-    color: #60A5FA;
-}
-
-html.dark .audit-title h2 {
-    color: #F1F5F9;
-}
-
-html.dark .audit-title p {
-    color: #94A3B8;
-}
-
-
-/* BUSCA */
-
-html.dark .audit-search {
-    background: #1E293B;
-    border-color: #334155;
-    color: #94A3B8;
-}
-
-html.dark .audit-search:focus-within {
-    border-color: #60A5FA;
-    color: #60A5FA;
-}
-
-html.dark .audit-search input {
-    color: #F1F5F9;
-}
-
-html.dark .audit-search input::placeholder {
-    color: #7C8CA1;
-}
-
-
-/* ATUALIZAR */
-
-html.dark .audit-refresh {
-    background: #1E293B;
-    border-color: #334155;
-    color: #60A5FA;
-}
-
-html.dark .audit-refresh:hover:not(:disabled) {
-    background: #223249;
-    border-color: #60A5FA;
-}
-
-
-/* ERRO */
-
-html.dark .audit-error {
-    border-color: rgba(239, 68, 68, .28);
-    background: rgba(239, 68, 68, .10);
-    color: #FCA5A5;
-}
-
-
-/* TABELA */
-
-html.dark .audit-table th {
-    background: #151F2E;
-    color: #94A3B8;
-}
-
-html.dark .audit-table td {
-    border-top-color: #263548;
-    color: #CBD5E1;
-}
-
-html.dark .audit-table tbody tr:hover {
-    background: #1B2737;
-}
-
-html.dark .audit-date {
-    color: #94A3B8;
-}
-
-
-/* USUÁRIO / ENTIDADE */
-
-html.dark .audit-user strong,
-html.dark .audit-entity strong {
-    color: #E2E8F0;
-}
-
-html.dark .audit-user span,
-html.dark .audit-entity span {
-    color: #7C8CA1;
-}
-
-
-/* AÇÕES */
-
-html.dark .audit-action {
-    background: #263548;
-    color: #CBD5E1;
-}
-
-html.dark .audit-action-criar,
-html.dark .audit-action-reabrir {
-    background: rgba(34, 197, 94, .10);
-    color: #86EFAC;
-}
-
-html.dark .audit-action-editar,
-html.dark .audit-action-redefinir_senha {
-    background: rgba(59, 130, 246, .12);
-    color: #60A5FA;
-}
-
-html.dark .audit-action-concluir {
-    background: rgba(245, 130, 32, .10);
-    color: #FB923C;
-}
-
-html.dark .audit-action-excluir {
-    background: rgba(239, 68, 68, .10);
-    color: #F87171;
-}
-
-
-/* DETALHES */
-
-html.dark .audit-details summary {
-    color: #60A5FA;
-}
-
-html.dark .audit-details-content strong {
-    color: #CBD5E1;
-}
-
-html.dark .audit-details-content pre {
-    background: #111C2B;
-    border-color: #334155;
-    color: #CBD5E1;
-}
-
-html.dark .audit-no-details {
-    color: #64748B;
-}
-
-html.dark .audit-empty {
-    color: #94A3B8;
+    .audit-error {
+        margin-right: 16px;
+        margin-left: 16px;
+    }
 }

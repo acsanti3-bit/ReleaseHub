@@ -1,75 +1,110 @@
-.kpi-card{
 
-    background:#FFF;
+/* =========================
+   CARD DE INDICADOR
+   ========================= */
 
-    border-radius:16px;
+.kpi-card {
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 22px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
 
-    padding:24px;
+    background: var(--iws-surface);
+    border: 1px solid var(--iws-border);
+    border-top: 6px solid var(--iws-turquoise);
+    border-radius: 14px;
 
-    box-shadow:0 8px 20px rgba(0,0,0,.08);
+    box-shadow: var(--iws-shadow-soft);
 
-    display:flex;
-
-    flex-direction:column;
-
-    gap:10px;
-
-    transition:.2s;
-
+    transition:
+        transform .2s ease,
+        box-shadow .2s ease,
+        background .2s ease,
+        border-color .2s ease;
 }
 
-.kpi-card:hover{
-
-    transform:translateY(-3px);
-
-    box-shadow:0 12px 28px rgba(0,0,0,.12);
-
-}
-
-.kpi-title{
-
-    color:#777;
-
-    font-size:14px;
-
-    text-transform:uppercase;
-
-    font-weight:600;
-
-}
-
-.kpi-value{
-
-    color:#01273E;
-
-    font-size:42px;
-
-    font-weight:700;
-
+.kpi-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--iws-shadow);
 }
 
 /* =========================
-   MODO NOTURNO
+   TÍTULO
+   ========================= */
+
+.kpi-title {
+    color: var(--iws-muted);
+    font-family: var(--iws-font-body);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .045em;
+    text-transform: uppercase;
+    line-height: 1.4;
+}
+
+/* =========================
+   VALOR
+   ========================= */
+
+.kpi-value {
+    color: var(--iws-navy);
+    font-family: var(--iws-font-heading);
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 1.15;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+/* =========================
+   MODO ESCURO
    ========================= */
 
 html.dark .kpi-card {
-    background: #162131;
-
-    box-shadow:
-        0 8px 20px
-        rgba(0, 0, 0, .22);
+    background: var(--iws-surface);
+    border-color: var(--iws-border);
+    box-shadow: var(--iws-shadow-soft);
 }
 
 html.dark .kpi-card:hover {
-    box-shadow:
-        0 12px 28px
-        rgba(0, 0, 0, .30);
+    box-shadow: var(--iws-shadow);
 }
 
 html.dark .kpi-title {
-    color: #94A3B8;
+    color: var(--iws-muted);
 }
 
 html.dark .kpi-value {
-    color: #60A5FA;
+    color: var(--iws-turquoise);
+}
+
+/* =========================
+   RESPONSIVIDADE
+   ========================= */
+
+@media (max-width: 768px) {
+    .kpi-card {
+        padding: 18px 20px;
+    }
+
+    .kpi-value {
+        font-size: 34px;
+    }
+}
+
+@media (max-width: 480px) {
+    .kpi-card {
+        padding: 16px;
+        gap: 8px;
+    }
+
+    .kpi-title {
+        font-size: 11px;
+    }
+
+    .kpi-value {
+        font-size: 30px;
+    }
 }

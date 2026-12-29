@@ -2460,3 +2460,644 @@ html.dark
 .compatibility-readme-modal-footer button {
   font-size: 11px;
 }
+
+
+/* =========================================================
+   COMPATIBILIDADE | PADRONIZAÇÃO VISUAL IWS
+   Manter este bloco no final do Compatibility.css
+   ========================================================= */
+
+/* PÁGINA */
+
+.compatibility-page {
+  gap: 18px;
+  padding: 0;
+}
+
+.compatibility-page-header {
+  border-bottom-color: var(--iws-border);
+}
+
+.compatibility-page-header h1 {
+  color: var(--iws-navy);
+}
+
+.compatibility-page-header p {
+  color: var(--iws-muted);
+}
+
+/* BOTÕES */
+
+.compatibility-wiki-button,
+.compatibility-global-action,
+.compatibility-readme-button {
+  background: var(--iws-info-bg);
+  border-color: var(--iws-info-border);
+  color: var(--iws-navy);
+}
+
+.compatibility-wiki-button:hover,
+.compatibility-global-action:hover,
+.compatibility-readme-button:hover,
+.compatibility-readme-button-active {
+  background: var(--iws-info-bg);
+  border-color: var(--iws-turquoise);
+}
+
+.compatibility-edit-button,
+.compatibility-save-button,
+.compatibility-new-version button,
+.compatibility-add-row button {
+  background: var(--iws-navy);
+  border-color: var(--iws-navy);
+}
+
+.compatibility-refresh-button {
+  background: var(--iws-turquoise);
+  border-color: var(--iws-turquoise);
+}
+
+.compatibility-cancel-button {
+  background: var(--iws-surface);
+  border-color: var(--iws-border);
+  color: var(--iws-ink);
+}
+
+/* FEEDBACK */
+
+.compatibility-feedback-sucesso {
+  background: var(--iws-success-bg);
+  border-color: var(--iws-success-border);
+  color: var(--iws-success);
+}
+
+.compatibility-feedback-erro {
+  background: var(--iws-danger-bg);
+  border-color: var(--iws-danger-border);
+  color: var(--iws-danger);
+}
+
+/* INFORMAÇÕES */
+
+.compatibility-info {
+  background: var(--iws-info-bg);
+  border-color: var(--iws-info-border);
+  color: var(--iws-info);
+}
+
+.compatibility-info span {
+  color: var(--iws-muted);
+}
+
+/* CONFIGURAÇÃO GERAL */
+
+.compatibility-global-card,
+.compatibility-release-context,
+.compatibility-view-card {
+  background: var(--iws-surface);
+  border-color: var(--iws-border);
+  box-shadow: var(--iws-shadow-soft);
+}
+
+.compatibility-global-icon {
+  background: var(--iws-info-bg);
+  color: var(--iws-navy);
+}
+
+.compatibility-global-content > strong {
+  color: var(--iws-ink);
+}
+
+.compatibility-global-content > span,
+.compatibility-release-context-eyebrow,
+.compatibility-release-context-details,
+.compatibility-view-title p {
+  color: var(--iws-muted);
+}
+
+.compatibility-global-content > small,
+.compatibility-release-context-details strong {
+  color: var(--iws-navy);
+}
+
+/* CONTEXTO DA RELEASE */
+
+.compatibility-release-accent {
+  background: var(--iws-turquoise);
+}
+
+.compatibility-release-context-title-row h2,
+.compatibility-view-title h2 {
+  color: var(--iws-ink);
+}
+
+.compatibility-release-switcher {
+  background: var(--iws-canvas);
+  border-color: var(--iws-border);
+}
+
+.compatibility-release-switcher label {
+  color: var(--iws-muted);
+}
+
+.compatibility-release-switcher select {
+  background: var(--iws-surface);
+  border-color: var(--iws-border);
+  color: var(--iws-ink);
+}
+
+.compatibility-release-switcher select:focus {
+  border-color: var(--iws-turquoise);
+  box-shadow: 0 0 0 3px rgba(49, 172, 193, .13);
+}
+
+.compatibility-status-active {
+  background: var(--iws-success-bg);
+  color: var(--iws-success);
+}
+
+.compatibility-status-closed {
+  background: var(--iws-canvas);
+  color: var(--iws-muted);
+}
+
+/* VISUALIZAÇÃO DAS VERSÕES */
+
+.compatibility-view-heading-row {
+  background: var(--iws-surface);
+  border-bottom-color: var(--iws-border);
+}
+
+.compatibility-view-item {
+  background: var(--iws-surface);
+  border-color: var(--iws-border);
+}
+
+.compatibility-view-item:hover {
+  background: var(--iws-canvas);
+}
+
+.compatibility-view-item strong {
+  color: var(--iws-muted);
+}
+
+.compatibility-view-item span {
+  color: var(--iws-navy);
+}
+
+/* LEIA-ME */
+
+.compatibility-readme-wrapper {
+  background: var(--iws-canvas);
+  border-color: var(--iws-border);
+}
+
+.compatibility-readme-modern,
+.compatibility-readme-table,
+.compatibility-readme-notes {
+  background: var(--iws-surface);
+  border-color: var(--iws-border);
+}
+
+.compatibility-readme-title {
+  color: var(--iws-navy);
+}
+
+.compatibility-readme-title strong {
+  color: var(--iws-ink);
+}
+
+.compatibility-readme-title span,
+.compatibility-readme-notes p,
+.compatibility-readme-path {
+  color: var(--iws-muted);
+}
+
+.compatibility-readme-release-label {
+  background: var(--iws-info-bg);
+  color: var(--iws-info);
+}
+
+.compatibility-readme-section h3 {
+  color: var(--iws-muted);
+}
+
+.compatibility-readme-row,
+.compatibility-readme-path {
+  border-color: var(--iws-border);
+}
+
+.compatibility-readme-app strong {
+  color: var(--iws-ink);
+}
+
+.compatibility-readme-app span {
+  color: var(--iws-navy);
+}
+
+.compatibility-readme-alert {
+  background: var(--iws-warning-bg, #fff8f1);
+  color: var(--iws-warning, #74421b);
+}
+
+/* MODAIS */
+
+.compatibility-modal,
+.compatibility-readme-modal {
+  background: var(--iws-surface);
+  border-color: var(--iws-border);
+  box-shadow: var(--iws-shadow);
+}
+
+.compatibility-modal-header,
+.compatibility-readme-modal-header {
+  background: var(--iws-surface);
+  border-color: var(--iws-border);
+}
+
+.compatibility-modal-header h2,
+.compatibility-readme-modal-title h2 {
+  color: var(--iws-ink);
+}
+
+.compatibility-modal-header p,
+.compatibility-modal-close,
+.compatibility-readme-modal-title span,
+.compatibility-readme-modal-title p {
+  color: var(--iws-muted);
+}
+
+.compatibility-modal-footer,
+.compatibility-readme-modal-footer {
+  background: var(--iws-canvas);
+  border-color: var(--iws-border);
+}
+
+.compatibility-modal-guidance {
+  background: var(--iws-info-bg);
+  border-color: var(--iws-info-border);
+  color: var(--iws-info);
+}
+
+.compatibility-redmine-warning {
+  background: var(--iws-danger-bg);
+  border-color: var(--iws-danger-border);
+  color: var(--iws-danger);
+}
+
+/* EDITOR */
+
+.compatibility-editor-item {
+  background: var(--iws-surface);
+  border-color: var(--iws-border);
+}
+
+.compatibility-editor-item-hidden {
+  background: var(--iws-canvas);
+}
+
+.compatibility-editor-title {
+  color: var(--iws-ink);
+}
+
+.compatibility-source-badge {
+  background: var(--iws-info-bg);
+  color: var(--iws-info);
+}
+
+.compatibility-visibility-toggle,
+.compatibility-editor-fields > label > span,
+.compatibility-release-version-field > span,
+.compatibility-relations summary,
+.compatibility-relations-grid label {
+  color: var(--iws-muted);
+}
+
+.compatibility-order-actions button {
+  background: var(--iws-surface);
+  border-color: var(--iws-border);
+  color: var(--iws-ink);
+}
+
+.compatibility-editor-fields input,
+.compatibility-editor-fields select,
+.compatibility-add-row input,
+.compatibility-add-row select,
+.compatibility-new-version input,
+.compatibility-release-version-field > select,
+.compatibility-readme-editor textarea {
+  background: var(--iws-surface);
+  border-color: var(--iws-border);
+  color: var(--iws-ink);
+}
+
+.compatibility-editor-fields input:focus,
+.compatibility-editor-fields select:focus,
+.compatibility-add-row input:focus,
+.compatibility-add-row select:focus,
+.compatibility-new-version input:focus,
+.compatibility-release-version-field > select:focus,
+.compatibility-readme-editor textarea:focus {
+  border-color: var(--iws-turquoise);
+  box-shadow: 0 0 0 3px rgba(49, 172, 193, .13);
+}
+
+.compatibility-project-reference,
+.compatibility-relations p {
+  color: var(--iws-muted);
+}
+
+.compatibility-add-version-link {
+  color: var(--iws-navy);
+}
+
+.compatibility-relations {
+  border-color: var(--iws-border);
+}
+
+.compatibility-add-system {
+  background: var(--iws-canvas);
+  border-color: var(--iws-border);
+}
+
+.compatibility-add-system-title {
+  color: var(--iws-navy);
+}
+
+.compatibility-add-system-title span,
+.compatibility-readme-editor label small {
+  color: var(--iws-muted);
+}
+
+.compatibility-readme-editor label span {
+  color: var(--iws-ink);
+}
+
+.compatibility-page-empty {
+  color: var(--iws-muted);
+}
+
+/* LEIA-ME MODAL */
+
+.compatibility-readme-modal-icon {
+  background: var(--iws-info-bg);
+  color: var(--iws-navy);
+}
+
+.compatibility-readme-modal-versions small {
+  background: var(--iws-info-bg);
+  color: var(--iws-navy);
+}
+
+.compatibility-readme-modal-versions strong {
+  color: var(--iws-navy);
+}
+
+.compatibility-readme-modal-version-text {
+  border-color: var(--iws-border);
+  color: var(--iws-muted);
+}
+
+.compatibility-readme-modal-footer button {
+  background: var(--iws-surface);
+  border-color: var(--iws-border);
+  color: var(--iws-ink);
+}
+
+.compatibility-readme-modal-footer button:hover {
+  background: var(--iws-canvas);
+  border-color: var(--iws-turquoise);
+}
+
+/* =========================================================
+   MODO NOTURNO | PALETA OFICIAL IWS
+   ========================================================= */
+
+html.dark .compatibility-page-header {
+  border-bottom-color: var(--iws-border);
+}
+
+html.dark .compatibility-page-header h1,
+html.dark .compatibility-release-context-title-row h2,
+html.dark .compatibility-view-title h2,
+html.dark .compatibility-global-content > strong,
+html.dark .compatibility-modal-header h2,
+html.dark .compatibility-editor-title,
+html.dark .compatibility-readme-title strong,
+html.dark .compatibility-readme-modal-title h2 {
+  color: var(--iws-ink);
+}
+
+html.dark .compatibility-page-header p,
+html.dark .compatibility-global-content > span,
+html.dark .compatibility-release-context-eyebrow,
+html.dark .compatibility-release-context-details,
+html.dark .compatibility-view-title p,
+html.dark .compatibility-modal-header p,
+html.dark .compatibility-project-reference {
+  color: var(--iws-muted);
+}
+
+html.dark .compatibility-info,
+html.dark .compatibility-global-card,
+html.dark .compatibility-view-card,
+html.dark .compatibility-release-context,
+html.dark .compatibility-readme-modern,
+html.dark .compatibility-readme-table,
+html.dark .compatibility-readme-notes,
+html.dark .compatibility-modal,
+html.dark .compatibility-readme-modal {
+  background: var(--iws-surface);
+  border-color: var(--iws-border);
+}
+
+html.dark .compatibility-info span {
+  color: var(--iws-muted);
+}
+
+html.dark .compatibility-release-switcher,
+html.dark .compatibility-modal-footer,
+html.dark .compatibility-readme-modal-header,
+html.dark .compatibility-readme-modal-footer,
+html.dark .compatibility-readme-wrapper {
+  background: var(--iws-canvas);
+  border-color: var(--iws-border);
+}
+
+html.dark .compatibility-release-switcher label {
+  color: var(--iws-muted);
+}
+
+html.dark .compatibility-release-switcher select,
+html.dark .compatibility-editor-fields input,
+html.dark .compatibility-editor-fields select,
+html.dark .compatibility-add-row input,
+html.dark .compatibility-add-row select,
+html.dark .compatibility-new-version input,
+html.dark .compatibility-release-version-field > select,
+html.dark .compatibility-readme-editor textarea {
+  background: var(--iws-canvas);
+  border-color: var(--iws-border);
+  color: var(--iws-ink);
+}
+
+html.dark .compatibility-release-switcher select:focus,
+html.dark .compatibility-editor-fields input:focus,
+html.dark .compatibility-editor-fields select:focus,
+html.dark .compatibility-add-row input:focus,
+html.dark .compatibility-add-row select:focus,
+html.dark .compatibility-new-version input:focus,
+html.dark .compatibility-release-version-field > select:focus,
+html.dark .compatibility-readme-editor textarea:focus {
+  border-color: var(--iws-turquoise);
+  box-shadow: 0 0 0 3px rgba(49, 172, 193, .16);
+}
+
+html.dark .compatibility-release-context-details strong,
+html.dark .compatibility-global-content > small,
+html.dark .compatibility-view-item span,
+html.dark .compatibility-readme-app span,
+html.dark .compatibility-readme-modal-versions strong {
+  color: var(--iws-turquoise);
+}
+
+html.dark .compatibility-view-heading-row,
+html.dark .compatibility-view-item {
+  background: var(--iws-surface);
+  border-color: var(--iws-border);
+}
+
+html.dark .compatibility-view-item:hover {
+  background: var(--iws-canvas);
+}
+
+html.dark .compatibility-view-item strong,
+html.dark .compatibility-readme-section h3,
+html.dark .compatibility-readme-path,
+html.dark .compatibility-readme-notes p,
+html.dark .compatibility-readme-modal-title span,
+html.dark .compatibility-readme-modal-title p,
+html.dark .compatibility-readme-editor label small {
+  color: var(--iws-muted);
+}
+
+html.dark .compatibility-readme-app strong,
+html.dark .compatibility-readme-editor label span {
+  color: var(--iws-ink);
+}
+
+html.dark .compatibility-readme-release-label,
+html.dark .compatibility-source-badge,
+html.dark .compatibility-readme-modal-versions small {
+  background: var(--iws-info-bg);
+  color: var(--iws-info);
+}
+
+html.dark .compatibility-readme-row,
+html.dark .compatibility-readme-path,
+html.dark .compatibility-readme-table,
+html.dark .compatibility-readme-notes,
+html.dark .compatibility-relations,
+html.dark .compatibility-modal-header,
+html.dark .compatibility-modal-footer,
+html.dark .compatibility-readme-modal-header,
+html.dark .compatibility-readme-modal-footer {
+  border-color: var(--iws-border);
+}
+
+html.dark .compatibility-readme-alert {
+  background: var(--iws-warning-bg, #3b3021);
+  color: var(--iws-warning, #f5c795);
+}
+
+html.dark .compatibility-modal-guidance {
+  background: var(--iws-info-bg);
+  border-color: var(--iws-info-border);
+  color: var(--iws-info);
+}
+
+html.dark .compatibility-redmine-warning {
+  background: var(--iws-danger-bg);
+  border-color: var(--iws-danger-border);
+  color: var(--iws-danger);
+}
+
+html.dark .compatibility-editor-item {
+  background: var(--iws-surface);
+  border-color: var(--iws-border);
+}
+
+html.dark .compatibility-editor-item-hidden,
+html.dark .compatibility-add-system {
+  background: var(--iws-canvas);
+}
+
+html.dark .compatibility-visibility-toggle,
+html.dark .compatibility-editor-fields > label > span,
+html.dark .compatibility-release-version-field > span,
+html.dark .compatibility-relations summary,
+html.dark .compatibility-relations-grid label,
+html.dark .compatibility-add-system-title span {
+  color: var(--iws-muted);
+}
+
+html.dark .compatibility-order-actions button {
+  background: var(--iws-canvas);
+  border-color: var(--iws-border);
+  color: var(--iws-ink);
+}
+
+html.dark .compatibility-add-version-link,
+html.dark .compatibility-add-system-title {
+  color: var(--iws-turquoise);
+}
+
+html.dark .compatibility-readme-modal-icon {
+  background: var(--iws-info-bg);
+  color: var(--iws-turquoise);
+}
+
+html.dark .compatibility-readme-modal-version-text {
+  border-color: var(--iws-border);
+  color: var(--iws-muted);
+}
+
+html.dark .compatibility-readme-modal-footer button,
+html.dark .compatibility-cancel-button {
+  background: var(--iws-surface);
+  border-color: var(--iws-border);
+  color: var(--iws-ink);
+}
+
+html.dark .compatibility-readme-modal-footer button:hover,
+html.dark .compatibility-readme-modal-close:hover {
+  background: var(--iws-canvas);
+  color: var(--iws-ink);
+}
+
+html.dark .compatibility-modal-close,
+html.dark .compatibility-readme-modal-close {
+  color: var(--iws-muted);
+}
+
+html.dark .compatibility-page-empty {
+  color: var(--iws-muted);
+}
+
+/* TRANSIÇÕES SUAVES */
+
+.compatibility-global-card,
+.compatibility-release-context,
+.compatibility-view-card,
+.compatibility-view-item,
+.compatibility-readme-modern,
+.compatibility-modal,
+.compatibility-readme-modal,
+.compatibility-editor-item,
+.compatibility-readme-modal-footer button {
+  transition:
+    background-color .2s ease,
+    border-color .2s ease,
+    color .2s ease,
+    box-shadow .2s ease;
+}

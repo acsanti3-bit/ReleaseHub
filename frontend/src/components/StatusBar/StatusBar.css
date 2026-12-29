@@ -1,69 +1,115 @@
-.status-bar{
 
-    display:grid;
+/* =========================================================
+   STATUS BAR
+   ========================================================= */
 
-    grid-template-columns:160px 1fr 45px;
-
-    align-items:center;
-
-    gap:15px;
-
+.status-bar {
+    display: grid;
+    grid-template-columns: 160px minmax(0, 1fr) 45px;
+    align-items: center;
+    gap: 15px;
+    min-width: 0;
 }
 
-.status-label{
+.status-label {
+    min-width: 0;
 
-    font-size:15px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 
-    color:#555;
-
-    font-weight:500;
-
+    color: var(--iws-ink);
+    font-family: var(--iws-font-body);
+    font-size: 12px;
+    font-weight: 600;
 }
 
-.status-progress{
+.status-progress {
+    height: 12px;
+    min-width: 0;
 
-    height:12px;
+    overflow: hidden;
 
-    background:#ECECEC;
-
-    border-radius:20px;
-
-    overflow:hidden;
-
+    background: var(--iws-canvas);
+    border: 1px solid var(--iws-border);
+    border-radius: 20px;
 }
 
-.status-fill{
+.status-fill {
+    height: 100%;
+    border-radius: 20px;
 
-    height:100%;
-
-    border-radius:20px;
-
-    transition:.4s;
-
+    transition: width .4s ease;
 }
 
-.status-bar strong{
+.status-bar strong {
+    color: var(--iws-navy);
 
-    color:#01273E;
+    font-family: var(--iws-font-heading);
+    font-size: 16px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
 
-    font-size:18px;
-
-    text-align:right;
-
+    text-align: right;
 }
 
-/* =========================
-   MODO NOTURNO
-   ========================= */
+/* =========================================================
+   MODO ESCURO
+   ========================================================= */
 
 html.dark .status-label {
-    color: #CBD5E1;
+    color: var(--iws-ink);
 }
 
 html.dark .status-progress {
-    background: #263548;
+    background: var(--iws-canvas);
+    border-color: var(--iws-border);
 }
 
 html.dark .status-bar strong {
-    color: #60A5FA;
+    color: var(--iws-turquoise);
+}
+
+/* =========================================================
+   RESPONSIVIDADE
+   ========================================================= */
+
+@media (max-width: 600px) {
+    .status-bar {
+        grid-template-columns: 115px minmax(0, 1fr) 38px;
+        gap: 10px;
+    }
+
+    .status-label {
+        font-size: 11px;
+    }
+
+    .status-progress {
+        height: 10px;
+    }
+
+    .status-bar strong {
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 380px) {
+    .status-bar {
+        grid-template-columns: 95px minmax(0, 1fr) 32px;
+        gap: 7px;
+    }
+
+    .status-label {
+        font-size: 10px;
+    }
+
+    .status-bar strong {
+        font-size: 13px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .status-fill {
+        transition: none;
+    }
 }

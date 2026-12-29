@@ -1,86 +1,179 @@
-.tasks-chart{
 
-    background:#FFF;
+/* =========================================================
+   DISTRIBUIÇÃO DAS TAREFAS
+   ========================================================= */
 
-    border-radius:18px;
+.tasks-chart {
+    min-width: 0;
+    box-sizing: border-box;
 
-    padding:24px;
+    margin-bottom: 24px;
+    padding: 24px;
 
-    box-shadow:0 6px 18px rgba(0,0,0,.08);
+    background: var(--iws-surface);
+    border: 1px solid var(--iws-border);
+    border-radius: 14px;
 
-    margin-bottom:24px;
+    box-shadow: var(--iws-shadow-soft);
 
+    color: var(--iws-ink);
+    font-family: var(--iws-font-body);
+
+    transition: background .2s, border-color .2s, box-shadow .2s;
 }
 
-.tasks-chart h2{
+.tasks-chart h2 {
+    margin: 0 0 20px;
 
-    margin:0 0 20px;
+    color: var(--iws-navy);
 
-    color:#01273E;
-
-    font-size:22px;
-
+    font-family: var(--iws-font-heading);
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -.3px;
 }
 
-/* =========================
-   MODO NOTURNO
-   ========================= */
+/* =========================================================
+   TEXTOS DO GRÁFICO
+   ========================================================= */
+
+.tasks-chart .recharts-text {
+    fill: var(--iws-muted);
+    font-family: var(--iws-font-body);
+    font-size: 11px;
+}
+
+.tasks-chart .recharts-pie-label-text {
+    fill: var(--iws-ink);
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.tasks-chart .recharts-layer {
+    outline: none;
+}
+
+/* =========================================================
+   LEGENDA
+   ========================================================= */
+
+.tasks-chart .recharts-legend-wrapper {
+    font-family: var(--iws-font-body);
+}
+
+.tasks-chart .recharts-legend-item-text {
+    color: var(--iws-ink) !important;
+    font-size: 11px;
+}
+
+/* =========================================================
+   TOOLTIP
+   ========================================================= */
+
+.tasks-chart .recharts-default-tooltip {
+    padding: 10px 12px !important;
+
+    background: var(--iws-surface) !important;
+
+    border: 1px solid var(--iws-border) !important;
+    border-radius: 9px !important;
+
+    box-shadow: var(--iws-shadow-soft);
+
+    font-family: var(--iws-font-body);
+}
+
+.tasks-chart .recharts-tooltip-label {
+    margin-bottom: 5px;
+
+    color: var(--iws-navy) !important;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.tasks-chart .recharts-tooltip-item {
+    color: var(--iws-ink);
+    font-size: 11px;
+}
+
+.tasks-chart .recharts-tooltip-item-name,
+.tasks-chart .recharts-tooltip-item-value {
+    font-weight: 600;
+}
+
+/* =========================================================
+   MODO ESCURO
+   ========================================================= */
 
 html.dark .tasks-chart {
-    background: #162131;
-
-    box-shadow:
-        0 6px 18px
-        rgba(0, 0, 0, .22);
+    background: var(--iws-surface);
+    border-color: var(--iws-border);
+    box-shadow: var(--iws-shadow-soft);
 }
-
 
 html.dark .tasks-chart h2 {
-    color: #60A5FA;
+    color: var(--iws-turquoise);
 }
 
-
-/* TEXTOS DO GRÁFICO */
+/* Textos */
 
 html.dark .tasks-chart .recharts-text {
-    fill: #CBD5E1;
+    fill: var(--iws-muted);
 }
-
 
 html.dark .tasks-chart .recharts-pie-label-text {
-    fill: #CBD5E1;
+    fill: var(--iws-ink);
 }
 
-
-/* LEGENDA */
+/* Legenda */
 
 html.dark .tasks-chart .recharts-legend-item-text {
-    color: #CBD5E1 !important;
+    color: var(--iws-ink) !important;
 }
 
-
-/* TOOLTIP */
+/* Tooltip */
 
 html.dark .tasks-chart .recharts-default-tooltip {
-    background: #1E293B !important;
-
-    border:
-        1px solid
-        #334155 !important;
-
-    border-radius: 8px !important;
-
-    box-shadow:
-        0 6px 18px
-        rgba(0, 0, 0, .25);
+    background: var(--iws-surface) !important;
+    border-color: var(--iws-border) !important;
+    box-shadow: var(--iws-shadow);
 }
-
 
 html.dark .tasks-chart .recharts-tooltip-label {
-    color: #F1F5F9 !important;
+    color: var(--iws-turquoise) !important;
 }
 
-
 html.dark .tasks-chart .recharts-tooltip-item {
-    color: #CBD5E1;
+    color: var(--iws-ink);
+}
+
+/* =========================================================
+   RESPONSIVIDADE
+   ========================================================= */
+
+@media (max-width: 768px) {
+    .tasks-chart {
+        padding: 20px;
+        margin-bottom: 20px;
+    }
+
+    .tasks-chart h2 {
+        font-size: 18px;
+        margin-bottom: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .tasks-chart {
+        padding: 15px 12px;
+        border-radius: 12px;
+    }
+
+    .tasks-chart h2 {
+        font-size: 16px;
+    }
+
+    .tasks-chart .recharts-legend-item-text {
+        font-size: 10px;
+    }
 }

@@ -3,6 +3,7 @@
     display: flex;
     flex-direction: column;
     gap: 20px;
+    color: var(--iws-ink);
 }
 
 /* HERO */
@@ -16,10 +17,14 @@
 
 .dashboard-hero-copy,
 .dashboard-release-card {
-    background: #FFFFFF;
-    border: 1px solid #D8E2E6;
-    border-radius: 16px;
-    box-shadow: 0 8px 24px rgba(1, 39, 62, .055);
+    background: var(--iws-surface);
+    border: 1px solid var(--iws-border);
+    border-radius: var(--iws-radius);
+    box-shadow: var(--iws-shadow-soft);
+    transition:
+        background .2s ease,
+        border-color .2s ease,
+        box-shadow .2s ease;
 }
 
 .dashboard-hero-copy {
@@ -33,13 +38,13 @@
     position: absolute;
     inset: 0 auto 0 0;
     width: 5px;
-    background: #31ACC1;
+    background: var(--iws-turquoise);
 }
 
 .dashboard-eyebrow {
     display: inline-flex;
     margin-bottom: 10px;
-    color: #31ACC1;
+    color: var(--iws-turquoise);
     font-size: 11px;
     font-weight: 800;
     letter-spacing: 1.2px;
@@ -48,17 +53,17 @@
 
 .dashboard-hero-copy h1 {
     margin: 0;
-    color: #01273E;
-    font-size: 34px;
+    color: var(--iws-navy);
+    font-size: 36px;
     line-height: 1.12;
-    font-weight: 700;
+    font-weight: 750;
     letter-spacing: -.8px;
 }
 
 .dashboard-hero-copy p {
     max-width: 700px;
     margin: 12px 0 0;
-    color: #647985;
+    color: var(--iws-muted);
     font-size: 14px;
     line-height: 1.6;
 }
@@ -70,7 +75,7 @@
     flex-direction: column;
     gap: 16px;
     padding: 22px;
-    border-top: 3px solid #31ACC1;
+    border-top: 3px solid var(--iws-turquoise);
 }
 
 .dashboard-release-card-header {
@@ -88,7 +93,7 @@
 }
 
 .dashboard-release-card-header span {
-    color: #647985;
+    color: var(--iws-muted);
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 1px;
@@ -97,7 +102,7 @@
 
 .dashboard-release-card-header strong {
     overflow: hidden;
-    color: #01273E;
+    color: var(--iws-ink);
     font-size: 17px;
     line-height: 1.3;
     text-overflow: ellipsis;
@@ -106,7 +111,7 @@
 
 .dashboard-release-card-header small {
     flex-shrink: 0;
-    color: #8A9AA3;
+    color: var(--iws-muted);
     font-size: 10px;
     font-weight: 600;
 }
@@ -122,23 +127,27 @@
 .dashboard-release-actions select {
     width: 100%;
     min-width: 0;
-    height: 42px;
+    height: 40px;
     padding: 0 36px 0 12px;
     box-sizing: border-box;
-    border: 1px solid #D8E2E6;
-    border-radius: 9px;
-    background: #FFFFFF;
-    color: #16384A;
+    border: 1px solid var(--iws-border);
+    border-radius: var(--iws-radius-small);
+    background: var(--iws-surface);
+    color: var(--iws-ink);
+    font-family: var(--iws-font-body);
     font-size: 12px;
     font-weight: 600;
     outline: none;
     cursor: pointer;
-    transition: border-color .2s, box-shadow .2s;
+    transition:
+        border-color .2s ease,
+        box-shadow .2s ease,
+        background .2s ease;
 }
 
 .dashboard-release-actions select:hover,
 .dashboard-release-actions select:focus {
-    border-color: #31ACC1;
+    border-color: var(--iws-turquoise);
     box-shadow: 0 0 0 3px rgba(49, 172, 193, .12);
 }
 
@@ -147,52 +156,71 @@
     cursor: not-allowed;
 }
 
+.dashboard-release-actions select option {
+    background: var(--iws-surface);
+    color: var(--iws-ink);
+}
+
 .dashboard-redmine-sync {
-    min-height: 42px;
+    min-height: 40px;
     padding: 0 16px;
-    border: 1px solid #01273E;
-    border-radius: 9px;
-    background: #01273E;
-    color: #FFFFFF;
+    border: 1px solid var(--iws-navy);
+    border-radius: var(--iws-radius-small);
+    background: var(--iws-navy);
+    color: var(--iws-white);
+    font-family: var(--iws-font-body);
     font-size: 12px;
     font-weight: 700;
     white-space: nowrap;
     cursor: pointer;
-    transition: background .2s, border-color .2s, transform .2s, opacity .2s;
+    transition:
+        background .2s ease,
+        border-color .2s ease,
+        color .2s ease,
+        transform .2s ease,
+        opacity .2s ease;
 }
 
 .dashboard-redmine-sync:hover:not(:disabled) {
-    background: #31ACC1;
-    border-color: #31ACC1;
-    color: #01273E;
+    background: var(--iws-turquoise);
+    border-color: var(--iws-turquoise);
+    color: var(--iws-navy);
     transform: translateY(-1px);
+}
+
+.dashboard-redmine-sync:focus-visible {
+    outline: 3px solid rgba(49, 172, 193, .25);
+    outline-offset: 2px;
 }
 
 .dashboard-redmine-sync:disabled {
     opacity: .6;
     cursor: not-allowed;
+    transform: none;
 }
 
 /* MENSAGENS */
 
 .dashboard-redmine-message {
+    display: block;
     padding: 10px 12px;
-    border-radius: 9px;
+    border-radius: var(--iws-radius-small);
     font-size: 11px;
-    line-height: 1.45;
+    line-height: 1.5;
     font-weight: 600;
+    white-space: pre-line;
 }
 
 .dashboard-redmine-message.success {
-    color: #286653;
-    background: #EFF8F4;
-    border: 1px solid #B8DAD0;
+    color: var(--iws-success);
+    background: var(--iws-success-bg);
+    border: 1px solid var(--iws-success-border);
 }
 
 .dashboard-redmine-message.error {
-    color: #8E392A;
-    background: #FCF3F0;
-    border: 1px solid #E7C6BE;
+    color: var(--iws-danger);
+    background: var(--iws-danger-bg);
+    border: 1px solid var(--iws-danger-border);
 }
 
 /* ESTADO VAZIO */
@@ -201,17 +229,19 @@
     width: 100%;
     padding: 48px 25px;
     box-sizing: border-box;
-    background: #FFFFFF;
-    border: 1px dashed #B9CCD3;
-    border-radius: 16px;
+    background: var(--iws-surface);
+    border: 1px dashed var(--iws-border);
+    border-radius: var(--iws-radius);
+    box-shadow: var(--iws-shadow-soft);
     text-align: center;
 }
 
 .dashboard-empty h2 {
     margin: 0;
-    color: #01273E;
-    font-size: 22px;
+    color: var(--iws-ink);
+    font-size: 20px;
     font-weight: 700;
+    line-height: 1.4;
 }
 
 /* RESPONSIVIDADE */
@@ -250,78 +280,4 @@
     .dashboard-redmine-sync {
         width: 100%;
     }
-}
-
-/* =========================
-   MODO NOTURNO
-   ========================= */
-
-html.dark .dashboard-hero-copy,
-html.dark .dashboard-release-card {
-    background: #0D2B3D;
-    border-color: #204458;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, .16);
-}
-
-html.dark .dashboard-hero-copy::before {
-    background: #31ACC1;
-}
-
-html.dark .dashboard-eyebrow {
-    color: #31ACC1;
-}
-
-html.dark .dashboard-hero-copy h1,
-html.dark .dashboard-release-card-header strong {
-    color: #E5EEF1;
-}
-
-html.dark .dashboard-hero-copy p,
-html.dark .dashboard-release-card-header small,
-html.dark .dashboard-release-card-header span {
-    color: #A8C0C9;
-}
-
-html.dark .dashboard-release-actions select {
-    background: #092538;
-    color: #E5EEF1;
-    border-color: #31566A;
-}
-
-html.dark .dashboard-release-actions select:hover,
-html.dark .dashboard-release-actions select:focus {
-    border-color: #31ACC1;
-    box-shadow: 0 0 0 3px rgba(49, 172, 193, .14);
-}
-
-html.dark .dashboard-redmine-sync {
-    background: #31ACC1;
-    border-color: #31ACC1;
-    color: #01273E;
-}
-
-html.dark .dashboard-redmine-sync:hover:not(:disabled) {
-    background: #5BC2D2;
-    border-color: #5BC2D2;
-}
-
-html.dark .dashboard-redmine-message.success {
-    color: #A7E2CD;
-    background: rgba(40, 102, 83, .18);
-    border-color: rgba(40, 102, 83, .45);
-}
-
-html.dark .dashboard-redmine-message.error {
-    color: #F0B5A9;
-    background: rgba(142, 57, 42, .18);
-    border-color: rgba(142, 57, 42, .45);
-}
-
-html.dark .dashboard-empty {
-    background: #0D2B3D;
-    border-color: #31566A;
-}
-
-html.dark .dashboard-empty h2 {
-    color: #E5EEF1;
 }

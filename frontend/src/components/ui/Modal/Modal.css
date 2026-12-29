@@ -1,100 +1,273 @@
-.modal-overlay{
 
-    position:fixed;
+/* =========================================================
+   MODAL GLOBAL
+   ========================================================= */
 
-    inset:0;
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
 
-    background:rgba(0,0,0,.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
-    display:flex;
+    padding: 24px;
+    box-sizing: border-box;
 
-    align-items:center;
+    background: rgba(1, 20, 32, .48);
+    backdrop-filter: blur(3px);
 
-    justify-content:center;
-
-    z-index:999;
-
+    animation: modal-overlay-enter .18s ease;
 }
 
-.modal-container{
+/* =========================================================
+   CONTAINER
+   ========================================================= */
 
-    width:900px;
+.modal-container {
+    width: 900px;
+    max-width: 100%;
+    max-height: calc(100vh - 48px);
 
-    max-width:95%;
+    display: flex;
+    flex-direction: column;
 
-    background:white;
+    overflow: hidden;
 
-    border-radius:12px;
+    background: var(--iws-surface);
+    color: var(--iws-ink);
 
-    overflow:hidden;
+    border: 1px solid var(--iws-border);
+    border-radius: 16px;
 
-    box-shadow:0 12px 35px rgba(0,0,0,.25);
+    box-shadow: var(--iws-shadow);
 
+    font-family: var(--iws-font-body);
+
+    animation: modal-container-enter .22s ease;
 }
 
-.modal-header{
+/* =========================================================
+   CABEÇALHO
+   ========================================================= */
 
-    display:flex;
+.modal-header {
+    min-height: 64px;
+    padding: 16px 24px;
 
-    justify-content:space-between;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
 
-    align-items:center;
+    box-sizing: border-box;
 
-    padding:18px 24px;
+    background: var(--iws-navy);
+    color: #FFFFFF;
 
-    background:#01273E;
-
-    color:white;
-
+    border-bottom: 3px solid var(--iws-turquoise);
 }
 
-.modal-header h2{
+.modal-header h2 {
+    margin: 0;
 
-    margin:0;
+    color: #FFFFFF;
 
+    font-family: var(--iws-font-heading);
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -.3px;
 }
 
-.modal-close{
+.modal-close {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
 
-    background:none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
-    border:none;
+    padding: 0;
 
-    color:white;
+    background: rgba(255, 255, 255, .08);
+    border: 1px solid rgba(255, 255, 255, .18);
+    border-radius: 8px;
 
-    font-size:28px;
+    color: #FFFFFF;
 
-    cursor:pointer;
+    font-family: Arial, sans-serif;
+    font-size: 25px;
+    line-height: 1;
 
+    cursor: pointer;
+    transition: background .2s, border-color .2s;
 }
 
-.modal-content{
-
-    padding:24px;
-
+.modal-close:hover {
+    background: var(--iws-turquoise);
+    border-color: var(--iws-turquoise);
+    color: var(--iws-navy);
 }
 
-/* =========================
-   MODO NOTURNO
-   ========================= */
+.modal-close:focus-visible {
+    outline: 2px solid var(--iws-turquoise);
+    outline-offset: 3px;
+}
+
+/* =========================================================
+   CONTEÚDO
+   ========================================================= */
+
+.modal-content {
+    min-height: 0;
+    padding: 24px;
+
+    overflow-y: auto;
+
+    color: var(--iws-ink);
+    font-family: var(--iws-font-body);
+
+    scrollbar-width: thin;
+    scrollbar-color: var(--iws-border) transparent;
+}
+
+.modal-content::-webkit-scrollbar {
+    width: 7px;
+}
+
+.modal-content::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.modal-content::-webkit-scrollbar-thumb {
+    background: var(--iws-border);
+    border-radius: 10px;
+}
+
+/* =========================================================
+   MODO ESCURO
+   ========================================================= */
 
 html.dark .modal-container {
-    background: #162131;
-
-    box-shadow:
-        0 12px 35px
-        rgba(0, 0, 0, .38);
-}
-
-html.dark .modal-content {
-    color: #E2E8F0;
+    background: var(--iws-surface);
+    color: var(--iws-ink);
+    border-color: var(--iws-border);
+    box-shadow: var(--iws-shadow);
 }
 
 html.dark .modal-header {
-    background: #01273E;
-    color: #FFFFFF;
+    background: var(--iws-canvas);
+    color: var(--iws-ink);
+    border-bottom-color: var(--iws-turquoise);
+}
+
+html.dark .modal-header h2 {
+    color: var(--iws-turquoise);
 }
 
 html.dark .modal-close {
-    color: #FFFFFF;
+    background: var(--iws-surface);
+    border-color: var(--iws-border);
+    color: var(--iws-ink);
+}
+
+html.dark .modal-close:hover {
+    background: var(--iws-turquoise);
+    border-color: var(--iws-turquoise);
+    color: var(--iws-navy);
+}
+
+html.dark .modal-content {
+    background: var(--iws-surface);
+    color: var(--iws-ink);
+}
+
+/* =========================================================
+   ANIMAÇÕES
+   ========================================================= */
+
+@keyframes modal-overlay-enter {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes modal-container-enter {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(.99);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* =========================================================
+   RESPONSIVIDADE
+   ========================================================= */
+
+@media (max-width: 768px) {
+    .modal-overlay {
+        padding: 16px;
+    }
+
+    .modal-container {
+        max-height: calc(100vh - 32px);
+        border-radius: 13px;
+    }
+
+    .modal-header {
+        min-height: 58px;
+        padding: 14px 18px;
+    }
+
+    .modal-header h2 {
+        font-size: 17px;
+    }
+
+    .modal-content {
+        padding: 20px 18px;
+    }
+}
+
+@media (max-width: 480px) {
+    .modal-overlay {
+        padding: 10px;
+    }
+
+    .modal-container {
+        max-height: calc(100vh - 20px);
+        border-radius: 11px;
+    }
+
+    .modal-header {
+        padding: 12px 14px;
+    }
+
+    .modal-header h2 {
+        font-size: 16px;
+    }
+
+    .modal-content {
+        padding: 16px 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .modal-overlay,
+    .modal-container {
+        animation: none;
+    }
+
+    .modal-close {
+        transition: none;
+    }
 }

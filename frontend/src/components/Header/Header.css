@@ -1,8 +1,13 @@
 
+/* =========================
+   CABEÇALHO PRINCIPAL
+   ========================= */
+
 .header {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 20px;
     margin-bottom: 35px;
     min-height: 58px;
 }
@@ -10,23 +15,31 @@
 .header-left {
     display: flex;
     align-items: center;
+    min-width: 0;
 }
 
 .header h1 {
     margin: 0;
-    color: #01273E;
+    color: var(--iws-navy);
+    font-family: var(--iws-font-heading);
     font-size: 32px;
     font-weight: 700;
     letter-spacing: -0.8px;
+    line-height: 1.2;
+    transition: color .2s ease;
 }
 
-/* MODO NOTURNO */
+/* =========================
+   MODO ESCURO
+   ========================= */
 
 html.dark .header h1 {
-    color: #31ACC1;
+    color: var(--iws-turquoise);
 }
 
-/* RESPONSIVIDADE */
+/* =========================
+   RESPONSIVIDADE
+   ========================= */
 
 @media (max-width: 768px) {
     .header {
@@ -36,5 +49,17 @@ html.dark .header h1 {
 
     .header h1 {
         font-size: 25px;
+    }
+}
+
+@media (max-width: 480px) {
+    .header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .header h1 {
+        font-size: 23px;
     }
 }

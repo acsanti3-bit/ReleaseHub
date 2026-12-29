@@ -4,18 +4,22 @@
     height: 100vh;
     padding: 14px;
     box-sizing: border-box;
-    background: #EEF3F8;
+    background: var(--iws-canvas);
+    color: var(--iws-ink);
+    font-family: var(--iws-font-body);
     display: grid;
     grid-template-rows: auto auto auto minmax(0, 1fr);
     gap: 10px;
     overflow: hidden;
+    transition: background .2s ease, color .2s ease;
 }
 
 /* HEADER */
 
 .tv-header {
     min-height: 76px;
-    background: #FFF;
+    background: var(--iws-surface);
+    border: 1px solid var(--iws-border);
     border-radius: 16px;
     padding: 12px 22px;
     box-sizing: border-box;
@@ -23,7 +27,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 24px;
-    box-shadow: 0 5px 16px rgba(0, 0, 0, .06);
+    box-shadow: var(--iws-shadow-soft);
 }
 
 .tv-brand {
@@ -46,7 +50,7 @@
 }
 
 .tv-logo-button:focus-visible {
-    outline: 2px solid #01273E;
+    outline: 2px solid var(--iws-turquoise);
     outline-offset: 4px;
 }
 
@@ -63,7 +67,8 @@
 
 .tv-brand-text h1 {
     margin: 0;
-    color: #01273E;
+    color: var(--iws-navy);
+    font-family: var(--iws-font-heading);
     font-size: 28px;
     font-weight: 700;
     line-height: 1;
@@ -78,7 +83,7 @@
 }
 
 .tv-brand-subtitle > span {
-    color: #68737D;
+    color: var(--iws-muted);
     font-size: 12px;
     font-weight: 400;
 }
@@ -87,10 +92,11 @@
     display: flex;
     align-items: center;
     gap: 6px;
-    color: #2E7D32;
+    color: var(--iws-success);
     font-size: 10px;
-    font-weight: 500;
-    background: #EDF7EE;
+    font-weight: 600;
+    background: var(--iws-success-bg);
+    border: 1px solid var(--iws-success-border);
     padding: 4px 8px;
     border-radius: 20px;
 }
@@ -113,15 +119,16 @@
 }
 
 .tv-clock strong {
-    color: #01273E;
+    color: var(--iws-navy);
     font-size: 34px;
     font-weight: 600;
     line-height: 1;
+    font-variant-numeric: tabular-nums;
 }
 
 .tv-clock small {
     margin-top: 5px;
-    color: #66717C;
+    color: var(--iws-muted);
     font-size: 11px;
     font-weight: 400;
     text-transform: capitalize;
@@ -138,9 +145,10 @@
     grid-template-columns: 160px minmax(0, 1fr);
     align-items: center;
     gap: 14px;
-    background: #FFF;
+    background: var(--iws-surface);
+    border: 1px solid var(--iws-border);
     border-radius: 14px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, .05);
+    box-shadow: var(--iws-shadow-soft);
 }
 
 .tv-release-tabs-header {
@@ -152,13 +160,13 @@
 }
 
 .tv-release-tabs-header > span {
-    color: #01273E;
+    color: var(--iws-navy);
     font-size: 14px;
-    font-weight: 600;
+    font-weight: 700;
 }
 
 .tv-release-tabs-header small {
-    color: #89939C;
+    color: var(--iws-muted);
     font-size: 10px;
     font-weight: 400;
     white-space: nowrap;
@@ -188,43 +196,55 @@
     align-items: center;
     justify-content: center;
     gap: 2px;
-    border: 1px solid #DCE3E9;
+    border: 1px solid var(--iws-border);
     border-radius: 9px;
-    background: #F8FAFC;
-    color: #55616C;
+    background: var(--iws-canvas);
+    color: var(--iws-ink);
     cursor: pointer;
+    font-family: var(--iws-font-body);
     transition:
         background .15s ease,
         border-color .15s ease,
-        color .15s ease;
+        color .15s ease,
+        transform .15s ease;
 }
 
 .tv-release-tab:hover {
-    border-color: #9ABCD9;
-    background: #F3F8FC;
+    border-color: var(--iws-turquoise);
+    background: var(--iws-info-bg);
+}
+
+.tv-release-tab:focus-visible {
+    outline: 2px solid var(--iws-turquoise);
+    outline-offset: 2px;
 }
 
 .tv-release-tab span {
     font-size: 15px;
     line-height: 1;
-    font-weight: 500;
+    font-weight: 600;
 }
 
 .tv-release-tab small {
-    color: #929CA5;
+    color: var(--iws-muted);
     font-size: 8px;
     line-height: 1;
     font-weight: 400;
 }
 
 .tv-release-tab-active {
-    background: #01273E;
-    border-color: #01273E;
-    color: #FFF;
+    background: var(--iws-navy);
+    border-color: var(--iws-navy);
+    color: #FFFFFF;
+}
+
+.tv-release-tab-active:hover {
+    background: var(--iws-navy);
+    border-color: var(--iws-turquoise);
 }
 
 .tv-release-tab-active span {
-    color: #FFF;
+    color: #FFFFFF;
 }
 
 .tv-release-tab-active small {
@@ -234,7 +254,7 @@
 .tv-release-tabs-loading {
     display: flex;
     align-items: center;
-    color: #88939D;
+    color: var(--iws-muted);
     font-size: 11px;
 }
 
@@ -293,9 +313,10 @@
     align-items: center;
     justify-content: center;
     min-height: 220px;
-    background: #FFF;
+    background: var(--iws-surface);
+    border: 1px solid var(--iws-border);
     border-radius: 16px;
-    color: #66717C;
+    color: var(--iws-muted);
     font-size: 13px;
     font-weight: 400;
 }
@@ -349,17 +370,7 @@
     }
 }
 
-/*
-   TELAS MUITO LARGAS E BAIXAS
-
-   Exemplo:
-   TVs ultrawide e monitores
-   com pouca altura disponível.
-
-   Os projetos passam para uma
-   única fileira, evitando cards
-   achatados verticalmente.
-*/
+/* TELAS MUITO LARGAS E BAIXAS */
 
 @media (max-height: 700px) and (min-width: 1500px) {
     .tv-dashboard {
@@ -463,11 +474,6 @@
         gap: 8px;
     }
 
-    /*
-       Remove as regras especiais
-       de duas fileiras nesta tela.
-    */
-
     .tv-grid > .tv-project-card,
     .tv-grid > .tv-project-card:nth-last-child(2):nth-child(4),
     .tv-grid > .tv-project-card:nth-last-child(1):nth-child(5),
@@ -522,106 +528,33 @@
     }
 }
 
-/* =========================
-   MODO NOTURNO
-   ========================= */
+/* ACESSIBILIDADE */
 
-html.dark .tv-dashboard {
-    background: #0F172A;
+@media (prefers-reduced-motion: reduce) {
+    .tv-dashboard,
+    .tv-release-tab {
+        transition: none;
+    }
 }
 
-/* HEADER */
-
-html.dark .tv-header {
-    background: #162131;
-    box-shadow: 0 5px 16px rgba(0, 0, 0, .20);
-}
+/* MODO ESCURO */
 
 html.dark .tv-logo {
     filter: brightness(0) invert(1);
 }
 
-html.dark .tv-brand-text h1 {
-    color: #60A5FA;
-}
-
-html.dark .tv-brand-subtitle > span {
-    color: #94A3B8;
-}
-
-html.dark .tv-online {
-    background: rgba(34, 197, 94, .10);
-    color: #86EFAC;
-}
-
-html.dark .tv-online-dot {
-    background: #4ADE80;
-    box-shadow: 0 0 0 3px rgba(74, 222, 128, .12);
-}
-
-/* RELÓGIO */
-
-html.dark .tv-clock strong {
-    color: #60A5FA;
-}
-
-html.dark .tv-clock small {
-    color: #94A3B8;
-}
-
-/* ÁREA DAS RELEASES */
-
-html.dark .tv-release-area {
-    background: #162131;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, .18);
-}
-
-html.dark .tv-release-tabs-header > span {
-    color: #60A5FA;
-}
-
-html.dark .tv-release-tabs-header small {
-    color: #7C8CA1;
-}
-
-/* ABAS */
-
-html.dark .tv-release-tab {
-    background: #1B2737;
-    border-color: #2C3B4E;
-    color: #CBD5E1;
-}
-
-html.dark .tv-release-tab:hover {
-    background: #223043;
-    border-color: #60A5FA;
-}
-
-html.dark .tv-release-tab small {
-    color: #94A3B8;
-}
-
 html.dark .tv-release-tab-active {
-    background: #01273E;
-    border-color: #01273E;
-    color: #FFFFFF;
+    background: var(--iws-turquoise);
+    border-color: var(--iws-turquoise);
+    color: var(--iws-canvas);
 }
 
-html.dark .tv-release-tab-active span {
-    color: #FFFFFF;
+html.dark .tv-release-tab-active:hover {
+    background: var(--iws-turquoise);
+    border-color: var(--iws-turquoise);
 }
 
+html.dark .tv-release-tab-active span,
 html.dark .tv-release-tab-active small {
-    color: rgba(255, 255, 255, .75);
-}
-
-html.dark .tv-release-tabs-loading {
-    color: #94A3B8;
-}
-
-/* CARREGAMENTO */
-
-html.dark .tv-loading {
-    background: #162131;
-    color: #94A3B8;
+    color: var(--iws-canvas);
 }

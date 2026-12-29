@@ -1,37 +1,95 @@
 
+/* =========================================================
+   TELA DE VALIDAÇÃO DE ACESSO
+   ========================================================= */
+
 .auth-loading {
     width: 100%;
     min-height: 100vh;
+    min-height: 100dvh;
+
+    box-sizing: border-box;
+
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     gap: 10px;
-    background: #E5E5E5;
-    color: #01273E;
-    font-family: "Sora", "Segoe UI", Arial, sans-serif;
+
+    padding: 24px;
+
+    background: var(--iws-canvas);
+    color: var(--iws-navy);
+
+    font-family: var(--iws-font-body);
+
+    text-align: center;
 }
+
+/* =========================================================
+   INDICADOR DE CARREGAMENTO
+   ========================================================= */
 
 .auth-loading-spinner {
-    width: 38px;
-    height: 38px;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+
     margin-bottom: 10px;
-    border: 4px solid rgba(49, 172, 193, 0.18);
-    border-top-color: #31ACC1;
+
+    border: 4px solid var(--iws-info-border);
+    border-top-color: var(--iws-turquoise);
     border-radius: 50%;
-    animation: auth-spin 0.8s linear infinite;
+
+    animation: auth-spin .8s linear infinite;
 }
 
+/* =========================================================
+   TEXTOS
+   ========================================================= */
+
 .auth-loading strong {
-    font-size: 20px;
+    color: var(--iws-navy);
+
+    font-family: var(--iws-font-heading);
+    font-size: 21px;
     font-weight: 700;
-    letter-spacing: -0.4px;
+    letter-spacing: -.4px;
 }
 
 .auth-loading span {
-    color: #64748B;
-    font-size: 13px;
+    color: var(--iws-muted);
+
+    font-family: var(--iws-font-body);
+    font-size: 12px;
+    font-weight: 400;
 }
+
+/* =========================================================
+   MODO ESCURO
+   ========================================================= */
+
+html.dark .auth-loading {
+    background: var(--iws-canvas);
+    color: var(--iws-ink);
+}
+
+html.dark .auth-loading-spinner {
+    border-color: var(--iws-border);
+    border-top-color: var(--iws-turquoise);
+}
+
+html.dark .auth-loading strong {
+    color: var(--iws-turquoise);
+}
+
+html.dark .auth-loading span {
+    color: var(--iws-muted);
+}
+
+/* =========================================================
+   ANIMAÇÃO
+   ========================================================= */
 
 @keyframes auth-spin {
     to {
@@ -39,18 +97,12 @@
     }
 }
 
-/* MODO NOTURNO */
+/* =========================================================
+   ACESSIBILIDADE
+   ========================================================= */
 
-html.dark .auth-loading {
-    background: #081B2E;
-    color: #F1F5F9;
-}
-
-html.dark .auth-loading-spinner {
-    border-color: #334155;
-    border-top-color: #31ACC1;
-}
-
-html.dark .auth-loading span {
-    color: #94A3B8;
+@media (prefers-reduced-motion: reduce) {
+    .auth-loading-spinner {
+        animation-duration: 2s;
+    }
 }

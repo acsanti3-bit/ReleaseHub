@@ -1,40 +1,42 @@
+
+/* =========================================================
+   RELEASE ENVIRONMENT DRAWER
+   Identidade visual IWS
+   ========================================================= */
+
 .release-drawer-backdrop {
     position: fixed;
     inset: 0;
     z-index: 999;
-
-    background:
-        rgba(15, 23, 42, 0.28);
-
-    backdrop-filter:
-        blur(2px);
+    background: rgba(1, 20, 32, 0.42);
+    backdrop-filter: blur(3px);
 }
-
 
 .release-drawer {
     position: fixed;
-
     top: 0;
     right: 0;
-
     width: 690px;
     max-width: 100%;
     height: 100vh;
-
     z-index: 1000;
 
     display: flex;
     flex-direction: column;
 
-    background: #ffffff;
+    background: var(--iws-surface);
+    color: var(--iws-ink);
 
-    box-shadow:
-        -10px 0 30px
-        rgba(0, 0, 0, 0.14);
+    border-left: 1px solid var(--iws-border);
+    box-shadow: -12px 0 36px rgba(1, 39, 62, 0.14);
+
+    font-family: var(--iws-font-body);
+    box-sizing: border-box;
 }
 
-
-/* CABEÇALHO */
+/* =========================================================
+   CABEÇALHO
+   ========================================================= */
 
 .release-drawer-header {
     padding: 18px 24px;
@@ -42,554 +44,435 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-
     gap: 18px;
 
-    border-bottom:
-        1px solid
-        #e7ebef;
+    border-bottom: 1px solid var(--iws-border);
+    background: var(--iws-surface);
 }
 
+.release-drawer-header > div {
+    min-width: 0;
+}
 
 .release-drawer-header h2 {
     margin: 0;
+    color: var(--iws-navy);
 
-    color: #01273E;
-
+    font-family: var(--iws-font-heading);
     font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.4px;
 }
-
 
 .release-drawer-header span {
     display: block;
+    margin-top: 5px;
 
-    margin-top: 4px;
-
-    color: #7a838c;
-
-    font-size: 12px;
+    color: var(--iws-muted);
+    font-size: 11px;
+    line-height: 1.5;
 }
-
 
 .release-drawer-header button {
     width: 36px;
     height: 36px;
-
     flex-shrink: 0;
 
-    border: 0;
-    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
-    background: #f2f4f7;
-    color: #444444;
+    border: 1px solid var(--iws-border);
+    border-radius: 9px;
 
-    font-size: 25px;
+    background: var(--iws-canvas);
+    color: var(--iws-muted);
 
     cursor: pointer;
+    transition: background .2s, color .2s, border-color .2s;
 }
 
+.release-drawer-header button:hover {
+    background: var(--iws-info-bg);
+    color: var(--iws-navy);
+    border-color: var(--iws-turquoise);
+}
 
-/* CONTEÚDO */
+/* =========================================================
+   CONTEÚDO
+   ========================================================= */
 
 .release-drawer-body {
     flex: 1;
+    min-height: 0;
 
     padding: 18px 24px 22px;
-
     overflow-y: auto;
+    overflow-x: hidden;
+
+    scrollbar-width: thin;
+    scrollbar-color: var(--iws-border) transparent;
 }
 
+.release-drawer-body::-webkit-scrollbar {
+    width: 7px;
+}
+
+.release-drawer-body::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.release-drawer-body::-webkit-scrollbar-thumb {
+    background: var(--iws-border);
+    border-radius: 10px;
+}
+
+/* =========================================================
+   CAMPOS PRINCIPAIS
+   ========================================================= */
 
 .release-field {
     margin-bottom: 14px;
 }
 
-
 .release-field label {
     display: block;
-
     margin-bottom: 6px;
 
-    color: #344054;
-
-    font-size: 13px;
+    color: var(--iws-ink);
+    font-size: 12px;
     font-weight: 600;
 }
-
 
 .release-field input {
     width: 100%;
     height: 40px;
-
     padding: 0 12px;
-
     box-sizing: border-box;
 
-    border:
-        1px solid
-        #d6dbe1;
-
-    border-radius: 8px;
-
+    border: 1px solid var(--iws-border);
+    border-radius: var(--iws-radius-small);
     outline: none;
 
-    font-size: 14px;
+    background: var(--iws-surface);
+    color: var(--iws-ink);
 
-    transition: 0.2s;
+    font-family: var(--iws-font-body);
+    font-size: 12px;
+
+    transition: border-color .2s, box-shadow .2s;
 }
-
 
 .release-field input:focus {
-    border-color: #01273E;
-
-    box-shadow:
-        0 0 0 3px
-        rgba(0, 90, 169, 0.08);
+    border-color: var(--iws-turquoise);
+    box-shadow: 0 0 0 3px rgba(49, 172, 193, .13);
 }
 
+.release-field-hint {
+    display: block;
+    margin-top: 5px;
 
-/* AVISO */
+    color: var(--iws-muted);
+    font-size: 10px;
+    line-height: 1.4;
+}
+
+/* =========================================================
+   AVISO DE VERSÕES PRINCIPAIS
+   ========================================================= */
 
 .release-reference {
     margin: 14px 0;
+    padding: 11px 13px;
 
-    padding: 10px 13px;
-
-    background: #eef6fd;
-
-    border-left:
-        4px solid
-        #01273E;
-
-    border-radius: 8px;
+    background: var(--iws-info-bg);
+    border: 1px solid var(--iws-info-border);
+    border-left: 4px solid var(--iws-turquoise);
+    border-radius: 9px;
 }
-
 
 .release-reference strong {
     display: block;
-
-    color: #01273E;
-
+    color: var(--iws-info);
     font-size: 12px;
+    font-weight: 700;
 }
-
 
 .release-reference span {
     display: block;
+    margin-top: 4px;
 
-    margin-top: 2px;
-
-    color: #65717c;
-
-    font-size: 11px;
-    line-height: 1.35;
-}
-
-
-.release-divider {
-    margin: 16px 0 9px;
-
-    padding-bottom: 7px;
-
-    border-bottom:
-        1px solid
-        #e5e7eb;
-
-    color: #667085;
-
-    font-size: 11px;
-    font-weight: 700;
-
-    text-transform: uppercase;
-    letter-spacing: 0.6px;
-}
-
-
-/* CONTROLES DA TV */
-
-.release-tv-controls {
-    margin-bottom: 9px;
-
-    padding: 9px 11px;
-
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
-    gap: 14px;
-
-    box-sizing: border-box;
-
-    background: #f7fafe;
-
-    border:
-        1px solid
-        #dbe7f1;
-
-    border-radius: 9px;
-}
-
-
-.release-tv-controls-text {
-    min-width: 0;
-
-    display: flex;
-    flex-direction: column;
-
-    gap: 2px;
-}
-
-
-.release-tv-controls-text strong {
-    color: #01273E;
-
-    font-size: 12px;
-}
-
-
-.release-tv-controls-text span {
-    color: #7a838c;
-
+    color: var(--iws-muted);
     font-size: 10px;
+    line-height: 1.5;
 }
 
+/* =========================================================
+   HERANÇA DE VERSÕES
+   ========================================================= */
 
-.release-tv-actions {
-    display: flex;
-
-    gap: 6px;
-
-    flex-shrink: 0;
-}
-
-
-.release-tv-actions button {
-    height: 29px;
-
-    padding: 0 10px;
-
-    border:
-        1px solid
-        #cbd9e5;
-
-    border-radius: 7px;
-
-    background: #ffffff;
-    color: #01273E;
-
-    font-size: 10px;
-    font-weight: 700;
-
-    cursor: pointer;
-}
-
-
-.release-tv-actions button:last-child {
-    color: #64707b;
-}
-
-
-.release-tv-actions button:hover {
-    border-color: #01273E;
-
-    background: #eef6fd;
-}
-
-
-/* LISTA COMPACTA */
-
-.release-system-list {
-    display: flex;
-    flex-direction: column;
-
-    gap: 6px;
-}
-
-
-.release-system-row {
-    min-height: 48px;
-
-    padding: 6px 9px 6px 12px;
-
-    display: grid;
-
-    grid-template-columns:
-        minmax(140px, 1fr)
-        minmax(135px, 0.9fr)
-        minmax(125px, 0.8fr)
-        105px;
-
-    align-items: center;
-
-    gap: 10px;
-
-    box-sizing: border-box;
-
-    background: #ffffff;
-
-    border:
-        1px solid
-        #e2e7ec;
-
-    border-radius: 9px;
-}
-
-
-.release-system-name {
-    min-width: 0;
-
-    display: flex;
-    align-items: center;
-
-    gap: 7px;
-
-    color: #44515c;
-
-    font-size: 12px;
-    font-weight: 600;
-}
-
-
-.release-system-name > span {
-    min-width: 0;
-
-    white-space: nowrap;
-
-    overflow: hidden;
-
-    text-overflow: ellipsis;
-}
-
-
-.release-system-name small {
-    padding: 3px 5px;
-
-    border-radius: 5px;
-
-    background: #e4f1fb;
-    color: #01273E;
-
-    font-size: 8px;
-    font-weight: 700;
-
-    text-transform: uppercase;
-
-    white-space: nowrap;
-}
-
-
-.release-system-version,
-.release-system-executable {
-    width: 100%;
-    height: 34px;
-
-    padding: 0 10px;
-
-    box-sizing: border-box;
-
-    border:
-        1px solid
-        #d8dee4;
-
-    border-radius: 7px;
-
-    outline: none;
-
-    color: #36414b;
-
-    font-size: 12px;
-}
-
-
-.release-system-version:focus,
-.release-system-executable:focus {
-    border-color: #01273E;
-
-    box-shadow:
-        0 0 0 3px
-        rgba(0, 90, 169, 0.07);
-}
-
-
-.release-tv-toggle {
-    min-width: 0;
-
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-
-    gap: 7px;
-
-    color: #8a939d;
-
-    font-size: 10px;
-    font-weight: 700;
-
-    white-space: nowrap;
-
-    cursor: pointer;
-}
-
-
-.release-tv-toggle input {
-    width: 16px;
-    height: 16px;
-
-    margin: 0;
-
-    flex-shrink: 0;
-
-    accent-color: #01273E;
-
-    cursor: pointer;
-}
-
-
-.release-tv-toggle-active {
-    color: #2e7d32;
-}
-
-
-.release-system-row-reference {
-    background: #f4f9fd;
-
-    border-color: #bfd9ef;
-}
-
-
-.release-system-row-reference
-.release-system-name {
-    color: #01273E;
-}
-
-
-.release-system-row-reference
-.release-system-version {
-    border-color: #9fc6e5;
-
-    color: #01273E;
-
-    font-weight: 600;
-}
-
-
-/* SALVAR */
-
-.release-save {
-    width: 100%;
-    height: 42px;
-
-    margin-top: 14px;
-
-    border: none;
-    border-radius: 9px;
-
-    background: #01273E;
-    color: #ffffff;
-
-    font-size: 13px;
-    font-weight: 700;
-
-    cursor: pointer;
-}
-
-
-.release-save:hover {
-    background: #004a8b;
-}
-
-
-@media (max-width: 720px) {
-    .release-drawer {
-        width: 100%;
-    }
-
-
-    .release-drawer-body {
-        padding:
-            16px
-            14px
-            20px;
-    }
-
-
-    .release-tv-controls {
-        align-items: flex-start;
-
-        flex-direction: column;
-    }
-
-
-    .release-system-row {
-        grid-template-columns:
-            minmax(120px, 1fr)
-            minmax(115px, 0.9fr)
-            minmax(110px, 0.8fr)
-            96px;
-
-        gap: 7px;
-
-        padding:
-            6px
-            7px
-            6px
-            9px;
-    }
-}
-
-
-@media (max-width: 520px) {
-    .release-system-row {
-        grid-template-columns:
-            1fr
-            1fr;
-
-        gap: 7px;
-    }
-
-
-    .release-system-name {
-        grid-column: 1 / -1;
-    }
-
-
-    .release-tv-toggle {
-        grid-column: 1 / -1;
-
-        justify-content: flex-end;
-    }
-}
-
-
-/* HERANÇA DE VERSÕES */
 .release-inheritance-note {
     margin: -4px 0 14px;
     padding: 10px 13px;
-    background: #f7fafc;
-    border: 1px solid #e2e8f0;
-    border-radius: 8px;
+
+    background: var(--iws-canvas);
+    border: 1px solid var(--iws-border);
+    border-radius: 9px;
 }
 
 .release-inheritance-note > strong {
     display: block;
-    color: #475467;
-    font-size: 12px;
-}
-
-.release-inheritance-note span strong {
-    display: inline;
-    color: #344054;
-    font-size: inherit;
+    color: var(--iws-ink);
+    font-size: 11px;
     font-weight: 700;
 }
 
 .release-inheritance-note span {
     display: block;
     margin-top: 3px;
-    color: #667085;
+
+    color: var(--iws-muted);
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.release-inheritance-note span strong {
+    display: inline;
+    color: var(--iws-navy);
+    font-size: inherit;
+    font-weight: 700;
+}
+
+.release-inherited-badge {
+    position: static;
+    padding: 3px 7px;
+
+    display: inline-flex;
+    align-items: center;
+
+    border: 1px solid var(--iws-info-border);
+    border-radius: 999px;
+
+    background: var(--iws-info-bg);
+    color: var(--iws-info);
+
+    font-size: 9px;
+    font-weight: 700;
+    line-height: 1.4;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+.release-system-version-inherited {
+    padding-right: 10px !important;
+    background: var(--iws-canvas) !important;
+    color: var(--iws-muted) !important;
+    cursor: default;
+}
+
+/* =========================================================
+   DIVISOR
+   ========================================================= */
+
+.release-divider {
+    margin: 17px 0 10px;
+    padding-bottom: 8px;
+
+    border-bottom: 1px solid var(--iws-border);
+
+    color: var(--iws-muted);
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .7px;
+}
+
+/* =========================================================
+   CONTROLES DA TV
+   ========================================================= */
+
+.release-tv-controls {
+    margin-bottom: 10px;
+    padding: 10px 12px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+
+    box-sizing: border-box;
+
+    background: var(--iws-canvas);
+    border: 1px solid var(--iws-border);
+    border-radius: 10px;
+}
+
+.release-tv-controls-text {
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.release-tv-controls-text strong {
+    color: var(--iws-navy);
     font-size: 11px;
+    font-weight: 700;
+}
+
+.release-tv-controls-text span {
+    color: var(--iws-muted);
+    font-size: 9px;
     line-height: 1.4;
 }
+
+.release-tv-actions {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.release-tv-actions button {
+    min-height: 29px;
+    padding: 0 10px;
+
+    border: 1px solid var(--iws-border);
+    border-radius: 7px;
+
+    background: var(--iws-surface);
+    color: var(--iws-navy);
+
+    font-family: var(--iws-font-body);
+    font-size: 9px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: .2s;
+}
+
+.release-tv-actions button:last-child {
+    color: var(--iws-muted);
+}
+
+.release-tv-actions button:hover {
+    border-color: var(--iws-turquoise);
+    background: var(--iws-info-bg);
+    color: var(--iws-info);
+}
+
+/* =========================================================
+   LISTA DE SISTEMAS
+   ========================================================= */
+
+.release-system-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.release-system-row {
+    min-height: 48px;
+    padding: 7px 9px 7px 12px;
+
+    display: grid;
+    grid-template-columns:
+        minmax(140px, 1fr)
+        minmax(135px, .9fr)
+        minmax(125px, .8fr)
+        105px;
+
+    align-items: center;
+    gap: 10px;
+
+    box-sizing: border-box;
+
+    background: var(--iws-surface);
+    border: 1px solid var(--iws-border);
+    border-radius: 9px;
+
+    transition: border-color .2s, background .2s;
+}
+
+.release-system-row:hover {
+    border-color: var(--iws-turquoise);
+}
+
+.release-system-name {
+    min-width: 0;
+
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    color: var(--iws-ink);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.release-system-name > span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.release-system-name small {
+    padding: 3px 5px;
+
+    border: 1px solid var(--iws-info-border);
+    border-radius: 5px;
+
+    background: var(--iws-info-bg);
+    color: var(--iws-info);
+
+    font-size: 8px;
+    font-weight: 700;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.release-system-version,
+.release-system-executable {
+    width: 100%;
+    height: 34px;
+    padding: 0 9px;
+
+    box-sizing: border-box;
+
+    border: 1px solid var(--iws-border);
+    border-radius: 7px;
+    outline: none;
+
+    background: var(--iws-surface);
+    color: var(--iws-ink);
+
+    font-family: var(--iws-font-body);
+    font-size: 11px;
+
+    transition: border-color .2s, box-shadow .2s, background .2s;
+}
+
+.release-system-version::placeholder,
+.release-system-executable::placeholder {
+    color: var(--iws-muted);
+    opacity: .75;
+}
+
+.release-system-version:focus,
+.release-system-executable:focus {
+    border-color: var(--iws-turquoise);
+    box-shadow: 0 0 0 3px rgba(49, 172, 193, .12);
+}
+
+.release-system-version:disabled,
+.release-system-executable:disabled {
+    opacity: 1;
+}
+
+/* =========================================================
+   EDIÇÃO DE COMPATIBILIDADE
+   ========================================================= */
 
 .release-system-version-wrap {
     position: relative;
@@ -600,140 +483,255 @@
     width: 100%;
 }
 
-.release-system-version-inherited {
-    padding-right: 10px !important;
-    background: #f8fafc !important;
-    color: #667085 !important;
+.release-compatibility-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 4px;
+}
+
+.release-compatibility-actions .release-inherited-badge {
+    white-space: nowrap;
+}
+
+.release-compatibility-edit {
+    padding: 3px 7px;
+
+    border: 1px solid var(--iws-border);
+    border-radius: 6px;
+
+    background: var(--iws-surface);
+    color: var(--iws-navy);
+
+    font-family: var(--iws-font-body);
+    font-size: 9px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: .2s;
+}
+
+.release-compatibility-edit:hover:not(:disabled) {
+    border-color: var(--iws-turquoise);
+    background: var(--iws-info-bg);
+    color: var(--iws-info);
+}
+
+.release-compatibility-edit:disabled {
+    opacity: .6;
     cursor: default;
 }
 
-.release-inherited-badge {
-    position: static;
-    padding: 2px 6px;
-    border-radius: 999px;
-    background: #eaf2f8;
-    color: #01273E;
+/* =========================================================
+   EXIBIÇÃO NA TV
+   ========================================================= */
+
+.release-tv-toggle {
+    min-width: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 7px;
+
+    color: var(--iws-muted);
     font-size: 9px;
     font-weight: 700;
+    white-space: nowrap;
+
+    cursor: pointer;
+}
+
+.release-tv-toggle input {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    flex-shrink: 0;
+
+    accent-color: var(--iws-turquoise);
+    cursor: pointer;
+}
+
+.release-tv-toggle-active {
+    color: var(--iws-success);
+}
+
+/* IntelliCash como referência */
+
+.release-system-row-reference {
+    background: var(--iws-info-bg);
+    border-color: var(--iws-info-border);
+}
+
+.release-system-row-reference .release-system-name {
+    color: var(--iws-navy);
+}
+
+.release-system-row-reference .release-system-version {
+    border-color: var(--iws-info-border);
+    color: var(--iws-navy);
+    font-weight: 700;
+}
+
+/* =========================================================
+   NOVA REMESSA OBRIGATÓRIA
+   ========================================================= */
+
+.release-intellicash-remessa-required {
+    grid-column: 1 / -1;
+
+    margin-top: 3px;
+    padding: 10px 12px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+
+    background: #FFF8F1;
+    border: 1px solid #F2D0AE;
+    border-radius: 8px;
+}
+
+.release-intellicash-remessa-required > div {
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.release-intellicash-remessa-required > div strong {
+    color: #964D22;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.release-intellicash-remessa-required > div span {
+    color: #7A695E;
+    font-size: 9px;
     line-height: 1.4;
-    pointer-events: none;
 }
 
-.release-field-hint {
-    display: block;
-    margin-top: 5px;
+.release-intellicash-remessa-required label {
+    width: 150px;
+    flex-shrink: 0;
 
-    color: #8a939d;
-
-    font-size: 10px;
-    line-height: 1.35;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
 }
 
+.release-intellicash-remessa-required label span {
+    color: #76563F;
+    font-size: 9px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.release-intellicash-remessa-required input {
+    width: 100%;
+    height: 32px;
+    padding: 0 8px;
+
+    box-sizing: border-box;
+
+    border: 1px solid #E5B98F;
+    border-radius: 6px;
+    outline: none;
+
+    background: #FFFFFF;
+    color: #36414B;
+
+    font-family: var(--iws-font-body);
+    font-size: 11px;
+}
+
+.release-intellicash-remessa-required input:focus {
+    border-color: var(--iws-turquoise);
+    box-shadow: 0 0 0 3px rgba(49, 172, 193, .13);
+}
+
+/* =========================================================
+   COMPONENTES DE REMESSA LEGADOS
+   Mantidos para compatibilidade com outras telas.
+   ========================================================= */
 
 .release-remessa-box {
     margin-top: 10px;
-
     padding: 12px;
 
-    background: #f7fafe;
-
-    border:
-        1px solid
-        #dbe7f1;
-
+    background: var(--iws-canvas);
+    border: 1px solid var(--iws-border);
     border-radius: 9px;
 }
-
 
 .release-remessa-heading {
     margin-bottom: 11px;
 }
 
-
 .release-remessa-heading strong {
     display: block;
-
-    color: #01273E;
-
-    font-size: 12px;
+    color: var(--iws-navy);
+    font-size: 11px;
 }
-
 
 .release-remessa-heading span {
     display: block;
-
     margin-top: 3px;
-
-    color: #7a838c;
-
-    font-size: 10px;
-    line-height: 1.35;
+    color: var(--iws-muted);
+    font-size: 9px;
+    line-height: 1.4;
 }
-
 
 .release-remessa-field {
     margin-bottom: 10px;
 }
 
-
 .release-remessa-field label {
     display: block;
-
     margin-bottom: 5px;
-
-    color: #475467;
-
-    font-size: 11px;
+    color: var(--iws-ink);
+    font-size: 10px;
     font-weight: 700;
 }
 
-
-.release-remessa-field input {
+.release-remessa-field input,
+.release-remessa-grid input {
     width: 100%;
     height: 34px;
-
     padding: 0 9px;
 
     box-sizing: border-box;
 
-    border:
-        1px solid
-        #d8dee4;
-
+    border: 1px solid var(--iws-border);
     border-radius: 7px;
-
     outline: none;
 
-    background: #ffffff;
+    background: var(--iws-surface);
+    color: var(--iws-ink);
 
-    color: #36414b;
-
-    font-size: 12px;
+    font-family: var(--iws-font-body);
+    font-size: 11px;
 }
-
 
 .release-remessa-grid {
     display: grid;
-
-    grid-template-columns:
-        repeat(5, minmax(0, 1fr));
-
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 7px;
 }
-
 
 .release-remessa-grid label {
     min-width: 0;
 }
 
-
 .release-remessa-grid label span {
     display: block;
-
     margin-bottom: 4px;
 
-    color: #667085;
-
+    color: var(--iws-muted);
     font-size: 9px;
     font-weight: 700;
 
@@ -742,276 +740,561 @@
     text-overflow: ellipsis;
 }
 
-
 .release-remessa-grid input {
-    width: 100%;
     height: 32px;
-
-    padding: 0 8px;
-
-    box-sizing: border-box;
-
-    border:
-        1px solid
-        #d8dee4;
-
-    border-radius: 6px;
-
-    outline: none;
-
-    background: #ffffff;
-
-    font-size: 12px;
 }
-
 
 .release-remessa-grid input:focus,
 .release-remessa-field input:focus {
-    border-color: #01273E;
-
-    box-shadow:
-        0 0 0 3px
-        rgba(0, 90, 169, 0.07);
+    border-color: var(--iws-turquoise);
+    box-shadow: 0 0 0 3px rgba(49, 172, 193, .12);
 }
-
 
 .release-remessa-add {
     width: 100%;
-    height: 34px;
-
+    height: 35px;
     margin-top: 11px;
 
-    border: none;
+    border: 0;
     border-radius: 7px;
 
-    background: #01273E;
-    color: #ffffff;
+    background: var(--iws-navy);
+    color: #FFFFFF;
 
-    font-size: 11px;
+    font-family: var(--iws-font-body);
+    font-size: 10px;
     font-weight: 700;
 
     cursor: pointer;
+    transition: background .2s;
 }
-
 
 .release-remessa-add:hover {
-    background: #004a8b;
+    background: var(--iws-turquoise);
+    color: var(--iws-navy);
 }
-
 
 .release-remessa-history {
     margin-top: 10px;
 
     display: flex;
     flex-direction: column;
-
     gap: 5px;
 }
-
 
 .release-remessa-history-heading {
     margin-bottom: 2px;
 }
 
-
 .release-remessa-history-heading strong {
     display: block;
-
-    color: #475467;
-
-    font-size: 11px;
+    color: var(--iws-ink);
+    font-size: 10px;
 }
-
 
 .release-remessa-history-heading span {
     display: block;
-
     margin-top: 2px;
-
-    color: #8a939d;
-
+    color: var(--iws-muted);
     font-size: 9px;
 }
 
-
 .release-remessa-history-item {
     min-height: 38px;
-
     padding: 6px 9px;
 
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 8px;
 
     box-sizing: border-box;
 
-    background: #ffffff;
-
-    border:
-        1px solid
-        #e2e7ec;
-
+    background: var(--iws-surface);
+    border: 1px solid var(--iws-border);
     border-radius: 7px;
 }
-
 
 .release-remessa-history-item > div {
     display: flex;
     align-items: center;
-
     gap: 8px;
 }
 
-
 .release-remessa-history-item strong {
-    color: #44515c;
-
-    font-size: 11px;
+    color: var(--iws-ink);
+    font-size: 10px;
 }
-
 
 .release-remessa-history-item span {
-    color: #7a838c;
-
-    font-size: 10px;
+    color: var(--iws-muted);
+    font-size: 9px;
 }
-
 
 .release-remessa-history-item button {
-    width: 24px;
-    height: 24px;
-
-    border: none;
-    border-radius: 5px;
-
-    background: #f5f6f7;
-    color: #7a838c;
-
-    font-size: 17px;
-
-    cursor: pointer;
-}
-
-
-.release-remessa-history-item button:hover {
-    background: #feecec;
-    color: #c62828;
-}
-
-
-@media (max-width: 520px) {
-    .release-remessa-grid {
-        grid-template-columns:
-            repeat(2, minmax(0, 1fr));
-    }
-}
-
-/* REMESSA OBRIGATÓRIA DO INTELLICASH */
-
-.release-intellicash-remessa-required {
-    grid-column: 1 / -1;
-
-    margin-top: 2px;
-    padding: 9px 11px;
-
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
-    gap: 14px;
-
-    background: #fff8f1;
-
-    border:
-        1px solid
-        #ffd7b5;
-
-    border-radius: 8px;
-}
-
-
-.release-intellicash-remessa-required > div {
-    min-width: 0;
-
-    display: flex;
-    flex-direction: column;
-
-    gap: 2px;
-}
-
-
-.release-intellicash-remessa-required > div strong {
-    color: #b45309;
-
-    font-size: 11px;
-    font-weight: 700;
-}
-
-
-.release-intellicash-remessa-required > div span {
-    color: #7a838c;
-
-    font-size: 10px;
-    line-height: 1.35;
-}
-
-
-.release-intellicash-remessa-required label {
-    width: 150px;
-
+    width: 25px;
+    height: 25px;
     flex-shrink: 0;
 
     display: flex;
-    flex-direction: column;
+    align-items: center;
+    justify-content: center;
 
-    gap: 4px;
-}
-
-
-.release-intellicash-remessa-required label span {
-    color: #667085;
-
-    font-size: 9px;
-    font-weight: 700;
-
-    white-space: nowrap;
-}
-
-
-.release-intellicash-remessa-required input {
-    width: 100%;
-    height: 32px;
-
-    padding: 0 8px;
-
-    box-sizing: border-box;
-
-    border:
-        1px solid
-        #efb47e;
-
+    border: 1px solid var(--iws-border);
     border-radius: 6px;
 
-    outline: none;
+    background: var(--iws-canvas);
+    color: var(--iws-muted);
 
-    background: #ffffff;
-
-    color: #36414b;
-
-    font-size: 12px;
+    cursor: pointer;
+    transition: .2s;
 }
 
-
-.release-intellicash-remessa-required input:focus {
-    border-color: #31ACC1;
-
-    box-shadow:
-        0 0 0 3px
-        rgba(245, 130, 32, 0.09);
+.release-remessa-history-item button:hover {
+    background: var(--iws-danger-bg);
+    color: var(--iws-danger);
+    border-color: var(--iws-danger-border);
 }
 
+/* =========================================================
+   BOTÃO SALVAR
+   ========================================================= */
+
+.release-save {
+    width: 100%;
+    min-height: 42px;
+    margin-top: 15px;
+    padding: 0 16px;
+
+    border: 1px solid var(--iws-turquoise);
+    border-radius: 9px;
+
+    background: var(--iws-navy);
+    color: #FFFFFF;
+
+    font-family: var(--iws-font-body);
+    font-size: 11px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: background .2s, border-color .2s, transform .2s;
+}
+
+.release-save:hover:not(:disabled) {
+    background: var(--iws-turquoise);
+    border-color: var(--iws-turquoise);
+    color: var(--iws-navy);
+}
+
+.release-save:active:not(:disabled) {
+    transform: translateY(1px);
+}
+
+.release-save:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+/* =========================================================
+   MODO ESCURO
+   ========================================================= */
+
+html.dark .release-drawer {
+    background: var(--iws-surface);
+    border-left-color: var(--iws-border);
+    box-shadow: -12px 0 36px rgba(0, 0, 0, .28);
+}
+
+/* Cabeçalho */
+
+html.dark .release-drawer-header {
+    background: var(--iws-surface);
+    border-bottom-color: var(--iws-border);
+}
+
+html.dark .release-drawer-header h2 {
+    color: var(--iws-turquoise);
+}
+
+html.dark .release-drawer-header span {
+    color: var(--iws-muted);
+}
+
+html.dark .release-drawer-header button {
+    background: var(--iws-canvas);
+    color: var(--iws-muted);
+    border-color: var(--iws-border);
+}
+
+html.dark .release-drawer-header button:hover {
+    background: var(--iws-info-bg);
+    color: var(--iws-info);
+    border-color: var(--iws-turquoise);
+}
+
+/* Campos */
+
+html.dark .release-field label {
+    color: var(--iws-ink);
+}
+
+html.dark .release-field input {
+    background: var(--iws-canvas);
+    color: var(--iws-ink);
+    border-color: var(--iws-border);
+}
+
+html.dark .release-field input:focus {
+    border-color: var(--iws-turquoise);
+    box-shadow: 0 0 0 3px rgba(49, 172, 193, .14);
+}
+
+html.dark .release-field-hint {
+    color: var(--iws-muted);
+}
+
+/* Avisos */
+
+html.dark .release-reference {
+    background: var(--iws-info-bg);
+    border-color: var(--iws-info-border);
+    border-left-color: var(--iws-turquoise);
+}
+
+html.dark .release-reference strong {
+    color: var(--iws-info);
+}
+
+html.dark .release-reference span {
+    color: var(--iws-muted);
+}
+
+html.dark .release-inheritance-note {
+    background: var(--iws-canvas);
+    border-color: var(--iws-border);
+}
+
+html.dark .release-inheritance-note > strong,
+html.dark .release-inheritance-note span strong {
+    color: var(--iws-ink);
+}
+
+html.dark .release-inheritance-note span {
+    color: var(--iws-muted);
+}
+
+html.dark .release-inherited-badge {
+    background: var(--iws-info-bg);
+    border-color: var(--iws-info-border);
+    color: var(--iws-info);
+}
+
+html.dark .release-system-version-inherited {
+    background: var(--iws-canvas) !important;
+    color: var(--iws-muted) !important;
+}
+
+/* Divisor */
+
+html.dark .release-divider {
+    border-bottom-color: var(--iws-border);
+    color: var(--iws-muted);
+}
+
+/* Controles TV */
+
+html.dark .release-tv-controls {
+    background: var(--iws-canvas);
+    border-color: var(--iws-border);
+}
+
+html.dark .release-tv-controls-text strong {
+    color: var(--iws-turquoise);
+}
+
+html.dark .release-tv-controls-text span {
+    color: var(--iws-muted);
+}
+
+html.dark .release-tv-actions button {
+    background: var(--iws-surface);
+    color: var(--iws-info);
+    border-color: var(--iws-border);
+}
+
+html.dark .release-tv-actions button:last-child {
+    color: var(--iws-muted);
+}
+
+html.dark .release-tv-actions button:hover {
+    background: var(--iws-info-bg);
+    border-color: var(--iws-turquoise);
+    color: var(--iws-info);
+}
+
+/* Sistemas */
+
+html.dark .release-system-row {
+    background: var(--iws-surface);
+    border-color: var(--iws-border);
+}
+
+html.dark .release-system-row:hover {
+    border-color: var(--iws-turquoise);
+}
+
+html.dark .release-system-name {
+    color: var(--iws-ink);
+}
+
+html.dark .release-system-name small {
+    background: var(--iws-info-bg);
+    border-color: var(--iws-info-border);
+    color: var(--iws-info);
+}
+
+html.dark .release-system-version,
+html.dark .release-system-executable {
+    background: var(--iws-canvas);
+    color: var(--iws-ink);
+    border-color: var(--iws-border);
+}
+
+html.dark .release-system-version:focus,
+html.dark .release-system-executable:focus {
+    border-color: var(--iws-turquoise);
+    box-shadow: 0 0 0 3px rgba(49, 172, 193, .14);
+}
+
+html.dark .release-system-version::placeholder,
+html.dark .release-system-executable::placeholder {
+    color: var(--iws-muted);
+}
+
+html.dark .release-tv-toggle {
+    color: var(--iws-muted);
+}
+
+html.dark .release-tv-toggle-active {
+    color: var(--iws-success);
+}
+
+html.dark .release-system-row-reference {
+    background: var(--iws-info-bg);
+    border-color: var(--iws-info-border);
+}
+
+html.dark .release-system-row-reference .release-system-name,
+html.dark .release-system-row-reference .release-system-version {
+    color: var(--iws-info);
+}
+
+html.dark .release-system-row-reference .release-system-version {
+    border-color: var(--iws-info-border);
+}
+
+/* Edição de compatibilidade */
+
+html.dark .release-compatibility-edit {
+    background: var(--iws-surface);
+    color: var(--iws-info);
+    border-color: var(--iws-border);
+}
+
+html.dark .release-compatibility-edit:hover:not(:disabled) {
+    background: var(--iws-info-bg);
+    border-color: var(--iws-turquoise);
+}
+
+/* Nova remessa */
+
+html.dark .release-intellicash-remessa-required {
+    background: rgba(253, 185, 19, .07);
+    border-color: rgba(253, 185, 19, .3);
+}
+
+html.dark .release-intellicash-remessa-required > div strong {
+    color: #F6C86B;
+}
+
+html.dark .release-intellicash-remessa-required > div span {
+    color: var(--iws-muted);
+}
+
+html.dark .release-intellicash-remessa-required label span {
+    color: var(--iws-ink);
+}
+
+html.dark .release-intellicash-remessa-required input {
+    background: var(--iws-canvas);
+    color: var(--iws-ink);
+    border-color: rgba(253, 185, 19, .4);
+}
+
+html.dark .release-intellicash-remessa-required input:focus {
+    border-color: var(--iws-turquoise);
+    box-shadow: 0 0 0 3px rgba(49, 172, 193, .14);
+}
+
+/* Componentes de remessa */
+
+html.dark .release-remessa-box {
+    background: var(--iws-canvas);
+    border-color: var(--iws-border);
+}
+
+html.dark .release-remessa-heading strong {
+    color: var(--iws-turquoise);
+}
+
+html.dark .release-remessa-heading span,
+html.dark .release-remessa-grid label span,
+html.dark .release-remessa-history-heading span {
+    color: var(--iws-muted);
+}
+
+html.dark .release-remessa-field label,
+html.dark .release-remessa-history-heading strong {
+    color: var(--iws-ink);
+}
+
+html.dark .release-remessa-field input,
+html.dark .release-remessa-grid input {
+    background: var(--iws-surface);
+    color: var(--iws-ink);
+    border-color: var(--iws-border);
+}
+
+html.dark .release-remessa-grid input:focus,
+html.dark .release-remessa-field input:focus {
+    border-color: var(--iws-turquoise);
+    box-shadow: 0 0 0 3px rgba(49, 172, 193, .14);
+}
+
+html.dark .release-remessa-add {
+    background: var(--iws-turquoise);
+    color: var(--iws-navy);
+}
+
+html.dark .release-remessa-add:hover {
+    background: var(--iws-navy);
+    color: #FFFFFF;
+}
+
+html.dark .release-remessa-history-item {
+    background: var(--iws-surface);
+    border-color: var(--iws-border);
+}
+
+html.dark .release-remessa-history-item strong {
+    color: var(--iws-ink);
+}
+
+html.dark .release-remessa-history-item span {
+    color: var(--iws-muted);
+}
+
+html.dark .release-remessa-history-item button {
+    background: var(--iws-canvas);
+    color: var(--iws-muted);
+    border-color: var(--iws-border);
+}
+
+html.dark .release-remessa-history-item button:hover {
+    background: var(--iws-danger-bg);
+    color: var(--iws-danger);
+    border-color: var(--iws-danger-border);
+}
+
+/* Salvar */
+
+html.dark .release-save {
+    background: var(--iws-turquoise);
+    color: var(--iws-navy);
+    border-color: var(--iws-turquoise);
+}
+
+html.dark .release-save:hover:not(:disabled) {
+    background: var(--iws-navy);
+    color: #FFFFFF;
+    border-color: var(--iws-navy);
+}
+
+/* =========================================================
+   RESPONSIVIDADE
+   ========================================================= */
+
+@media (max-width: 720px) {
+    .release-drawer {
+        width: 100%;
+    }
+
+    .release-drawer-body {
+        padding: 16px 14px 20px;
+    }
+
+    .release-tv-controls {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .release-tv-actions {
+        width: 100%;
+    }
+
+    .release-tv-actions button {
+        flex: 1;
+    }
+
+    .release-system-row {
+        grid-template-columns:
+            minmax(120px, 1fr)
+            minmax(115px, .9fr)
+            minmax(110px, .8fr)
+            96px;
+
+        gap: 7px;
+        padding: 7px;
+    }
+}
 
 @media (max-width: 520px) {
+    .release-drawer-header {
+        padding: 16px;
+    }
+
+    .release-drawer-header h2 {
+        font-size: 19px;
+    }
+
+    .release-drawer-body {
+        padding: 14px 12px 18px;
+    }
+
+    .release-system-row {
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        padding: 10px;
+    }
+
+    .release-system-name {
+        grid-column: 1 / -1;
+    }
+
+    .release-system-version-wrap,
+    .release-system-executable {
+        min-width: 0;
+    }
+
+    .release-tv-toggle {
+        grid-column: 1 / -1;
+        justify-content: flex-end;
+    }
+
+    .release-remessa-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
     .release-intellicash-remessa-required {
         align-items: stretch;
         flex-direction: column;
@@ -1022,346 +1305,47 @@
     }
 }
 
-/* =========================
-   MODO NOTURNO
-   ========================= */
+@media (max-width: 360px) {
+    .release-drawer-header {
+        padding: 14px 12px;
+    }
 
-html.dark .release-drawer {
-    background: #162131;
+    .release-drawer-header h2 {
+        font-size: 17px;
+    }
 
-    box-shadow:
-        -10px 0 30px
-        rgba(0, 0, 0, .32);
+    .release-drawer-header span {
+        font-size: 10px;
+    }
+
+    .release-drawer-body {
+        padding: 12px 10px 16px;
+    }
+
+    .release-system-row {
+        grid-template-columns: 1fr;
+    }
+
+    .release-system-name,
+    .release-tv-toggle {
+        grid-column: auto;
+    }
+
+    .release-tv-toggle {
+        justify-content: flex-start;
+    }
+
+    .release-compatibility-actions {
+        justify-content: flex-start;
+    }
 }
 
-
-/* CABEÇALHO */
-
-html.dark .release-drawer-header {
-    border-bottom-color: #263548;
+@media (prefers-reduced-motion: reduce) {
+    .release-drawer *,
+    .release-drawer *::before,
+    .release-drawer *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+    }
 }
-
-html.dark .release-drawer-header h2 {
-    color: #60A5FA;
-}
-
-html.dark .release-drawer-header span {
-    color: #94A3B8;
-}
-
-html.dark .release-drawer-header button {
-    background: #1E293B;
-    color: #CBD5E1;
-}
-
-html.dark .release-drawer-header button:hover {
-    background: #263548;
-    color: #F1F5F9;
-}
-
-
-/* CAMPOS */
-
-html.dark .release-field label {
-    color: #CBD5E1;
-}
-
-html.dark .release-field input {
-    background: #1E293B;
-    color: #F1F5F9;
-    border-color: #334155;
-}
-
-html.dark .release-field input:focus {
-    border-color: #60A5FA;
-
-    box-shadow:
-        0 0 0 3px
-        rgba(96, 165, 250, .10);
-}
-
-
-/* AVISO */
-
-html.dark .release-reference {
-    background: #142235;
-
-    border-left-color: #60A5FA;
-}
-
-html.dark .release-reference strong {
-    color: #60A5FA;
-}
-
-html.dark .release-reference span {
-    color: #A3B0BF;
-}
-
-
-/* DIVISOR */
-
-html.dark .release-divider {
-    border-bottom-color: #263548;
-    color: #94A3B8;
-}
-
-
-/* CONTROLES DA TV */
-
-html.dark .release-tv-controls {
-    background: #142235;
-    border-color: #29415B;
-}
-
-html.dark .release-tv-controls-text strong {
-    color: #60A5FA;
-}
-
-html.dark .release-tv-controls-text span {
-    color: #94A3B8;
-}
-
-html.dark .release-tv-actions button {
-    background: #1E293B;
-    color: #60A5FA;
-    border-color: #334155;
-}
-
-html.dark .release-tv-actions button:last-child {
-    color: #AAB6C4;
-}
-
-html.dark .release-tv-actions button:hover {
-    border-color: #60A5FA;
-    background: #223249;
-}
-
-
-/* LISTA DOS SISTEMAS */
-
-html.dark .release-system-row {
-    background: #1B2737;
-    border-color: #2C3B4E;
-}
-
-html.dark .release-system-name {
-    color: #CBD5E1;
-}
-
-html.dark .release-system-name small {
-    background: rgba(59, 130, 246, .12);
-    color: #60A5FA;
-}
-
-
-/* INPUTS DE SISTEMA */
-
-html.dark .release-system-version,
-html.dark .release-system-executable {
-    background: #111C2B;
-    color: #E2E8F0;
-    border-color: #334155;
-}
-
-html.dark .release-system-version:focus,
-html.dark .release-system-executable:focus {
-    border-color: #60A5FA;
-
-    box-shadow:
-        0 0 0 3px
-        rgba(96, 165, 250, .10);
-}
-
-
-/* TOGGLE TV */
-
-html.dark .release-tv-toggle {
-    color: #94A3B8;
-}
-
-html.dark .release-tv-toggle-active {
-    color: #86EFAC;
-}
-
-
-/* INTELLICASH */
-
-html.dark .release-system-row-reference {
-    background: rgba(59, 130, 246, .08);
-    border-color: rgba(96, 165, 250, .30);
-}
-
-html.dark .release-system-row-reference
-.release-system-name {
-    color: #60A5FA;
-}
-
-html.dark .release-system-row-reference
-.release-system-version {
-    border-color: rgba(96, 165, 250, .45);
-    color: #93C5FD;
-}
-
-
-/* HERANÇA */
-
-html.dark .release-inheritance-note {
-    background: #151F2E;
-    border-color: #263548;
-}
-
-html.dark .release-inheritance-note strong {
-    color: #CBD5E1;
-}
-
-html.dark .release-inheritance-note span {
-    color: #94A3B8;
-}
-
-html.dark .release-system-version-inherited {
-    background: #151F2E !important;
-    color: #94A3B8 !important;
-}
-
-html.dark .release-inherited-badge {
-    background: rgba(59, 130, 246, .12);
-    color: #60A5FA;
-}
-
-html.dark .release-field-hint {
-    color: #7C8CA1;
-}
-
-
-/* REMESSA */
-
-html.dark .release-remessa-box {
-    background: #142235;
-    border-color: #29415B;
-}
-
-html.dark .release-remessa-heading strong {
-    color: #60A5FA;
-}
-
-html.dark .release-remessa-heading span {
-    color: #94A3B8;
-}
-
-html.dark .release-remessa-field label {
-    color: #CBD5E1;
-}
-
-html.dark .release-remessa-field input,
-html.dark .release-remessa-grid input {
-    background: #1E293B;
-    color: #F1F5F9;
-    border-color: #334155;
-}
-
-html.dark .release-remessa-grid label span {
-    color: #94A3B8;
-}
-
-html.dark .release-remessa-grid input:focus,
-html.dark .release-remessa-field input:focus {
-    border-color: #60A5FA;
-
-    box-shadow:
-        0 0 0 3px
-        rgba(96, 165, 250, .10);
-}
-
-
-/* HISTÓRICO DENTRO DO DRAWER */
-
-html.dark .release-remessa-history-heading strong {
-    color: #CBD5E1;
-}
-
-html.dark .release-remessa-history-heading span {
-    color: #7C8CA1;
-}
-
-html.dark .release-remessa-history-item {
-    background: #1B2737;
-    border-color: #2C3B4E;
-}
-
-html.dark .release-remessa-history-item strong {
-    color: #CBD5E1;
-}
-
-html.dark .release-remessa-history-item span {
-    color: #94A3B8;
-}
-
-html.dark .release-remessa-history-item button {
-    background: #263548;
-    color: #94A3B8;
-}
-
-html.dark .release-remessa-history-item button:hover {
-    background: rgba(239, 68, 68, .12);
-    color: #F87171;
-}
-
-
-/* REMESSA OBRIGATÓRIA INTELLICASH */
-
-html.dark .release-intellicash-remessa-required {
-    background: rgba(245, 130, 32, .08);
-
-    border-color:
-        rgba(245, 130, 32, .28);
-}
-
-html.dark .release-intellicash-remessa-required > div strong {
-    color: #FB923C;
-}
-
-html.dark .release-intellicash-remessa-required > div span {
-    color: #A3B0BF;
-}
-
-html.dark .release-intellicash-remessa-required label span {
-    color: #CBD5E1;
-}
-
-html.dark .release-intellicash-remessa-required input {
-    background: #1E293B;
-    color: #F1F5F9;
-
-    border-color:
-        rgba(245, 130, 32, .45);
-}
-
-html.dark .release-intellicash-remessa-required input:focus {
-    border-color: #31ACC1;
-
-    box-shadow:
-        0 0 0 3px
-        rgba(245, 130, 32, .12);
-}
-/* Compatibilidade: ações em fluxo normal, sem sobreposição. */
-.release-compatibility-actions {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 4px;
-    margin-top: 4px;
-}
-.release-compatibility-actions .release-inherited-badge { white-space: nowrap; }
-.release-compatibility-edit {
-    border: 1px solid #d8dee5;
-    border-radius: 6px;
-    padding: 2px 5px;
-    background: #fff;
-    color: #01273E;
-    font-size: 10px;
-    font-weight: 700;
-    cursor: pointer;
-}
-.release-compatibility-edit:disabled { opacity: .65; cursor: default; }
-html.dark .release-compatibility-edit { background: #1e293b; color: #93c5fd; border-color: #475569; }

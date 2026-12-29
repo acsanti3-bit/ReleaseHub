@@ -1,12 +1,13 @@
 
 /* =========================================================
    IWS RELEASEHUB
-   Estrutura principal da aplicação
+   ESTRUTURA PRINCIPAL DA APLICAÇÃO
    ========================================================= */
 
 .layout {
     display: flex;
     width: 100%;
+    min-width: 0;
     min-height: 100vh;
     overflow: hidden;
 
@@ -14,8 +15,8 @@
     color: var(--iws-ink);
 
     transition:
-        background 0.25s ease,
-        color 0.25s ease;
+        background .25s ease,
+        color .25s ease;
 }
 
 /* =========================================================
@@ -23,9 +24,11 @@
    ========================================================= */
 
 .content {
-    flex: 1;
+    flex: 1 1 auto;
     min-width: 0;
+    width: 0;
     height: 100vh;
+    box-sizing: border-box;
     padding: 30px;
 
     overflow-x: hidden;
@@ -34,14 +37,34 @@
     background: var(--iws-canvas);
     color: var(--iws-ink);
 
+    scrollbar-width: thin;
+    scrollbar-color: var(--iws-border) transparent;
+
     transition:
-        background 0.25s ease,
-        color 0.25s ease;
+        background .25s ease,
+        color .25s ease;
+}
+
+.content::-webkit-scrollbar {
+    width: 8px;
+}
+
+.content::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.content::-webkit-scrollbar-thumb {
+    background: var(--iws-border);
+    border-radius: 999px;
+}
+
+.content::-webkit-scrollbar-thumb:hover {
+    background: var(--iws-muted);
 }
 
 /* =========================================================
    BOTÃO DE TEMA
-   Mantido para compatibilidade com componentes existentes.
+   MANTIDO PARA COMPATIBILIDADE
    ========================================================= */
 
 .theme-toggle {
@@ -56,6 +79,7 @@
 
     width: 42px;
     height: 42px;
+    box-sizing: border-box;
 
     border: 1px solid var(--iws-border);
     border-radius: 12px;
@@ -69,30 +93,39 @@
     box-shadow: var(--iws-shadow-soft);
 
     transition:
-        background 0.2s ease,
-        border-color 0.2s ease,
-        color 0.2s ease,
-        transform 0.2s ease,
-        box-shadow 0.2s ease;
+        background .2s ease,
+        border-color .2s ease,
+        color .2s ease,
+        transform .2s ease,
+        box-shadow .2s ease;
 }
 
 .theme-toggle:hover {
     transform: translateY(-1px);
+    box-shadow: var(--iws-shadow);
 }
 
 .theme-toggle:focus-visible {
-    outline: 3px solid rgba(49, 172, 193, 0.35);
+    outline: 3px solid rgba(49, 172, 193, .35);
     outline-offset: 2px;
 }
 
 /* =========================================================
-   MODO NOTURNO
+   MODO ESCURO
    ========================================================= */
 
 html.dark .layout,
 html.dark .content {
     background: var(--iws-canvas);
     color: var(--iws-ink);
+}
+
+html.dark .content::-webkit-scrollbar-thumb {
+    background: var(--iws-border);
+}
+
+html.dark .content::-webkit-scrollbar-thumb:hover {
+    background: var(--iws-muted);
 }
 
 html.dark .theme-toggle {

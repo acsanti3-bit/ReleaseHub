@@ -951,3 +951,615 @@ html.dark .redmine-monitor-footer {
 html.dark .redmine-monitor-footer strong {
     color: #60A5FA;
 }
+
+
+/* =========================================================
+   REDMINE PROJECTS MONITOR
+   IDENTIDADE VISUAL IWS
+   Overrides de padronização
+   ========================================================= */
+
+.redmine-monitor {
+    background: var(--iws-surface);
+    border: 1px solid var(--iws-border);
+    border-radius: 16px;
+    box-shadow: var(--iws-shadow-soft);
+    color: var(--iws-ink);
+}
+
+.redmine-monitor-header h2 {
+    color: var(--iws-navy);
+    font-family: var(--iws-font-heading);
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.redmine-monitor-header p {
+    color: var(--iws-muted);
+}
+
+.redmine-monitor-eyebrow {
+    color: var(--iws-turquoise);
+    font-family: var(--iws-font-body);
+    font-size: 10px;
+    letter-spacing: .7px;
+}
+
+/* =========================================================
+   BOTÃO DE ATUALIZAÇÃO
+   ========================================================= */
+
+.redmine-monitor-refresh {
+    background: var(--iws-surface);
+    border-color: var(--iws-border);
+    color: var(--iws-navy);
+    font-family: var(--iws-font-body);
+}
+
+.redmine-monitor-refresh:hover:not(:disabled) {
+    background: var(--iws-info-bg);
+    border-color: var(--iws-turquoise);
+    color: var(--iws-info);
+}
+
+.redmine-monitor-refresh:focus-visible {
+    outline: 3px solid rgba(49, 172, 193, .25);
+    outline-offset: 2px;
+}
+
+/* =========================================================
+   INDICADORES
+   ========================================================= */
+
+.redmine-monitor-summary > div {
+    background: var(--iws-canvas);
+    border-color: var(--iws-border);
+    border-radius: 12px;
+}
+
+.redmine-monitor-summary span {
+    color: var(--iws-muted);
+    font-family: var(--iws-font-body);
+}
+
+.redmine-monitor-summary strong {
+    color: var(--iws-navy);
+    font-family: var(--iws-font-heading);
+    font-variant-numeric: tabular-nums;
+}
+
+.redmine-monitor-summary .is-highlighted,
+.redmine-monitor-summary .is-outside-releasehub {
+    background: var(--iws-info-bg);
+    border-color: var(--iws-info-border);
+}
+
+.redmine-monitor-summary .is-highlighted strong,
+.redmine-monitor-summary .is-outside-releasehub strong {
+    color: var(--iws-info);
+}
+
+/* =========================================================
+   PESQUISA E FILTROS
+   ========================================================= */
+
+.redmine-monitor-controls {
+    background: var(--iws-canvas);
+    border-color: var(--iws-border);
+    border-radius: 12px;
+}
+
+.redmine-monitor-search {
+    background: var(--iws-surface);
+    border-color: var(--iws-border);
+    color: var(--iws-muted);
+}
+
+.redmine-monitor-search:focus-within {
+    border-color: var(--iws-turquoise);
+    box-shadow: 0 0 0 3px rgba(49, 172, 193, .12);
+}
+
+.redmine-monitor-search input {
+    color: var(--iws-ink);
+    font-family: var(--iws-font-body);
+}
+
+.redmine-monitor-search input::placeholder {
+    color: var(--iws-muted);
+}
+
+.redmine-monitor-filter {
+    background: var(--iws-surface);
+    border-color: var(--iws-border);
+    color: var(--iws-muted);
+    font-family: var(--iws-font-body);
+}
+
+.redmine-monitor-filter:hover,
+.redmine-monitor-filter.is-active {
+    background: var(--iws-info-bg);
+    border-color: var(--iws-turquoise);
+    color: var(--iws-info);
+}
+
+.redmine-monitor-filter:focus-visible {
+    outline: 3px solid rgba(49, 172, 193, .25);
+    outline-offset: 2px;
+}
+
+/* =========================================================
+   ERROS
+   ========================================================= */
+
+.redmine-monitor-error {
+    background: var(--iws-danger-bg);
+    border-color: var(--iws-danger-border);
+    color: var(--iws-danger);
+    border-radius: 10px;
+}
+
+/* =========================================================
+   SEÇÕES
+   ========================================================= */
+
+.redmine-monitor-section-header {
+    border-bottom-color: var(--iws-border);
+}
+
+.redmine-monitor-section-header span {
+    color: var(--iws-turquoise);
+}
+
+.redmine-monitor-section-header h3 {
+    color: var(--iws-navy);
+    font-family: var(--iws-font-heading);
+    font-weight: 700;
+}
+
+.redmine-monitor-section-header > strong {
+    background: var(--iws-info-bg);
+    color: var(--iws-info);
+    font-family: var(--iws-font-heading);
+}
+
+.redmine-monitor-section-header.is-secondary span {
+    color: var(--iws-muted);
+}
+
+.redmine-monitor-section-header.is-secondary h3 {
+    color: var(--iws-ink);
+}
+
+.redmine-monitor-section-header.is-secondary > strong {
+    background: var(--iws-canvas);
+    color: var(--iws-muted);
+}
+
+/* =========================================================
+   CARDS DE PROJETOS
+   ========================================================= */
+
+.redmine-monitor-project {
+    background: var(--iws-surface);
+    border-color: var(--iws-border);
+    border-left-color: var(--iws-navy);
+    border-radius: 12px;
+    box-shadow: var(--iws-shadow-soft);
+}
+
+.redmine-monitor-project:hover {
+    border-color: var(--iws-turquoise);
+    box-shadow: var(--iws-shadow);
+}
+
+.redmine-monitor-project.has-no-open-tasks {
+    background: var(--iws-canvas);
+    border-left-color: var(--iws-muted);
+}
+
+.redmine-monitor-project.is-outside-releasehub {
+    border-left-color: var(--iws-turquoise);
+}
+
+.redmine-monitor-project-header > div > a {
+    color: var(--iws-navy);
+    font-family: var(--iws-font-heading);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.redmine-monitor-project-header > div > a:hover {
+    color: var(--iws-turquoise);
+}
+
+.redmine-monitor-project-meta > span {
+    color: var(--iws-muted);
+}
+
+.redmine-monitor-project-meta > strong {
+    background: var(--iws-info-bg);
+    border-color: var(--iws-info-border);
+    color: var(--iws-info);
+}
+
+/* =========================================================
+   TOTAL DE TAREFAS
+   ========================================================= */
+
+.redmine-monitor-total {
+    background: var(--iws-info-bg);
+    color: var(--iws-info);
+}
+
+a.redmine-monitor-total:hover {
+    background: var(--iws-turquoise);
+    color: #FFFFFF;
+}
+
+.redmine-monitor-total.is-zero {
+    background: var(--iws-canvas);
+    color: var(--iws-muted);
+}
+
+/* =========================================================
+   SITUAÇÕES DO REDMINE
+   As cores dos indicadores inline do TSX são preservadas.
+   ========================================================= */
+
+.redmine-monitor-statuses a {
+    background: var(--iws-canvas);
+    border-color: var(--iws-border);
+    color: var(--iws-ink);
+    font-family: var(--iws-font-body);
+}
+
+.redmine-monitor-statuses a:hover {
+    background: var(--iws-info-bg);
+    border-color: var(--iws-turquoise);
+    color: var(--iws-info);
+}
+
+.redmine-monitor-statuses strong {
+    color: var(--iws-ink);
+    font-variant-numeric: tabular-nums;
+}
+
+.redmine-monitor-statuses a:focus-visible,
+.redmine-monitor-project-header a:focus-visible,
+.redmine-monitor-zero-project:focus-visible,
+.redmine-monitor-total:focus-visible {
+    outline: 3px solid rgba(49, 172, 193, .3);
+    outline-offset: 2px;
+}
+
+/* =========================================================
+   PROJETOS SEM TAREFAS
+   ========================================================= */
+
+.redmine-monitor-zero-project {
+    background: var(--iws-canvas);
+    border-color: var(--iws-border);
+    border-left-color: var(--iws-muted);
+    border-radius: 9px;
+}
+
+.redmine-monitor-zero-project:hover {
+    background: var(--iws-info-bg);
+    border-color: var(--iws-turquoise);
+}
+
+.redmine-monitor-zero-project.is-outside-releasehub {
+    border-left-color: var(--iws-turquoise);
+}
+
+.redmine-monitor-zero-project > div:first-child strong {
+    color: var(--iws-navy);
+    font-family: var(--iws-font-body);
+}
+
+.redmine-monitor-zero-project > div:first-child span {
+    color: var(--iws-muted);
+}
+
+.redmine-monitor-zero-meta {
+    color: var(--iws-muted);
+}
+
+/* =========================================================
+   CARREGAMENTO E ESTADOS VAZIOS
+   ========================================================= */
+
+.redmine-monitor-loading {
+    background: var(--iws-canvas);
+    border-color: var(--iws-border);
+    color: var(--iws-muted);
+}
+
+.redmine-monitor-loading strong {
+    color: var(--iws-navy);
+    font-family: var(--iws-font-heading);
+}
+
+.redmine-monitor-loading span {
+    color: var(--iws-muted);
+}
+
+.redmine-monitor-loader {
+    border-color: var(--iws-border);
+    border-top-color: var(--iws-turquoise);
+}
+
+.redmine-monitor-empty {
+    border-color: var(--iws-border);
+    color: var(--iws-muted);
+}
+
+.redmine-monitor-empty strong {
+    color: var(--iws-navy);
+}
+
+.redmine-monitor-no-tasks {
+    border-color: var(--iws-border);
+    color: var(--iws-muted);
+}
+
+/* =========================================================
+   RODAPÉ
+   ========================================================= */
+
+.redmine-monitor-footer {
+    border-top-color: var(--iws-border);
+    color: var(--iws-muted);
+    font-family: var(--iws-font-body);
+}
+
+.redmine-monitor-footer strong {
+    color: var(--iws-navy);
+}
+
+/* =========================================================
+   MODO ESCURO IWS
+   ========================================================= */
+
+html.dark .redmine-monitor {
+    background: var(--iws-surface);
+    border-color: var(--iws-border);
+    box-shadow: var(--iws-shadow-soft);
+    color: var(--iws-ink);
+}
+
+html.dark .redmine-monitor-header h2,
+html.dark .redmine-monitor-section-header h3 {
+    color: var(--iws-turquoise);
+}
+
+html.dark .redmine-monitor-header p,
+html.dark .redmine-monitor-summary span {
+    color: var(--iws-muted);
+}
+
+html.dark .redmine-monitor-refresh {
+    background: var(--iws-canvas);
+    border-color: var(--iws-border);
+    color: var(--iws-turquoise);
+}
+
+html.dark .redmine-monitor-refresh:hover:not(:disabled) {
+    background: var(--iws-info-bg);
+    border-color: var(--iws-turquoise);
+}
+
+html.dark .redmine-monitor-summary > div {
+    background: var(--iws-canvas);
+    border-color: var(--iws-border);
+}
+
+html.dark .redmine-monitor-summary strong {
+    color: var(--iws-ink);
+}
+
+html.dark .redmine-monitor-summary .is-highlighted,
+html.dark .redmine-monitor-summary .is-outside-releasehub {
+    background: var(--iws-info-bg);
+    border-color: var(--iws-info-border);
+}
+
+html.dark .redmine-monitor-summary .is-highlighted strong,
+html.dark .redmine-monitor-summary .is-outside-releasehub strong {
+    color: var(--iws-turquoise);
+}
+
+html.dark .redmine-monitor-controls {
+    background: var(--iws-canvas);
+    border-color: var(--iws-border);
+}
+
+html.dark .redmine-monitor-search,
+html.dark .redmine-monitor-filter {
+    background: var(--iws-surface);
+    border-color: var(--iws-border);
+    color: var(--iws-ink);
+}
+
+html.dark .redmine-monitor-search input {
+    color: var(--iws-ink);
+}
+
+html.dark .redmine-monitor-search input::placeholder {
+    color: var(--iws-muted);
+}
+
+html.dark .redmine-monitor-search:focus-within {
+    border-color: var(--iws-turquoise);
+    box-shadow: 0 0 0 3px rgba(49, 172, 193, .15);
+}
+
+html.dark .redmine-monitor-filter:hover,
+html.dark .redmine-monitor-filter.is-active {
+    background: var(--iws-info-bg);
+    border-color: var(--iws-turquoise);
+    color: var(--iws-turquoise);
+}
+
+html.dark .redmine-monitor-error {
+    background: var(--iws-danger-bg);
+    border-color: var(--iws-danger-border);
+    color: var(--iws-danger);
+}
+
+html.dark .redmine-monitor-section-header {
+    border-bottom-color: var(--iws-border);
+}
+
+html.dark .redmine-monitor-section-header span {
+    color: var(--iws-turquoise);
+}
+
+html.dark .redmine-monitor-section-header > strong {
+    background: var(--iws-info-bg);
+    color: var(--iws-turquoise);
+}
+
+html.dark .redmine-monitor-section-header.is-secondary span,
+html.dark .redmine-monitor-section-header.is-secondary h3 {
+    color: var(--iws-muted);
+}
+
+html.dark .redmine-monitor-section-header.is-secondary > strong {
+    background: var(--iws-canvas);
+    color: var(--iws-muted);
+}
+
+html.dark .redmine-monitor-project {
+    background: var(--iws-surface);
+    border-color: var(--iws-border);
+    border-left-color: var(--iws-turquoise);
+    box-shadow: var(--iws-shadow-soft);
+}
+
+html.dark .redmine-monitor-project:hover {
+    border-color: var(--iws-turquoise);
+    box-shadow: var(--iws-shadow);
+}
+
+html.dark .redmine-monitor-project.has-no-open-tasks {
+    background: var(--iws-canvas);
+    border-left-color: var(--iws-muted);
+}
+
+html.dark .redmine-monitor-project.is-outside-releasehub {
+    border-left-color: var(--iws-turquoise);
+}
+
+html.dark .redmine-monitor-project-header > div > a {
+    color: var(--iws-turquoise);
+}
+
+html.dark .redmine-monitor-project-header > div > a:hover {
+    color: var(--iws-ink);
+}
+
+html.dark .redmine-monitor-project-meta > span {
+    color: var(--iws-muted);
+}
+
+html.dark .redmine-monitor-project-meta > strong {
+    background: var(--iws-info-bg);
+    border-color: var(--iws-info-border);
+    color: var(--iws-turquoise);
+}
+
+html.dark .redmine-monitor-total {
+    background: var(--iws-info-bg);
+    color: var(--iws-turquoise);
+}
+
+html.dark a.redmine-monitor-total:hover {
+    background: var(--iws-turquoise);
+    color: var(--iws-canvas);
+}
+
+html.dark .redmine-monitor-total.is-zero {
+    background: var(--iws-canvas);
+    color: var(--iws-muted);
+}
+
+html.dark .redmine-monitor-statuses a {
+    background: var(--iws-canvas);
+    border-color: var(--iws-border);
+    color: var(--iws-ink);
+}
+
+html.dark .redmine-monitor-statuses a:hover {
+    background: var(--iws-info-bg);
+    border-color: var(--iws-turquoise);
+    color: var(--iws-turquoise);
+}
+
+html.dark .redmine-monitor-statuses strong {
+    color: var(--iws-ink);
+}
+
+html.dark .redmine-monitor-zero-project {
+    background: var(--iws-canvas);
+    border-color: var(--iws-border);
+    border-left-color: var(--iws-muted);
+}
+
+html.dark .redmine-monitor-zero-project:hover {
+    background: var(--iws-info-bg);
+    border-color: var(--iws-turquoise);
+}
+
+html.dark .redmine-monitor-zero-project.is-outside-releasehub {
+    border-left-color: var(--iws-turquoise);
+}
+
+html.dark .redmine-monitor-zero-project > div:first-child strong {
+    color: var(--iws-turquoise);
+}
+
+html.dark .redmine-monitor-zero-project > div:first-child span,
+html.dark .redmine-monitor-zero-meta {
+    color: var(--iws-muted);
+}
+
+html.dark .redmine-monitor-loading {
+    background: var(--iws-canvas);
+    border-color: var(--iws-border);
+    color: var(--iws-muted);
+}
+
+html.dark .redmine-monitor-loading strong,
+html.dark .redmine-monitor-empty strong {
+    color: var(--iws-turquoise);
+}
+
+html.dark .redmine-monitor-loading span,
+html.dark .redmine-monitor-empty {
+    color: var(--iws-muted);
+}
+
+html.dark .redmine-monitor-loader {
+    border-color: var(--iws-border);
+    border-top-color: var(--iws-turquoise);
+}
+
+html.dark .redmine-monitor-empty,
+html.dark .redmine-monitor-no-tasks {
+    border-color: var(--iws-border);
+}
+
+html.dark .redmine-monitor-no-tasks {
+    color: var(--iws-muted);
+}
+
+html.dark .redmine-monitor-footer {
+    border-top-color: var(--iws-border);
+    color: var(--iws-muted);
+}
+
+html.dark .redmine-monitor-footer strong {
+    color: var(--iws-turquoise);
+}

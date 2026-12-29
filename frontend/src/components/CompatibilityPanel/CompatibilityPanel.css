@@ -1,716 +1,312 @@
-.compatibility-panel{
 
-    width:100%;
-
-    min-height:0;
-
-    display:grid;
-
-    grid-template-columns:
-        145px
-        minmax(0,1fr);
-
-    align-items:stretch;
-
-    background:#FFF;
-
-    border-radius:12px;
-
-    box-shadow:
-        0 3px 10px
-        rgba(0,0,0,.05);
-
-    box-sizing:border-box;
-
-    overflow:hidden;
-
+.compatibility-panel {
+    width: 100%;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 145px minmax(0, 1fr);
+    align-items: stretch;
+    background: var(--iws-surface);
+    color: var(--iws-ink);
+    border: 1px solid var(--iws-border);
+    border-radius: 12px;
+    box-shadow: var(--iws-shadow-soft);
+    box-sizing: border-box;
+    overflow: hidden;
+    transition:
+        background .2s ease,
+        border-color .2s ease,
+        box-shadow .2s ease;
 }
-
-
 
 /* TÍTULO */
 
-.compatibility-title{
-
-    min-width:0;
-
-    display:flex;
-
-    flex-direction:column;
-
-    align-items:center;
-
-    justify-content:center;
-
-    gap:3px;
-
-    padding:
-        8px
-        7px;
-
-    box-sizing:border-box;
-
-    text-align:center;
-
-    border-right:
-        1px solid
-        #E2E7EC;
-
+.compatibility-title {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    padding: 8px 7px;
+    box-sizing: border-box;
+    text-align: center;
+    border-right: 1px solid var(--iws-border);
 }
 
-
-
-.compatibility-title strong{
-
-    color:#01273E;
-
-    font-size:13px;
-
-    line-height:1.1;
-
-    font-weight:700;
-
-    white-space:normal;
-
+.compatibility-title strong {
+    color: var(--iws-navy);
+    font-family: var(--iws-font-heading);
+    font-size: 13px;
+    line-height: 1.2;
+    font-weight: 700;
+    white-space: normal;
 }
 
-
-
-.compatibility-title small{
-
-    color:#8C969F;
-
-    font-size:10.5px;
-
-    line-height:1.1;
-
-    font-weight:500;
-
-    white-space:nowrap;
-
+.compatibility-title small {
+    color: var(--iws-muted);
+    font-family: var(--iws-font-body);
+    font-size: 10.5px;
+    line-height: 1.1;
+    font-weight: 500;
+    white-space: nowrap;
 }
-
-
 
 /* LISTA COMPACTA */
 
-.compatibility-line{
+.compatibility-line {
+    --compatibility-columns: 10;
 
-    --compatibility-columns:10;
-
-    min-width:0;
-
-    display:flex;
-
-    flex-wrap:wrap;
-
-    align-items:stretch;
-
-    align-content:center;
-
-    justify-content:center;
-
+    min-width: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    align-content: center;
+    justify-content: center;
 }
 
-
-
-.compatibility-version{
-
-    min-width:0;
-
-    min-height:44px;
-
-    flex:
-        0
-        0
-        calc(
-            100% /
-            var(--compatibility-columns)
-        );
-
-    max-width:
-        calc(
-            100% /
-            var(--compatibility-columns)
-        );
-
-    display:flex;
-
-    flex-direction:column;
-
-    align-items:center;
-
-    justify-content:center;
-
-    gap:2px;
-
-    padding:
-        4px
-        6px;
-
-    box-sizing:border-box;
-
-    border-right:
-        1px solid
-        #E7EBEF;
-
-    border-bottom:
-        1px solid
-        #E7EBEF;
-
-    background:#FFF;
-
-    text-align:center;
-
-    position:relative;
-
+.compatibility-version {
+    min-width: 0;
+    min-height: 44px;
+    flex: 0 0 calc(100% / var(--compatibility-columns));
+    max-width: calc(100% / var(--compatibility-columns));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 4px 6px;
+    box-sizing: border-box;
+    border-right: 1px solid var(--iws-border);
+    border-bottom: 1px solid var(--iws-border);
+    background: var(--iws-surface);
+    text-align: center;
+    position: relative;
+    transition: background .2s ease;
 }
-
-
 
 /* LINK DO MANUAL DO INTELLICASH */
 
-.compatibility-wiki-link{
-
-    position:absolute;
-
-    top:5px;
-
-    right:5px;
-
-    width:24px;
-
-    height:24px;
-
-    display:inline-flex;
-
-    align-items:center;
-
-    justify-content:center;
-
-    border:1px solid #D7E2EC;
-
-    border-radius:7px;
-
-    background:#F7FAFC;
-
-    color:#01273E;
-
-    text-decoration:none;
-
-    box-sizing:border-box;
-
-    cursor:pointer;
-
+.compatibility-wiki-link {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    width: 24px;
+    height: 24px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--iws-border);
+    border-radius: 7px;
+    background: var(--iws-canvas);
+    color: var(--iws-navy);
+    text-decoration: none;
+    box-sizing: border-box;
+    cursor: pointer;
     transition:
         background .15s ease,
         border-color .15s ease,
+        color .15s ease,
         transform .15s ease;
-
 }
 
-
-
-.compatibility-wiki-link:hover{
-
-    background:#EAF3FB;
-
-    border-color:#B8D2E7;
-
-    transform:translateY(-1px);
-
+.compatibility-wiki-link:hover {
+    background: var(--iws-info-bg);
+    border-color: var(--iws-turquoise);
+    color: var(--iws-info);
+    transform: translateY(-1px);
 }
 
-
-
-.compatibility-wiki-link:focus-visible{
-
-    outline:2px solid #01273E;
-
-    outline-offset:2px;
-
+.compatibility-wiki-link:focus-visible {
+    outline: 2px solid var(--iws-turquoise);
+    outline-offset: 2px;
 }
-
-
 
 /* INFORMAÇÕES */
 
-.compatibility-system-info{
-
-    width:100%;
-
-    min-width:0;
-
-    height:100%;
-
-    display:flex;
-
-    flex-direction:column;
-
-    align-items:center;
-
-    justify-content:center;
-
-    gap:2px;
-
+.compatibility-system-info {
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
 }
 
-
-
-.compatibility-system-info strong{
-
-    width:100%;
-
-    color:#01273E;
-
-    font-size:12px;
-
-    line-height:1.15;
-
-    font-weight:700;
-
-    white-space:nowrap;
-
-    overflow:hidden;
-
-    text-overflow:ellipsis;
-
+.compatibility-system-info strong {
+    width: 100%;
+    color: var(--iws-navy);
+    font-family: var(--iws-font-heading);
+    font-size: 12px;
+    line-height: 1.15;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
-
-
-.compatibility-system-info small{
-
-    width:100%;
-
-    color:#45515C;
-
-    font-size:12px;
-
-    line-height:1.1;
-
-    font-weight:500;
-
-    white-space:nowrap;
-
-    overflow:hidden;
-
-    text-overflow:ellipsis;
-
+.compatibility-system-info small {
+    width: 100%;
+    color: var(--iws-muted);
+    font-family: var(--iws-font-body);
+    font-size: 12px;
+    line-height: 1.1;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
-
-
 
 /* SISTEMA SEM VERSÃO */
 
-.compatibility-version-empty{
-
-    background:#FAFCFD;
-
+.compatibility-version-empty {
+    background: var(--iws-canvas);
 }
 
-
-
-.compatibility-version-empty
-
-.compatibility-system-info strong{
-
-    color:#78909C;
-
+.compatibility-version-empty .compatibility-system-info strong {
+    color: var(--iws-muted);
+    opacity: .8;
 }
 
-
-
-.compatibility-version-empty
-
-.compatibility-system-info small{
-
-    color:#B0B8BF;
-
+.compatibility-version-empty .compatibility-system-info small {
+    color: var(--iws-muted);
+    opacity: .65;
 }
-
-
 
 /* VAZIO OU CARREGAMENTO */
 
-.compatibility-empty{
-
-    min-width:0;
-
-    min-height:76px;
-
-    display:flex;
-
-    align-items:center;
-
-    justify-content:center;
-
-    padding:
-        0
-        18px;
-
-    box-sizing:border-box;
-
-    color:#7D8790;
-
-    font-size:12px;
-
-    font-weight:500;
-
-    text-align:center;
-
+.compatibility-empty {
+    min-width: 0;
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 18px;
+    box-sizing: border-box;
+    color: var(--iws-muted);
+    font-family: var(--iws-font-body);
+    font-size: 12px;
+    font-weight: 500;
+    text-align: center;
 }
 
-
-
-.compatibility-empty strong{
-
-    margin-left:4px;
-
-    color:#01273E;
-
-    font-weight:700;
-
+.compatibility-empty strong {
+    margin-left: 4px;
+    color: var(--iws-navy);
+    font-weight: 700;
 }
-
-
 
 /* TELAS INTERMEDIÁRIAS */
 
-@media(max-width:1700px){
-
-    .compatibility-line{
-
-        --compatibility-columns:
-            8 !important;
-
+@media (max-width: 1700px) {
+    .compatibility-line {
+        --compatibility-columns: 8 !important;
     }
-
 }
 
-
-
-@media(max-width:1450px){
-
-    .compatibility-line{
-
-        --compatibility-columns:
-            7 !important;
-
+@media (max-width: 1450px) {
+    .compatibility-line {
+        --compatibility-columns: 7 !important;
     }
 
-
-
-    .compatibility-panel{
-
-        grid-template-columns:
-            140px
-            minmax(0,1fr);
-
+    .compatibility-panel {
+        grid-template-columns: 140px minmax(0, 1fr);
     }
-
 }
 
-
-
-@media(max-width:1200px){
-
-    .compatibility-line{
-
-        --compatibility-columns:
-            6 !important;
-
+@media (max-width: 1200px) {
+    .compatibility-line {
+        --compatibility-columns: 6 !important;
     }
-
 }
-
-
 
 /* TVs LARGAS E BAIXAS */
 
-@media(max-height:700px) and (min-width:1500px){
-
-    .compatibility-panel{
-
-        grid-template-columns:
-            145px
-            minmax(0,1fr);
-
+@media (max-height: 700px) and (min-width: 1500px) {
+    .compatibility-panel {
+        grid-template-columns: 145px minmax(0, 1fr);
     }
 
-
-
-    .compatibility-title{
-
-        padding:
-            5px
-            6px;
-
+    .compatibility-title {
+        padding: 5px 6px;
     }
 
-
-
-    .compatibility-title strong{
-
-        font-size:12.5px;
-
+    .compatibility-title strong {
+        font-size: 12.5px;
     }
 
-
-
-    .compatibility-title small{
-
-        font-size:10px;
-
+    .compatibility-title small {
+        font-size: 10px;
     }
 
-
-
-    .compatibility-line{
-
-        --compatibility-columns:
-            10 !important;
-
+    .compatibility-line {
+        --compatibility-columns: 10 !important;
     }
 
-
-
-    .compatibility-version{
-
-        min-height:42px;
-
-        padding:
-            4px
-            6px;
-
+    .compatibility-version {
+        min-height: 42px;
+        padding: 4px 6px;
     }
 
-
-
-    .compatibility-system-info strong{
-
-        font-size:11.5px;
-
-        line-height:1.12;
-
+    .compatibility-system-info strong {
+        font-size: 11.5px;
+        line-height: 1.12;
     }
 
-
-
-    .compatibility-system-info small{
-
-        font-size:11.5px;
-
-        line-height:1.08;
-
+    .compatibility-system-info small {
+        font-size: 11.5px;
+        line-height: 1.08;
     }
 
-
-
-    .compatibility-empty{
-
-        min-height:68px;
-
-        font-size:10px;
-
+    .compatibility-empty {
+        min-height: 68px;
+        font-size: 10px;
     }
-
 }
-
-
 
 /* RESPONSIVO */
 
-@media(max-width:900px){
-
-    .compatibility-panel{
-
-        display:flex;
-
-        flex-direction:column;
-
-        overflow:visible;
-
+@media (max-width: 900px) {
+    .compatibility-panel {
+        display: flex;
+        flex-direction: column;
+        overflow: visible;
     }
 
-
-
-    .compatibility-title{
-
-        min-height:46px;
-
-        padding:
-            8px
-            12px;
-
-        border-right:none;
-
-        border-bottom:
-            1px solid
-            #E2E7EC;
-
+    .compatibility-title {
+        min-height: 46px;
+        padding: 8px 12px;
+        border-right: none;
+        border-bottom: 1px solid var(--iws-border);
     }
 
-
-
-    .compatibility-line{
-
-        --compatibility-columns:
-            4 !important;
-
-        width:100%;
-
-        justify-content:center;
-
+    .compatibility-line {
+        --compatibility-columns: 4 !important;
+        width: 100%;
+        justify-content: center;
     }
 
-
-
-    .compatibility-version{
-
-        min-height:40px;
-
+    .compatibility-version {
+        min-height: 40px;
     }
 
-
-
-    .compatibility-wiki-link{
-
-        width:22px;
-
-        height:22px;
-
-        top:4px;
-
-        right:4px;
-
+    .compatibility-wiki-link {
+        width: 22px;
+        height: 22px;
+        top: 4px;
+        right: 4px;
     }
-
 }
 
-
-
-@media(max-width:650px){
-
-    .compatibility-line{
-
-        --compatibility-columns:
-            3 !important;
-
+@media (max-width: 650px) {
+    .compatibility-line {
+        --compatibility-columns: 3 !important;
     }
-
 }
 
-
-
-@media(max-width:460px){
-
-    .compatibility-line{
-
-        --compatibility-columns:
-            2 !important;
-
+@media (max-width: 460px) {
+    .compatibility-line {
+        --compatibility-columns: 2 !important;
     }
-
-}
-
-/* =========================
-   MODO NOTURNO
-   ========================= */
-
-html.dark .compatibility-panel {
-    background: #162131;
-
-    box-shadow:
-        0 3px 10px
-        rgba(0, 0, 0, .18);
-}
-
-
-/* TÍTULO */
-
-html.dark .compatibility-title {
-    border-right-color: #263548;
-}
-
-html.dark .compatibility-title strong {
-    color: #60A5FA;
-}
-
-html.dark .compatibility-title small {
-    color: #94A3B8;
-}
-
-
-/* ITENS */
-
-html.dark .compatibility-version {
-    background: #1B2737;
-
-    border-right-color: #263548;
-    border-bottom-color: #263548;
-}
-
-
-/* LINK WIKI */
-
-html.dark .compatibility-wiki-link {
-    border-color: #334155;
-    background: #1E293B;
-    color: #60A5FA;
-}
-
-html.dark .compatibility-wiki-link:hover {
-    background: #223249;
-    border-color: #60A5FA;
-}
-
-
-/* INFORMAÇÕES */
-
-html.dark .compatibility-system-info strong {
-    color: #60A5FA;
-}
-
-html.dark .compatibility-system-info small {
-    color: #CBD5E1;
-}
-
-
-/* SISTEMA SEM VERSÃO */
-
-html.dark .compatibility-version-empty {
-    background: #151F2E;
-}
-
-html.dark .compatibility-version-empty
-.compatibility-system-info strong {
-    color: #7C8CA1;
-}
-
-html.dark .compatibility-version-empty
-.compatibility-system-info small {
-    color: #64748B;
-}
-
-
-/* VAZIO / CARREGAMENTO */
-
-html.dark .compatibility-empty {
-    color: #94A3B8;
-}
-
-html.dark .compatibility-empty strong {
-    color: #60A5FA;
-}
-
-
-/* RESPONSIVO */
-
-@media(max-width:900px) {
-
-    html.dark .compatibility-title {
-        border-bottom-color: #263548;
-    }
-
 }
