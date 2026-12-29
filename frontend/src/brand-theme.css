@@ -258,24 +258,6 @@ h4,
   background: var(--iws-turquoise);
 }
 
-.dashboard-hero-copy::after {
-  content: '';
-  position: absolute;
-  pointer-events: none;
-
-  width: 190px;
-  height: 190px;
-  right: -55px;
-  bottom: -80px;
-
-  background-image: url('./assets/images/brand/IWS_grafismo_03.svg');
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: contain;
-
-  opacity: 0.09;
-}
-
 .dashboard-release-card {
   border-top: 3px solid var(--iws-turquoise);
 }
@@ -396,24 +378,6 @@ tr:hover td {
     var(--iws-turquoise) 58% 84%,
     var(--iws-yellow) 84%
   );
-}
-
-.login-page::after {
-  content: '';
-  position: absolute;
-  pointer-events: none;
-
-  width: 420px;
-  height: 420px;
-  right: -140px;
-  bottom: -160px;
-
-  background-image: url('./assets/images/brand/IWS_grafismo_02.svg');
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: contain;
-
-  opacity: 0.11;
 }
 
 .login-decoration-one {

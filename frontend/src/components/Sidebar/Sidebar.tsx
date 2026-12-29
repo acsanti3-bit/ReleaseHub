@@ -27,8 +27,6 @@ import type {
 import "./Sidebar.css";
 import "./SidebarAuth.css";
 
-import logo from "../../assets/images/iws-logo-inverse.png";
-
 
 interface Props {
   darkMode: boolean;
@@ -340,11 +338,6 @@ function Sidebar({
 
         <div className="sidebar-brand">
 
-          <img
-            src={logo}
-            alt="IWS Sistemas"
-          />
-
           <span>
             IWS ReleaseHub
           </span>
@@ -363,7 +356,7 @@ function Sidebar({
           </span>
 
           <NavLink to="/">
-            Dashboard
+            Monitoramento
           </NavLink>
 
           <NavLink to="/tv">
