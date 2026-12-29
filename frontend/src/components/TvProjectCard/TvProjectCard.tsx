@@ -1,3 +1,4 @@
+
 import {
   useState,
 } from "react";
@@ -555,7 +556,7 @@ function TvProjectCard({
 
 
   async function abrirRedmine(
-    statusId: number
+    statusId?: number
   ) {
     if (
       !project.versao ||
@@ -764,9 +765,22 @@ function TvProjectCard({
           }
         )}
 
-        <div
-          className="tv-status-card tv-status-card-total"
-          title="Total de tarefas do projeto"
+        <button
+          type="button"
+          className={`tv-status-card tv-status-card-total ${
+            project.versao &&
+            project.versao !== "-"
+              ? "tv-status-card-clickable"
+              : ""
+          }`}
+          title="Ver todas as tarefas desta versão no Redmine"
+          disabled={
+            !project.versao ||
+            project.versao === "-"
+          }
+          onClick={() =>
+            void abrirRedmine()
+          }
         >
           <div className="tv-status-card-top">
             <span
@@ -781,7 +795,7 @@ function TvProjectCard({
           <strong>
             {total}
           </strong>
-        </div>
+        </button>
       </div>
 
 

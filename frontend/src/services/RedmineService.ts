@@ -1,3 +1,4 @@
+
 import {
   apiUrl,
 } from "./ApiConfig";
@@ -6,7 +7,7 @@ import {
 interface ObterLinkRedmineParams {
   projeto: string;
   versao: string;
-  statusId: number;
+  statusId?: number;
 }
 
 
@@ -20,10 +21,14 @@ export async function obterLinkRedmine({
     new URLSearchParams({
       projeto,
       versao,
-      statusId:
-        String(statusId),
     });
 
+  if (statusId !== undefined) {
+    parametros.set(
+      "statusId",
+      String(statusId)
+    );
+  }
 
   const response =
     await fetch(
@@ -36,26 +41,21 @@ export async function obterLinkRedmine({
       }
     );
 
-
   const data =
     await response.json() as {
       url?: string;
       erro?: string;
     };
 
-
   if (
     !response.ok ||
     !data.url
   ) {
-
     throw new Error(
       data.erro ??
       "Não foi possível montar o link do Redmine."
     );
-
   }
-
 
   return data.url;
 }

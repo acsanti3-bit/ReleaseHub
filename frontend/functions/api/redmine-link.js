@@ -1,3 +1,4 @@
+
 function normalizarTexto(valor) {
   return String(valor ?? "")
     .normalize("NFD")
@@ -293,26 +294,35 @@ function montarUrlIssues(
   );
 
   url.searchParams.append("utf8", "✓");
+
   url.searchParams.append(
     "set_filter",
     "1"
   );
 
-  url.searchParams.append(
-    "f[]",
-    "status_id"
-  );
+  // Filtro de situação opcional.
+  // Quando não informado, mostra todas as situações.
+  if (
+    statusId !== undefined &&
+    statusId !== null
+  ) {
+    url.searchParams.append(
+      "f[]",
+      "status_id"
+    );
 
-  url.searchParams.append(
-    "op[status_id]",
-    "="
-  );
+    url.searchParams.append(
+      "op[status_id]",
+      "="
+    );
 
-  url.searchParams.append(
-    "v[status_id][]",
-    String(statusId)
-  );
+    url.searchParams.append(
+      "v[status_id][]",
+      String(statusId)
+    );
+  }
 
+  // Filtro da versão.
   url.searchParams.append(
     "f[]",
     "fixed_version_id"
@@ -385,11 +395,16 @@ export async function onRequestGet(
       ) ?? ""
     ).trim();
 
-    const statusId = Number(
+    const statusParametro =
       requestUrl.searchParams.get(
         "statusId"
-      )
-    );
+      );
+
+    const statusId =
+      statusParametro === null ||
+      statusParametro === ""
+        ? undefined
+        : Number(statusParametro);
 
     if (!nomeProjeto) {
       return respostaErro(
@@ -408,11 +423,13 @@ export async function onRequestGet(
       );
     }
 
+    // Valida o status somente quando informado.
     if (
-      !Number.isInteger(
-        statusId
-      ) ||
-      statusId <= 0
+      statusId !== undefined &&
+      (
+        !Number.isInteger(statusId) ||
+        statusId <= 0
+      )
     ) {
       return respostaErro(
         "O status do Redmine é inválido.",
@@ -480,11 +497,13 @@ export async function onRequestGet(
 
       versao: {
         id: versaoRedmine.id,
-        nome: versaoRedmine.name,
+        nome:
+          versaoRedmine.name,
       },
 
-      statusId,
+      statusId: statusId ?? null,
     });
+
   } catch (erro) {
     console.error(
       "Erro ao montar link do Redmine:",
