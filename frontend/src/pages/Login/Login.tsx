@@ -601,7 +601,7 @@ function Login() {
           <div className="login-footer-main">
 
             <span>
-              IWS Sistemas
+              Inteligência • Workflow • Solução
             </span>
 
             <span>
