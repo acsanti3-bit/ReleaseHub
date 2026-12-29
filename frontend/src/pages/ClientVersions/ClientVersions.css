@@ -248,7 +248,7 @@
   background: transparent;
   color: var(--iws-ink);
   font-family: var(--iws-font-body);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .client-versions-search input::placeholder {
@@ -285,13 +285,13 @@
   justify-content: space-between;
   gap: 12px;
   color: var(--iws-muted);
-  font-size: 11px;
+  font-size: 12px;
   flex-wrap: wrap;
 }
 
 .client-versions-filter-summary strong {
   color: var(--iws-info);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
 }
 
@@ -386,7 +386,7 @@
   overflow: hidden;
   border-bottom: 1px solid var(--iws-border);
   color: var(--iws-ink);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 500;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -408,7 +408,7 @@
   display: block;
   overflow: hidden;
   color: var(--iws-navy);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -416,6 +416,7 @@
 
 .client-versions-product {
   color: var(--iws-ink);
+  font-size: 12px;
   font-weight: 600;
 }
 
@@ -427,7 +428,7 @@
   border-radius: 6px;
   background: var(--iws-canvas);
   color: var(--iws-info);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
@@ -440,13 +441,13 @@
 
 .client-versions-source {
   color: var(--iws-muted);
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 600;
 }
 
 .client-versions-licenses {
   color: var(--iws-navy) !important;
-  font-size: 11px !important;
+  font-size: 12px !important;
   font-weight: 800 !important;
   font-variant-numeric: tabular-nums;
 }
@@ -463,7 +464,7 @@
   border-radius: 6px;
   background: var(--iws-canvas);
   color: var(--iws-ink);
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 700;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -522,7 +523,7 @@
   padding: 5px 8px;
   border: 1px solid transparent;
   border-radius: 6px;
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 700;
   white-space: nowrap;
 }
@@ -882,70 +883,4 @@ html.dark .client-versions-column-menu small {
     align-items: flex-start;
     flex-direction: column;
   }
-}
-
-
-/* =========================================================
-   AJUSTE DE TIPOGRAFIA | VERSÕES DE CLIENTES
-   ========================================================= */
-
-/* Conteúdo geral da tabela */
-.client-versions-table {
-    font-size: 13px;
-}
-
-/* Nome dos clientes */
-.client-versions-name {
-    font-size: 14px;
-}
-
-/* Regime tributário */
-.client-versions-tax-regime {
-    font-size: 13px;
-}
-
-/* Fonte dos dados */
-.client-versions-source {
-    font-size: 12px;
-}
-
-/* Produto */
-.client-versions-product {
-    font-size: 13px;
-}
-
-/* Versão */
-.client-versions-version {
-    font-size: 13px;
-}
-
-/* Situação da atualização */
-.client-versions-update-status {
-    font-size: 12px;
-}
-
-/* Licenças */
-.client-versions-licenses {
-    font-size: 13px;
-}
-
-/* Informações dos filtros */
-.client-versions-filter-summary {
-    font-size: 13px;
-}
-
-/* Campo de pesquisa */
-.client-versions-search {
-    font-size: 14px;
-}
-
-/* Melhor leitura em telas menores */
-@media (max-width: 900px) {
-    .client-versions-table {
-        font-size: 12.5px;
-    }
-
-    .client-versions-name {
-        font-size: 13.5px;
-    }
 }
