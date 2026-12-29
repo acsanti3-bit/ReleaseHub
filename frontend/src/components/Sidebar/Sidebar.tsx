@@ -1,3 +1,4 @@
+
 import {
   useEffect,
   useState,
@@ -25,7 +26,8 @@ import type {
 
 import "./Sidebar.css";
 import "./SidebarAuth.css";
-import marcaVertical from "../../assets/images/brand/IWS_grafismo_vertical.svg";
+
+import logo from "../../assets/images/iws-logo-inverse.png";
 
 
 interface Props {
@@ -45,28 +47,21 @@ function obterUsuarioSalvo():
   AuthUser | null {
 
   try {
-
     const valor =
       sessionStorage.getItem(
         SESSION_USER_KEY
       );
 
-
     if (!valor) {
-
       return null;
-
     }
-
 
     return JSON.parse(
       valor
     ) as AuthUser;
 
   } catch {
-
     return null;
-
   }
 
 }
@@ -82,9 +77,7 @@ function salvarUsuario(
 
       sessionStorage.setItem(
         SESSION_USER_KEY,
-        JSON.stringify(
-          usuario
-        )
+        JSON.stringify(usuario)
       );
 
     } else {
@@ -96,9 +89,7 @@ function salvarUsuario(
     }
 
   } catch {
-
     // sessionStorage indisponível.
-
   }
 
 }
@@ -116,9 +107,7 @@ function obterSidebarRecolhida():
     );
 
   } catch {
-
     return false;
-
   }
 
 }
@@ -137,9 +126,7 @@ function Sidebar({
     usuario,
     setUsuario,
   ] =
-    useState<
-      AuthUser | null
-    >(
+    useState<AuthUser | null>(
       obterUsuarioSalvo
     );
 
@@ -162,9 +149,7 @@ function Sidebar({
 
   useEffect(() => {
 
-    let ativo =
-      true;
-
+    let ativo = true;
 
     async function carregarUsuario() {
 
@@ -173,22 +158,12 @@ function Sidebar({
         const sessao =
           await buscarSessao();
 
-
         if (!ativo) {
-
           return;
-
         }
 
-
-        setUsuario(
-          sessao
-        );
-
-
-        salvarUsuario(
-          sessao
-        );
+        setUsuario(sessao);
+        salvarUsuario(sessao);
 
       } catch (erro) {
 
@@ -201,15 +176,10 @@ function Sidebar({
 
     }
 
-
     void carregarUsuario();
 
-
     return () => {
-
-      ativo =
-        false;
-
+      ativo = false;
     };
 
   }, []);
@@ -223,22 +193,16 @@ function Sidebar({
         const novoValor =
           !valorAtual;
 
-
         try {
 
           localStorage.setItem(
             SIDEBAR_COLLAPSED_KEY,
-            String(
-              novoValor
-            )
+            String(novoValor)
           );
 
         } catch {
-
           // localStorage indisponível.
-
         }
-
 
         return novoValor;
 
@@ -251,16 +215,10 @@ function Sidebar({
   async function handleLogout() {
 
     if (saindo) {
-
       return;
-
     }
 
-
-    setSaindo(
-      true
-    );
-
+    setSaindo(true);
 
     try {
 
@@ -275,28 +233,17 @@ function Sidebar({
 
     } finally {
 
-      salvarUsuario(
-        null
-      );
-
-
-      setUsuario(
-        null
-      );
-
+      salvarUsuario(null);
+      setUsuario(null);
 
       navigate(
         "/login",
         {
-          replace:
-            true,
+          replace: true,
         }
       );
 
-
-      setSaindo(
-        false
-      );
+      setSaindo(false);
 
     }
 
@@ -313,32 +260,21 @@ function Sidebar({
 
   function descricaoPerfil() {
 
-    switch (
-      usuario?.role
-    ) {
+    switch (usuario?.role) {
 
       case "admin":
-
         return "Administrador";
 
-
       case "qualidade":
-
         return "Qualidade";
 
-
       case "gestor":
-
         return "Gestor";
 
-
       case "visualizador":
-
         return "Visualizador";
 
-
       default:
-
         return "Usuário";
 
     }
@@ -376,9 +312,7 @@ function Sidebar({
       <button
         type="button"
         className="sidebar-edge-toggle"
-        onClick={
-          alternarSidebar
-        }
+        onClick={alternarSidebar}
         title={
           sidebarRecolhida
             ? "Expandir barra lateral"
@@ -389,39 +323,35 @@ function Sidebar({
             ? "Expandir barra lateral"
             : "Recolher barra lateral"
         }
-        aria-expanded={
-          !sidebarRecolhida
-        }
+        aria-expanded={!sidebarRecolhida}
       >
 
         <span
           className="sidebar-edge-arrow"
           aria-hidden="true"
         >
-          {sidebarRecolhida
-            ? "›"
-            : "‹"}
+          {sidebarRecolhida ? "›" : "‹"}
         </span>
 
       </button>
 
 
-<div className="sidebar-header">
+      <div className="sidebar-header">
 
-  <div className="sidebar-brand">
+        <div className="sidebar-brand">
 
-    <img
-      src={marcaVertical}
-      alt="Símbolo IWS"
-    />
+          <img
+            src={logo}
+            alt="IWS Sistemas"
+          />
 
-    <span>
-      IWS ReleaseHub
-    </span>
+          <span>
+            IWS ReleaseHub
+          </span>
 
-  </div>
+        </div>
 
-</div>
+      </div>
 
 
       <nav>
@@ -432,11 +362,9 @@ function Sidebar({
             Visão geral
           </span>
 
-
           <NavLink to="/">
             Dashboard
           </NavLink>
-
 
           <NavLink to="/tv">
             Modo TV
@@ -451,20 +379,15 @@ function Sidebar({
             Releases
           </span>
 
-
           {podeAcessarAmbientes && (
-
             <NavLink to="/environments">
               Ambientes da Release
             </NavLink>
-
           )}
-
 
           <NavLink to="/compatibility">
             Compatibilidade
           </NavLink>
-
 
           <NavLink to="/intellistock">
             IntelliStock
@@ -478,7 +401,6 @@ function Sidebar({
           <span className="sidebar-group-title">
             Clientes
           </span>
-
 
           <NavLink to="/client-versions">
             Versões de Clientes
@@ -494,7 +416,6 @@ function Sidebar({
             <span className="sidebar-group-title">
               Administrativo
             </span>
-
 
             <NavLink to="/gestao-horas">
               Gestão de Horas
@@ -513,7 +434,6 @@ function Sidebar({
               Sistema
             </span>
 
-
             <NavLink to="/settings">
               Configurações
             </NavLink>
@@ -530,9 +450,7 @@ function Sidebar({
         <button
           type="button"
           className="sidebar-theme-toggle"
-          onClick={
-            onToggleTheme
-          }
+          onClick={onToggleTheme}
           title={
             darkMode
               ? "Ativar modo claro"
@@ -541,26 +459,15 @@ function Sidebar({
         >
 
           {darkMode ? (
-
-            <MdLightMode
-              size={18}
-            />
-
+            <MdLightMode size={18} />
           ) : (
-
-            <MdDarkMode
-              size={18}
-            />
-
+            <MdDarkMode size={18} />
           )}
 
-
           <span>
-
             {darkMode
               ? "Modo claro"
               : "Modo noturno"}
-
           </span>
 
         </button>
@@ -569,26 +476,17 @@ function Sidebar({
         <div className="sidebar-auth-user">
 
           <div className="sidebar-auth-avatar">
-
             {inicial}
-
           </div>
-
 
           <div className="sidebar-auth-info">
 
             <strong>
-
-              {usuario?.nome ||
-                "Usuário"}
-
+              {usuario?.nome || "Usuário"}
             </strong>
 
-
             <span>
-
               {descricaoPerfil()}
-
             </span>
 
           </div>
@@ -599,18 +497,11 @@ function Sidebar({
         <button
           type="button"
           className="sidebar-logout"
-          onClick={() =>
-            void handleLogout()
-          }
-          disabled={
-            saindo
-          }
+          onClick={() => void handleLogout()}
+          disabled={saindo}
         >
 
-          <MdLogout
-            size={18}
-          />
-
+          <MdLogout size={18} />
 
           {saindo
             ? "Saindo..."

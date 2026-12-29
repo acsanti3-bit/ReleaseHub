@@ -74,7 +74,7 @@
 
     background-repeat: no-repeat;
     background-position: center center;
-    background-size: min(75vw, 850px) auto;
+    background-size: min(100vw, 1250px) auto;
 
     opacity: .13;
 }
@@ -426,7 +426,7 @@
     }
 
     .login-background-graphics {
-        background-size: 115vw auto;
+        background-size: 130vw auto;
         opacity: .10;
     }
 
