@@ -79,121 +79,94 @@ async function garantirColunaProduto(context) {
 async function garantirTabelas(context) {
   const db = context.env.DB;
 
-  await db
-    .prepare(`
-      CREATE TABLE IF NOT EXISTS client_version_imports (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        file_name TEXT NOT NULL,
-        total_rows INTEGER NOT NULL DEFAULT 0,
-        total_active_licenses INTEGER NOT NULL DEFAULT 0,
-        imported_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
-      )
-    `)
-    .run();
-
-  await db
-    .prepare(`
-      CREATE TABLE IF NOT EXISTS client_versions (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        import_id INTEGER NOT NULL,
-        fantasy_name TEXT NOT NULL,
-        document TEXT NOT NULL DEFAULT '',
-        product TEXT NOT NULL DEFAULT '',
-        state TEXT NOT NULL DEFAULT '',
-        partner TEXT NOT NULL DEFAULT '',
-        version TEXT NOT NULL DEFAULT '',
-        active_licenses INTEGER NOT NULL DEFAULT 0,
-        created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
-        FOREIGN KEY (import_id)
-          REFERENCES client_version_imports(id)
-      )
-    `)
-    .run();
-
-  await garantirColunaProduto(context);
-
-  await db
-    .prepare(`
-      CREATE TABLE IF NOT EXISTS company_tax_regimes (
-        document TEXT PRIMARY KEY,
-        regime TEXT NOT NULL DEFAULT '',
-        label TEXT NOT NULL DEFAULT '',
-        source TEXT NOT NULL DEFAULT '',
-        reference_year INTEGER,
-        consulted_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
-      )
-    `)
-    .run();
-
-  await db
-    .prepare(`
-      CREATE TABLE IF NOT EXISTS clients (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        document TEXT NOT NULL UNIQUE,
-        fantasy_name TEXT NOT NULL DEFAULT '',
-        state TEXT NOT NULL DEFAULT '',
-        partner TEXT NOT NULL DEFAULT '',
-        first_seen_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
-        last_seen_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
-      )
-    `)
-    .run();
-
-  await db
-    .prepare(`
-      CREATE TABLE IF NOT EXISTS client_products (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        client_id INTEGER NOT NULL,
-        product TEXT NOT NULL,
-        version TEXT NOT NULL DEFAULT '',
-        active_licenses INTEGER NOT NULL DEFAULT 0,
-        last_seen_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
-        is_active INTEGER NOT NULL DEFAULT 1,
-        has_version_conflict INTEGER NOT NULL DEFAULT 0,
-        UNIQUE(client_id, product),
-        FOREIGN KEY (client_id) REFERENCES clients(id)
-      )
-    `)
-    .run();
-
-  await db
-    .prepare(`
-      CREATE TABLE IF NOT EXISTS client_sync_history (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        source TEXT NOT NULL,
-        status TEXT NOT NULL,
-        received_rows INTEGER NOT NULL DEFAULT 0,
-        processed_rows INTEGER NOT NULL DEFAULT 0,
-        error_message TEXT NOT NULL DEFAULT '',
-        started_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
-        finished_at TEXT
-      )
-    `)
-    .run();
-
-  await db
-    .prepare(`
-      CREATE TABLE IF NOT EXISTS client_sync_metadata (
-        key TEXT PRIMARY KEY,
-        value TEXT NOT NULL DEFAULT ''
-      )
-    `)
-    .run();
-
-  const indices = [
-    "CREATE INDEX IF NOT EXISTS idx_client_versions_import ON client_versions(import_id)",
-    "CREATE INDEX IF NOT EXISTS idx_client_versions_document ON client_versions(document)",
-    "CREATE INDEX IF NOT EXISTS idx_client_versions_product ON client_versions(product)",
-    "CREATE INDEX IF NOT EXISTS idx_client_versions_version ON client_versions(version)",
-    "CREATE INDEX IF NOT EXISTS idx_clients_document ON clients(document)",
-    "CREATE INDEX IF NOT EXISTS idx_client_products_client ON client_products(client_id)",
-    "CREATE INDEX IF NOT EXISTS idx_client_products_product ON client_products(product)",
-    "CREATE INDEX IF NOT EXISTS idx_client_sync_history_date ON client_sync_history(started_at)",
+  const statements = [
+    db.prepare(`CREATE TABLE IF NOT EXISTS client_version_imports (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      file_name TEXT NOT NULL,
+      total_rows INTEGER NOT NULL DEFAULT 0,
+      total_active_licenses INTEGER NOT NULL DEFAULT 0,
+      imported_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+    )`),
+    db.prepare(`CREATE TABLE IF NOT EXISTS client_versions (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      import_id INTEGER NOT NULL,
+      fantasy_name TEXT NOT NULL,
+      document TEXT NOT NULL DEFAULT '',
+      product TEXT NOT NULL DEFAULT '',
+      state TEXT NOT NULL DEFAULT '',
+      partner TEXT NOT NULL DEFAULT '',
+      version TEXT NOT NULL DEFAULT '',
+      active_licenses INTEGER NOT NULL DEFAULT 0,
+      created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      FOREIGN KEY (import_id) REFERENCES client_version_imports(id)
+    )`),
+    db.prepare(`CREATE TABLE IF NOT EXISTS company_tax_regimes (
+      document TEXT PRIMARY KEY,
+      regime TEXT NOT NULL DEFAULT '',
+      label TEXT NOT NULL DEFAULT '',
+      source TEXT NOT NULL DEFAULT '',
+      reference_year INTEGER,
+      consulted_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+    )`),
+    db.prepare(`CREATE TABLE IF NOT EXISTS clients (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      document TEXT NOT NULL UNIQUE,
+      fantasy_name TEXT NOT NULL DEFAULT '',
+      state TEXT NOT NULL DEFAULT '',
+      partner TEXT NOT NULL DEFAULT '',
+      first_seen_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      last_seen_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+    )`),
+    db.prepare(`CREATE TABLE IF NOT EXISTS client_products (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      client_id INTEGER NOT NULL,
+      product TEXT NOT NULL,
+      version TEXT NOT NULL DEFAULT '',
+      active_licenses INTEGER NOT NULL DEFAULT 0,
+      last_seen_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      is_active INTEGER NOT NULL DEFAULT 1,
+      has_version_conflict INTEGER NOT NULL DEFAULT 0,
+      UNIQUE(client_id, product),
+      FOREIGN KEY (client_id) REFERENCES clients(id)
+    )`),
+    db.prepare(`CREATE TABLE IF NOT EXISTS client_sync_history (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      source TEXT NOT NULL,
+      status TEXT NOT NULL,
+      received_rows INTEGER NOT NULL DEFAULT 0,
+      processed_rows INTEGER NOT NULL DEFAULT 0,
+      error_message TEXT NOT NULL DEFAULT '',
+      started_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      finished_at TEXT
+    )`),
+    db.prepare(`CREATE TABLE IF NOT EXISTS client_sync_metadata (
+      key TEXT PRIMARY KEY,
+      value TEXT NOT NULL DEFAULT ''
+    )`),
+    db.prepare("CREATE INDEX IF NOT EXISTS idx_client_versions_import ON client_versions(import_id)"),
+    db.prepare("CREATE INDEX IF NOT EXISTS idx_client_versions_document ON client_versions(document)"),
+    db.prepare("CREATE INDEX IF NOT EXISTS idx_client_versions_product ON client_versions(product)"),
+    db.prepare("CREATE INDEX IF NOT EXISTS idx_client_versions_version ON client_versions(version)"),
+    db.prepare("CREATE INDEX IF NOT EXISTS idx_clients_document ON clients(document)"),
+    db.prepare("CREATE INDEX IF NOT EXISTS idx_client_products_client ON client_products(client_id)"),
+    db.prepare("CREATE INDEX IF NOT EXISTS idx_client_products_product ON client_products(product)"),
+    db.prepare("CREATE INDEX IF NOT EXISTS idx_client_sync_history_date ON client_sync_history(started_at)"),
   ];
 
-  for (const sql of indices) {
-    await db.prepare(sql).run();
+  // Primeiro garante as tabelas. Depois verifica a coluna legada e cria
+  // os índices em lote, evitando dezenas de chamadas D1 por requisição.
+  await db.batch(statements.slice(0, 7));
+
+  const colunas = await db.prepare("PRAGMA table_info(client_versions)").all();
+  const possuiProduto = (colunas.results ?? []).some(
+    coluna => coluna.name === "product"
+  );
+
+  if (!possuiProduto) {
+    await db.prepare("ALTER TABLE client_versions ADD COLUMN product TEXT NOT NULL DEFAULT ''").run();
   }
+
+  await db.batch(statements.slice(7));
 }
 
 /* =========================================================
@@ -255,7 +228,7 @@ async function salvarSnapshot(context, fileName, linhas) {
     );
   }
 
-  const tamanhoLote = 50;
+  const tamanhoLote = 100;
 
   for (
     let inicio = 0;
@@ -409,138 +382,68 @@ function agruparRegistros(linhas) {
 async function consolidarRegistros(context, linhas) {
   const db = context.env.DB;
   const grupos = agruparRegistros(linhas);
+  const tamanhoLote = 50;
 
-  for (const item of grupos) {
-    const clienteExistente = await db
-      .prepare(`
-        SELECT id
-        FROM clients
-        WHERE document = ?
-      `)
-      .bind(item.document)
-      .first();
+  // Cada grupo usa dois comandos SQL, enviados em lote ao D1:
+  // 1) cria/atualiza o cliente pelo documento;
+  // 2) cria/atualiza o produto associado ao cliente.
+  // Isso evita SELECT/UPDATE/INSERT individuais por registro.
+  for (let inicio = 0; inicio < grupos.length; inicio += tamanhoLote) {
+    const lote = grupos.slice(inicio, inicio + tamanhoLote);
+    const statements = [];
 
-    let clientId;
-
-    if (clienteExistente) {
-      clientId = Number(clienteExistente.id);
-
-      await db
-        .prepare(`
-          UPDATE clients
-          SET
-            fantasy_name = CASE
-              WHEN ? <> '' THEN ?
-              ELSE fantasy_name
-            END,
-            state = CASE
-              WHEN ? <> '' THEN ?
-              ELSE state
-            END,
-            partner = CASE
-              WHEN ? <> '' THEN ?
-              ELSE partner
-            END,
+    for (const item of lote) {
+      statements.push(
+        db.prepare(`
+          INSERT INTO clients (document, fantasy_name, state, partner)
+          VALUES (?, ?, ?, ?)
+          ON CONFLICT(document) DO UPDATE SET
+            fantasy_name = CASE WHEN excluded.fantasy_name <> '' THEN excluded.fantasy_name ELSE clients.fantasy_name END,
+            state = CASE WHEN excluded.state <> '' THEN excluded.state ELSE clients.state END,
+            partner = CASE WHEN excluded.partner <> '' THEN excluded.partner ELSE clients.partner END,
             last_seen_at = CURRENT_TIMESTAMP
-          WHERE id = ?
-        `)
-        .bind(
-          item.fantasyName,
-          item.fantasyName,
-          item.state,
-          item.state,
-          item.partner,
-          item.partner,
-          clientId
-        )
-        .run();
-    } else {
-      const inserido = await db
-        .prepare(`
-          INSERT INTO clients (
-            document,
-            fantasy_name,
-            state,
-            partner
-          ) VALUES (?, ?, ?, ?)
-        `)
-        .bind(
+        `).bind(
           item.document,
           item.fantasyName,
           item.state,
           item.partner
         )
-        .run();
-
-      clientId = Number(
-        inserido.meta?.last_row_id
       );
-    }
 
-    if (!clientId) {
-      throw new Error(
-        "Não foi possível identificar o cliente consolidado."
-      );
-    }
-
-    const produtoExistente = await db
-      .prepare(`
-        SELECT id
-        FROM client_products
-        WHERE client_id = ?
-          AND LOWER(product) = LOWER(?)
-      `)
-      .bind(
-        clientId,
-        item.product
-      )
-      .first();
-
-    if (produtoExistente) {
-      await db
-        .prepare(`
-          UPDATE client_products
-          SET
+      statements.push(
+        db.prepare(`
+          INSERT INTO client_products (
+            client_id, product, version, active_licenses, has_version_conflict
+          )
+          SELECT
+            id,
+            ?,
+            ?,
+            ?,
+            ?
+          FROM clients
+          WHERE document = ?
+          ON CONFLICT(client_id, product) DO UPDATE SET
             version = CASE
-              WHEN ? = 1 THEN version
-              WHEN ? <> '' THEN ?
-              ELSE version
+              WHEN excluded.has_version_conflict = 1 THEN client_products.version
+              WHEN excluded.version <> '' THEN excluded.version
+              ELSE client_products.version
             END,
-            active_licenses = ?,
+            active_licenses = excluded.active_licenses,
             last_seen_at = CURRENT_TIMESTAMP,
             is_active = 1,
-            has_version_conflict = ?
-          WHERE id = ?
-        `)
-        .bind(
-          item.hasVersionConflict ? 1 : 0,
-          item.version,
-          item.version,
-          item.activeLicenses,
-          item.hasVersionConflict ? 1 : 0,
-          produtoExistente.id
-        )
-        .run();
-    } else {
-      await db
-        .prepare(`
-          INSERT INTO client_products (
-            client_id,
-            product,
-            version,
-            active_licenses,
-            has_version_conflict
-          ) VALUES (?, ?, ?, ?, ?)
-        `)
-        .bind(
-          clientId,
+            has_version_conflict = excluded.has_version_conflict
+        `).bind(
           item.product,
           item.version,
           item.activeLicenses,
-          item.hasVersionConflict ? 1 : 0
+          item.hasVersionConflict ? 1 : 0,
+          item.document
         )
-        .run();
+      );
     }
+
+    await db.batch(statements);
   }
 
   return grupos.length;
